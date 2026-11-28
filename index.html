@@ -635,10 +635,13 @@ img{max-width:100%}
     var m=document.getElementById('f-msg');if(!m.value.trim()){msg.textContent='문의 내용을 입력해 주세요.';m.focus();return;}
     if(!document.getElementById('f-agree').checked){msg.textContent='개인정보 수집·이용에 동의해 주세요.';return;}
     var btn=f.querySelector('.submit');btn.disabled=true;
-    var data=new URLSearchParams();
-    new FormData(f).forEach(function(v,k){data.append(k,v);});
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()})
-      .then(function(r){if(!r.ok)throw 0;f.hidden=true;document.getElementById('cf-done').hidden=false;window.scrollTo(0,0);})
+    if(f.querySelector('[name=bot-field]').value){return;}
+    var v=function(id){return document.getElementById(id).value.trim();};
+    var payload={'이름':v('f-name'),'이메일':v('f-email'),'연락처':v('f-tel'),'업체/회사명':v('f-co'),'문의 서비스':picked.join(', '),'문의 내용':v('f-msg'),'개인정보 동의':'동의',
+      _subject:'[홈페이지] 새 상담 신청이 접수되었습니다',_replyto:v('f-email'),_template:'table',_captcha:'false'};
+    fetch('https://formsubmit.co/ajax/jo@iroacc.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0;});})
+      .then(function(){f.hidden=true;document.getElementById('cf-done').hidden=false;window.scrollTo(0,0);})
       .catch(function(){msg.textContent='전송에 실패했습니다. 잠시 후 다시 시도하시거나 02-6263-0263으로 연락 주세요.';btn.disabled=false;});
   });
   show();
