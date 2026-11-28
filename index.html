@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>이로회계법인 | The Road to Better</title>
-<meta name="description" content="이로회계법인 - 회계감사, 세무, 재무실사·가치평가, 경영자문. 서울특별시 강남구 선릉로 578 태정빌딩 5층, 02-6263-0263">
+<meta name="description" content="이로회계법인 - 거래구조 세무검토, 세무조사 대응, 경정청구, 합병·분할 세무·회계, PEF·SPC 기장, 태양광 자동기장과 회계감사·세무. 02-6263-0263">
 <meta property="og:title" content="이로회계법인">
 <meta property="og:description" content="회계감사 · 세무 · 재무실사·가치평가 · 경영자문">
 <meta property="og:url" content="https://www.iroacc.com/">
@@ -236,6 +236,32 @@ form.cf{max-width:860px}
 @media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(2){border-right:0}.steps li:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}.steps li{border-right:0;border-bottom:1px solid var(--line)}.steps li:last-child{border-bottom:0}}
 
+/* specialties */
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.spec a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px 26px;text-decoration:none;display:flex;flex-direction:column;gap:8px;min-width:0;transition:border-color .15s,transform .15s}
+.spec a:hover{border-color:var(--sage);transform:translateY(-2px)}
+.spec .k{font-size:13px;font-weight:700;color:#5E7F70;background:color-mix(in srgb,var(--sage) 16%,var(--card));align-self:flex-start;padding:4px 10px;border-radius:999px}
+.spec h3{font-size:20px;line-height:1.45;margin:4px 0 0}
+.spec p{margin:0;color:var(--muted);font-size:15px}
+.spec .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;color:#5E7F70}
+@media (max-width:900px){.spec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.spec{grid-template-columns:1fr}}
+.basic{margin-top:44px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.basic b{font-size:15px;white-space:nowrap}
+.basic .chips{flex:1;min-width:0}
+.sdl{display:grid;grid-template-columns:96px 1fr;gap:10px 20px;margin:0}
+.sdl dt{font-size:14px;font-weight:700;color:#5E7F70;padding-top:2px}
+.sdl dd{margin:0;color:var(--muted);font-size:15px}
+.sd .lead2{margin:0 0 16px;color:inherit;font-size:16px}
+.sd .go-link{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:700;color:#5E7F70;text-decoration:none}
+.sd .go-link:hover{text-decoration:underline}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.bgrid div{background:var(--card);padding:22px 24px;min-width:0}
+.bgrid h3{font-size:17px;margin:0 0 4px}
+.bgrid p{margin:0;color:var(--muted);font-size:14px}
+@media (max-width:760px){.bgrid{grid-template-columns:1fr}}
+@media (max-width:560px){.sdl{grid-template-columns:1fr;gap:2px}.sdl dd{margin-bottom:10px}}
+
 footer{background:var(--ink);color:var(--on-ink-muted);font-size:14px}
 footer .wrap{padding-block:36px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer .fb{display:flex;align-items:center;gap:8px;color:var(--on-ink);font-weight:900;font-size:16px}
@@ -267,7 +293,7 @@ img{max-width:100%}
       <a href="#about">회사소개</a>
       <a href="#services">업무분야</a>
       <a href="#people">구성원</a>
-      <a href="#solar">태양광 기장</a>
+      <a href="/solar/">태양광 기장</a>
       <a href="#location">오시는 길</a>
       <a href="#contact">상담 신청</a>
     </nav>
@@ -282,7 +308,7 @@ img{max-width:100%}
       <div>
         <p class="tag">The Road to Better</p>
         <h1>숫자가 가리키는 길,<br>이로운 방향으로 함께 갑니다</h1>
-        <p class="lead">이로회계법인은 회계감사, 세무, 재무실사와 가치평가, 경영자문을 한곳에서 제공하는 회계법인입니다. 정확한 숫자를 바탕으로 고객이 내려야 할 판단을 분명하게 돕습니다.</p>
+        <p class="lead">감사와 세무 같은 기본 업무는 물론, 거래구조 세무검토, 세무조사 대응, 합병·분할처럼 판단이 어려운 순간에 함께하는 회계법인입니다. 정확한 숫자로 고객이 가야 할 길을 분명하게 보여 드립니다.</p>
         <div class="btns">
           <a class="btn go" href="#contact">우리 회사에 이로운 길 찾기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn sec" href="#services">업무분야 보기</a>
@@ -299,15 +325,11 @@ img{max-width:100%}
 
   <section class="blk">
     <div class="wrap">
-      <p class="eyebrow">Services</p>
-      <h2>주요 업무</h2>
-      <p class="intro">감사와 세무, 거래 자문까지 기업의 재무 의사결정 전 과정을 함께합니다.</p>
-      <div class="svc">
-        <a href="#services"><span class="k">Audit</span><h3>회계감사</h3><p>외부감사, 임의감사, 검토와 각종 인증업무</p></a>
-        <a href="#services"><span class="k">Tax</span><h3>세무</h3><p>세무조정·신고 대리, 세무자문, 상속·증여와 가업승계</p></a>
-        <a href="#services"><span class="k">Deal Advisory</span><h3>재무실사·가치평가</h3><p>인수·합병 실사, 주식·지분 가치평가, 재무분석</p></a>
-        <a href="#services"><span class="k">Consulting</span><h3>경영자문</h3><p>내부통제, 원가계산, 결산 체계와 경영정보 분석</p></a>
-      </div>
+      <p class="eyebrow">Specialties</p>
+      <h2>이로가 잘하는 일</h2>
+      <p class="intro">이런 상황이라면 이로회계법인과 먼저 이야기해 보세요.</p>
+      <div class="spec"><a href="#services/deal"><span class="k">거래구조 세무검토</span><h3>거래를 앞두고 세금이 걱정될 때</h3><p>양수도, 지분 구조 변경, 투자 유치 전에 구조별 세부담을 비교합니다.</p><span class="more">자세히 보기 →</span></a><a href="#services/audit"><span class="k">세무조사 대응</span><h3>세무조사 통지를 받았을 때</h3><p>조사 범위를 파악하고 쟁점별 소명과 불복 절차까지 함께 준비합니다.</p><span class="more">자세히 보기 →</span></a><a href="#services/refund"><span class="k">경정청구</span><h3>세금을 더 낸 것 같을 때</h3><p>지난 신고를 다시 검토해 놓친 공제·감면을 찾고 경정청구를 진행합니다.</p><span class="more">자세히 보기 →</span></a><a href="#services/ma"><span class="k">합병·분할 세무·회계</span><h3>합병·분할을 검토할 때</h3><p>세무 요건 검토부터 회계처리, 관련 신고까지 한 번에 진행합니다.</p><span class="more">자세히 보기 →</span></a><a href="#services/fund"><span class="k">PEF·SPC 전문 기장</span><h3>펀드·SPC를 운용할 때</h3><p>PEF, 투자조합, 프로젝트 SPC의 기장과 결산, 투자자 보고를 맡습니다.</p><span class="more">자세히 보기 →</span></a><a href="/solar/"><span class="k">태양광 자동기장</span><h3>태양광 발전소를 운영할 때</h3><p>자료만 보내 주시면 장부 작성, 결산, 세무 신고까지 정해진 절차로 처리합니다.</p><span class="more">태양광 페이지 보기 →</span></a></div>
+      <div class="basic"><b>기본 업무</b><div class="chips"><span class="chip">회계감사</span><span class="chip">임의감사·검토</span><span class="chip">세무조정·신고</span><span class="chip">세무기장</span><span class="chip">상속·증여·가업승계</span><span class="chip">재무실사</span><span class="chip">기업가치평가</span><span class="chip">내부회계관리제도</span><span class="chip">IFRS 전환</span></div><a class="go-link" href="#services/basic" style="font-weight:700;color:#5E7F70;text-decoration:none;font-size:14px">기본 업무 보기 →</a></div>
     </div>
   </section>
 
@@ -360,29 +382,51 @@ img{max-width:100%}
 
 <!-- SERVICES -->
 <div class="view" id="v-services">
-  <div class="pagehead"><div class="wrap"><p class="eyebrow">Services</p><h1>업무분야</h1><p>공인회계사법에 따른 직무와 기업의 재무 의사결정에 필요한 자문을 제공합니다.</p></div></div>
+  <div class="pagehead"><div class="wrap"><p class="eyebrow">Services</p><h1>업무분야</h1><p>판단이 어려운 순간에 강한 전문 분야와, 기업 운영에 필요한 기본 업무를 함께 제공합니다.</p></div></div>
   <section class="blk">
     <div class="wrap">
-      <div class="sd">
-        <div><span class="k">Audit &amp; Assurance</span><h3>회계감사</h3></div>
-        <div><p>외부감사법에 따른 법정감사부터 목적에 맞춘 임의감사와 검토까지, 재무제표의 신뢰성을 확인합니다.</p>
-          <ul><li>외부감사법에 따른 회계감사</li><li>임의감사 및 재무제표 검토</li><li>내부회계관리제도 검토·자문</li><li>각종 인증 및 합의된 절차 업무</li></ul></div>
+      <p class="eyebrow">Specialties</p>
+      <h2>전문 분야</h2>
+      <p class="intro">이로회계법인이 특히 깊이 있게 다루는 분야입니다.</p>
+      <div class="sd" id="sv-deal">
+        <div><span class="k">Deal Tax</span><h3>거래구조 세무검토</h3></div>
+        <div><p class="lead2">거래 구조가 달라지면 세금도 달라집니다. 결정을 내리기 전에 대안별 세부담을 비교해 드립니다.</p>
+          <dl class="sdl"><dt>언제 필요한가</dt><dd>주식·사업 양수도, 지분 구조 변경, 투자 유치, 자산 매각 등 거래를 앞두고 있을 때</dd><dt>이로가 하는 일</dt><dd>구조 대안 설계, 대안별 세부담 비교, 세무 쟁점과 과세관청 해석 사례 검토</dd><dt>진행 순서</dt><dd>거래 개요 확인 → 구조 대안 설계 → 세부담 비교 → 검토 의견 전달</dd><dt>결과물</dt><dd>구조별 세무검토 보고서</dd></dl></div>
       </div>
-      <div class="sd">
-        <div><span class="k">Tax</span><h3>세무</h3></div>
-        <div><p>법인과 개인의 세무 신고를 대리하고, 거래와 의사결정 단계에서 세무 영향을 미리 검토합니다.</p>
-          <ul><li>법인세·부가가치세 신고 및 세무조정</li><li>상속·증여 세무와 가업승계</li><li>거래 구조별 세무 검토</li><li>세무조사 대응 및 조세불복</li></ul></div>
+      <div class="sd" id="sv-audit">
+        <div><span class="k">Tax Controversy</span><h3>세무조사 대응</h3></div>
+        <div><p class="lead2">조사 통지를 받은 시점부터 결과가 나온 뒤까지, 쟁점별로 차분하게 대응합니다.</p>
+          <dl class="sdl"><dt>언제 필요한가</dt><dd>세무조사 사전통지를 받았거나 조사가 진행 중일 때, 조사 결과에 이견이 있을 때</dd><dt>이로가 하는 일</dt><dd>조사 범위·쟁점 파악, 제출 자료 준비, 쟁점별 소명, 과세전적부심사·이의신청 등 불복 검토</dd><dt>진행 순서</dt><dd>통지 내용 검토 → 쟁점 정리·자료 준비 → 조사 대응·소명 → 결과 검토 및 불복 판단</dd><dt>결과물</dt><dd>쟁점별 소명자료, 대응 의견서</dd></dl></div>
       </div>
-      <div class="sd">
-        <div><span class="k">Deal Advisory</span><h3>재무실사·가치평가</h3></div>
-        <div><p>인수·합병, 투자, 분할 등 거래 의사결정에 필요한 재무 정보를 실사하고 가치를 평가합니다.</p>
-          <ul><li>재무실사(FDD)</li><li>주식·지분 및 기업가치 평가</li><li>합병·분할 관련 회계자문</li><li>재무분석 및 사업성 검토</li></ul></div>
+      <div class="sd" id="sv-refund">
+        <div><span class="k">Tax Refund</span><h3>경정청구</h3></div>
+        <div><p class="lead2">지난 신고에서 놓친 부분이 있는지 다시 살펴봅니다. 법정신고기한이 지난 뒤 5년 이내라면 경정청구를 검토할 수 있습니다.</p>
+          <dl class="sdl"><dt>언제 필요한가</dt><dd>과거에 세금을 더 냈거나 받을 수 있는 공제·감면을 놓친 것 같을 때</dd><dt>이로가 하는 일</dt><dd>과거 신고서와 장부 검토, 누락된 공제·감면 확인, 경정청구서 작성·제출, 과세관청 소명</dd><dt>진행 순서</dt><dd>자료 수령 → 신고 내용 검토 → 경정청구 여부 판단 → 청구서 제출·소명</dd><dt>결과물</dt><dd>검토 결과 요약, 경정청구서</dd></dl></div>
       </div>
-      <div class="sd">
-        <div><span class="k">Consulting</span><h3>경영자문</h3></div>
-        <div><p>결산과 원가, 내부통제 체계를 정비해 경영진이 정확한 숫자로 판단할 수 있도록 돕습니다.</p>
-          <ul><li>결산 체계 및 회계처리 자문</li><li>원가계산 체계 구축</li><li>내부통제 구조 설계</li><li>경영·경제정보 조사 및 분석</li></ul></div>
+      <div class="sd" id="sv-ma">
+        <div><span class="k">Merger &amp; Demerger</span><h3>합병·분할 세무·회계</h3></div>
+        <div><p class="lead2">합병과 분할은 세무 요건과 회계처리, 신고 일정이 함께 맞물립니다. 이로회계법인도 분할을 통해 설립되었습니다.</p>
+          <dl class="sdl"><dt>언제 필요한가</dt><dd>회사 합병, 인적·물적 분할, 사업부 분리나 지배구조 개편을 검토할 때</dd><dt>이로가 하는 일</dt><dd>적격합병·적격분할 요건 검토, 과세이연 검토, 합병·분할 회계처리, 관련 세무 신고</dd><dt>진행 순서</dt><dd>목적·구조 확인 → 세무 요건 검토 → 회계처리 설계 → 신고·사후관리</dd><dt>결과물</dt><dd>세무 검토 의견서, 회계처리 방안</dd></dl></div>
       </div>
+      <div class="sd" id="sv-fund">
+        <div><span class="k">Fund &amp; SPC</span><h3>PEF·SPC 전문 기장</h3></div>
+        <div><p class="lead2">펀드와 SPC는 일반 회사와 장부 구조와 보고 방식이 다릅니다. 투자 구조를 이해하는 회계사가 직접 관리합니다.</p>
+          <dl class="sdl"><dt>언제 필요한가</dt><dd>PEF, 신기술사업투자조합 등 투자조합이나 프로젝트 SPC를 설립·운용할 때</dd><dt>이로가 하는 일</dt><dd>기장과 결산, 투자자 보고용 재무제표, 세무 신고, 외부감사 대응 자료 준비</dd><dt>진행 순서</dt><dd>구조·계약 확인 → 계정 체계 설계 → 정기 기장·결산 → 보고·신고</dd><dt>결과물</dt><dd>정기 재무보고, 결산 재무제표</dd></dl></div>
+      </div>
+      <div class="sd" id="sv-solar">
+        <div><span class="k">Solar</span><h3>태양광 자동기장</h3></div>
+        <div><p class="lead2">태양광 발전사업자를 위한 자동기장입니다. 자료만 보내 주시면 장부 작성부터 결산, 세무 신고까지 정해진 절차에 따라 처리합니다.</p>
+          <a class="go-link" href="/solar/">태양광 기장 페이지 보기 →</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="blk" id="sv-basic">
+    <div class="wrap">
+      <p class="eyebrow">Core Services</p>
+      <h2>기본 업무</h2>
+      <p class="intro">감사와 세무, 실사·평가 등 기업 운영에 필요한 업무를 같은 품질로 수행합니다.</p>
+      <div class="bgrid"><div><h3>회계감사</h3><p>외부감사법에 따른 법정감사</p></div><div><h3>임의감사·검토</h3><p>목적에 맞춘 감사와 재무제표 검토</p></div><div><h3>세무조정·신고</h3><p>법인세·부가가치세 신고와 세무조정</p></div><div><h3>세무기장</h3><p>법인·개인사업자 기장과 결산</p></div><div><h3>상속·증여·가업승계</h3><p>상속·증여 신고와 승계 설계</p></div><div><h3>재무실사</h3><p>인수·투자 전 재무실사(FDD)</p></div><div><h3>기업가치평가</h3><p>주식·지분 및 기업가치 평가</p></div><div><h3>내부회계관리제도</h3><p>내부회계관리제도 검토·자문</p></div><div><h3>IFRS 전환</h3><p>K-IFRS 도입과 전환 자문</p></div></div>
+      <div class="btns" style="margin-top:28px"><a class="btn go" href="#contact">우리 회사에 이로운 길 찾기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
   </section>
 </div>
@@ -433,62 +477,6 @@ img{max-width:100%}
   </section>
 </div>
 
-<!-- SOLAR -->
-<div class="view" id="v-solar">
-  <div class="sol-hero">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Solar Bookkeeping</p>
-        <h1>태양광 발전사업자를 위한<br>자동기장</h1>
-        <p class="lead">발전소 운영에만 집중하세요. 장부 작성부터 결산, 세무 신고까지 이로회계법인이 정해진 절차에 따라 처리합니다.</p>
-        <div class="btns"><a class="btn go" href="#contact">태양광 기장 상담하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      </div>
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 200 200">
-          <circle cx="132" cy="62" r="34" fill="#7E9A8C"/>
-          <g stroke="#7E9A8C" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M132 10v10M132 104v10M80 62h10M174 62h10M95 25l7 7M162 92l7 7M169 25l-7 7M102 92l-7 7"/></g>
-          <path fill="#F2F4F2" d="M14 190 C 22 140, 70 112, 130 104 L 134 118 C 90 128, 74 156, 78 190 Z"/>
-        </svg>
-      </div>
-    </div>
-  </div>
-
-  <section class="blk">
-    <div class="wrap">
-      <p class="eyebrow">For</p>
-      <h2>이런 분께 맞습니다</h2>
-      <div class="who" style="margin-top:28px">
-        <div><h3>개인 발전사업자</h3><p>발전소 한두 곳을 운영하며 장부와 신고를 따로 챙기기 번거로운 분</p></div>
-        <div><h3>여러 발전소를 운영하는 법인</h3><p>발전소가 늘어날수록 늘어나는 기장·신고 업무를 한 번에 맡기고 싶은 법인</p></div>
-        <div><h3>발전소 SPC·투자 법인</h3><p>프로젝트 단위로 설립된 SPC의 기장, 결산과 투자자 보고가 필요한 경우</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="blk">
-    <div class="wrap">
-      <p class="eyebrow">Process</p>
-      <h2>진행 과정</h2>
-      <p class="intro">처음 한 번 기본 정보를 등록하시면, 이후에는 자료만 보내 주시면 됩니다.</p>
-      <ol class="steps">
-        <li><h3>기본정보 등록</h3><p>발전소와 사업자 정보, 계약 현황을 한 번 정리합니다.</p></li>
-        <li><h3>자료 수령</h3><p>전력 판매·REC 정산 내역과 증빙을 정해진 방식으로 받습니다.</p></li>
-        <li><h3>장부 작성·결산</h3><p>받은 자료를 자동으로 반영해 장부를 만들고 결산합니다.</p></li>
-        <li><h3>세무 신고</h3><p>원천세, 부가가치세 신고와 세무조정까지 일정에 맞춰 처리합니다.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="blk">
-    <div class="wrap">
-      <div class="cta">
-        <div><h2>발전소 장부, 이로에 맡겨 보세요</h2><p>운영 중인 발전소 현황을 알려 주시면 맞는 기장 방식을 안내해 드립니다.</p></div>
-        <div class="btns"><a class="btn go" href="#contact">태양광 기장 상담하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      </div>
-    </div>
-  </section>
-</div>
-
 <!-- CONTACT -->
 <div class="view" id="v-contact">
   <section class="blk">
@@ -519,20 +507,20 @@ img{max-width:100%}
         <div class="fld" role="group" aria-labelledby="svc-lb">
           <div class="lb"><span id="svc-lb">문의 서비스<span class="req">*</span></span><small>최대 3개까지 선택하실 수 있습니다.</small></div>
           <div class="chips5" id="svc">
-            <label><input type="checkbox" value="회계감사"><span>회계감사</span></label>
-            <label><input type="checkbox" value="임의감사"><span>임의감사</span></label>
-            <label><input type="checkbox" value="세무기장"><span>세무기장</span></label>
-            <label><input type="checkbox" value="세무조정·신고"><span>세무조정·신고</span></label>
-            <label><input type="checkbox" value="상속·증여"><span>상속·증여</span></label>
-            <label><input type="checkbox" value="가업승계"><span>가업승계</span></label>
+            <label><input type="checkbox" value="거래구조 세무검토"><span>거래구조 세무검토</span></label>
             <label><input type="checkbox" value="세무조사 대응"><span>세무조사 대응</span></label>
+            <label><input type="checkbox" value="경정청구"><span>경정청구</span></label>
+            <label><input type="checkbox" value="합병·분할"><span>합병·분할</span></label>
+            <label><input type="checkbox" value="PEF·SPC 기장"><span>PEF·SPC 기장</span></label>
+            <label><input type="checkbox" value="태양광 기장"><span>태양광 기장</span></label>
+            <label><input type="checkbox" value="회계감사"><span>회계감사</span></label>
+            <label><input type="checkbox" value="세무조정·신고"><span>세무조정·신고</span></label>
+            <label><input type="checkbox" value="세무기장"><span>세무기장</span></label>
             <label><input type="checkbox" value="재무실사"><span>재무실사</span></label>
             <label><input type="checkbox" value="기업가치평가"><span>기업가치평가</span></label>
-            <label><input type="checkbox" value="세법상 주식평가"><span>세법상 주식평가</span></label>
-            <label><input type="checkbox" value="합병 및 분할"><span>합병 및 분할</span></label>
+            <label><input type="checkbox" value="상속·증여·가업승계"><span>상속·증여·가업승계</span></label>
             <label><input type="checkbox" value="IFRS 전환"><span>IFRS 전환</span></label>
             <label><input type="checkbox" value="내부회계관리제도"><span>내부회계관리제도</span></label>
-            <label><input type="checkbox" value="결산·회계자문"><span>결산·회계자문</span></label>
             <label><input type="checkbox" value="기타"><span>기타</span></label>
           </div>
         </div>
@@ -583,9 +571,10 @@ img{max-width:100%}
 
 <script>
 (function(){
-  var views=['home','about','services','people','solar','location','contact'];
+  var views=['home','about','services','people','location','contact'];
   function show(){
-    var h=(location.hash||'').replace('#','');
+    var full=(location.hash||'').replace('#',''),parts=full.split('/'),h=parts[0],sub=parts[1]||'';
+    if(h==='solar'){location.replace('/solar/');return;}
     if(views.indexOf(h)<0) h='home';
     views.forEach(function(v){document.getElementById('v-'+v).classList.toggle('on',v===h);});
     document.querySelectorAll('nav a').forEach(function(a){
@@ -594,9 +583,10 @@ img{max-width:100%}
     document.body.classList.toggle('on-contact',h==='contact');
     if(h!=='contact'&&window.__resetConsult&&!document.getElementById('cf-done').hidden) window.__resetConsult();
     window.scrollTo(0,0);
+    if(h==='services'&&sub){var t=document.getElementById('sv-'+sub);if(t){var hd=document.querySelector('header').offsetHeight;window.scrollTo(0,t.getBoundingClientRect().top+window.pageYOffset-hd-12);}}
+    if(h==='contact'&&sub==='solar'){var c=document.querySelector('#svc input[value="태양광 기장"]');if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change'));}}
   }
   window.addEventListener('hashchange',show);
-  show();
   document.querySelectorAll('.copy').forEach(function(b){
     b.addEventListener('click',function(){
       var t=b.getAttribute('data-copy');
@@ -632,6 +622,7 @@ img{max-width:100%}
       .then(function(r){if(!r.ok)throw 0;f.hidden=true;document.getElementById('cf-done').hidden=false;window.scrollTo(0,0);})
       .catch(function(){msg.textContent='전송에 실패했습니다. 잠시 후 다시 시도하시거나 02-6263-0263으로 연락 주세요.';btn.disabled=false;});
   });
+  show();
   function sel(b){var dd=b.previousElementSibling;var r=document.createRange();r.selectNodeContents(dd);var s=getSelection();s.removeAllRanges();s.addRange(r);}
 })();
 </script>
