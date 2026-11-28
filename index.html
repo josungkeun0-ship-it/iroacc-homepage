@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>이로회계법인 | The Road to Better</title>
-<meta name="description" content="이로회계법인 - 거래구조 세무검토, 세무조사 대응, 경정청구, 합병·분할 세무·회계, PEF·SPC 기장, 태양광 자동기장과 회계감사·세무. 02-6263-0263">
+<meta name="description" content="이로회계법인 - 거래구조 세무검토, 세무조사 대응, 경정청구, 합병·분할 세무·회계, 가업승계, PEF·SPC 기장, 태양광 자동기장과 회계감사·세무. 02-6263-0263">
 <meta property="og:title" content="이로회계법인">
-<meta property="og:description" content="회계감사 · 세무 · 재무실사·가치평가 · 경영자문">
-<meta property="og:url" content="https://www.iroacc.com/">
+<meta property="og:description" content="거래구조 세무검토 · 세무조사 대응 · 경정청구 · 합병·분할 · 가업승계 · PEF·SPC 기장 · 태양광 자동기장">
+<meta property="og:url" content="https://iroacc.com/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://iroacc.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="이로회계법인">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%228%2030%20178%20162%22%3E%3Cpath%20fill%3D%22%231E2B2A%22%20d%3D%22M14%20186%20C%2022%20118%2C%2086%2066%2C%20160%2040%20L%20168%2056%20C%20112%2084%2C%2088%20130%2C%2090%20186%20Z%22/%3E%3Cpath%20fill%3D%22%231E2B2A%22%20d%3D%22M98%20186%20C%20128%20150%2C%20148%20106%2C%20169%2057%20L%20178%2063%20C%20170%20110%2C%20168%20150%2C%20174%20186%20Z%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,7 +61,7 @@ nav a{white-space:nowrap;text-decoration:none;font-size:15px;font-weight:500;col
 nav a:hover{color:var(--on-ink)}
 nav a[aria-current="page"]{color:var(--on-ink);background:rgba(255,255,255,.08)}
 nav a:focus-visible,.btn:focus-visible,.copy:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
-@media (max-width:760px){.hd{flex-direction:column;align-items:flex-start;gap:4px;padding-block:12px 6px}nav{width:100%;margin-left:-12px}}
+@media (max-width:760px){.hd{flex-direction:column;align-items:flex-start;gap:4px;padding-block:12px 6px}nav{width:calc(100% + 16px);margin-left:-8px;gap:0;justify-content:space-between}nav a{padding:8px 7px;font-size:14px}}
 
 /* views */
 .view{display:none}
@@ -201,7 +206,7 @@ form.cf{max-width:860px}
 .fld textarea{min-height:160px;resize:vertical}
 .fld input:focus,.fld textarea:focus{outline:2px solid var(--sage);outline-offset:-1px;border-color:var(--sage)}
 .fld ::placeholder{color:#9AA5A2}
-.chips5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.chips5{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .chips5 label{position:relative;display:block;min-width:0}
 .chips5 input{position:absolute;opacity:0;pointer-events:none}
 .chips5 span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px;border:1px solid var(--line);background:var(--card);border-radius:4px;cursor:pointer;font-size:15px;transition:border-color .15s,background .15s}
@@ -251,9 +256,11 @@ form.cf{max-width:860px}
 .spec h3{font-size:20px;line-height:1.45;margin:4px 0 0}
 .spec p{margin:0;color:var(--muted);font-size:15px}
 .spec .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;color:#5E7F70}
-@media (max-width:900px){.spec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.spec a:last-child:nth-child(3n+1){grid-column:1/-1}
+@media (max-width:900px){.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.spec a:last-child{grid-column:auto}.spec a:last-child:nth-child(2n+1){grid-column:1/-1}}
 @media (max-width:560px){.spec{grid-template-columns:1fr}}
 .basic{margin-top:44px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+@media (max-width:640px){.basic{flex-direction:column;align-items:flex-start;gap:12px}.basic .chips{width:100%}}
 .basic b{font-size:15px;white-space:nowrap}
 .basic .chips{flex:1;min-width:0}
 .sdl{display:grid;grid-template-columns:96px 1fr;gap:10px 20px;margin:0}
@@ -341,8 +348,8 @@ img{max-width:100%}
       <p class="eyebrow">Specialties</p>
       <h2>이로가 잘하는 일</h2>
       <p class="intro">이런 상황이라면 이로회계법인과 먼저 이야기해 보세요.</p>
-      <div class="spec"><a href="/deal/"><span class="k">거래구조 세무검토</span><h3>거래를 앞두고 세금이 걱정될 때</h3><p>양수도, 지분 구조 변경, 투자 유치 전에 구조별 세부담을 비교합니다.</p><span class="more">자세히 보기 →</span></a><a href="/tax-audit/"><span class="k">세무조사 대응</span><h3>세무조사 통지를 받았을 때</h3><p>조사 범위를 파악하고 쟁점별 소명과 불복 절차까지 함께 준비합니다.</p><span class="more">자세히 보기 →</span></a><a href="/refund/"><span class="k">경정청구</span><h3>세금을 더 낸 것 같을 때</h3><p>지난 신고를 다시 검토해 놓친 공제·감면을 찾고 경정청구를 진행합니다.</p><span class="more">자세히 보기 →</span></a><a href="/merger/"><span class="k">합병·분할 세무·회계</span><h3>합병·분할을 검토할 때</h3><p>세무 요건 검토부터 회계처리, 관련 신고까지 한 번에 진행합니다.</p><span class="more">자세히 보기 →</span></a><a href="/fund/"><span class="k">PEF·SPC 전문 기장</span><h3>펀드·SPC를 운용할 때</h3><p>PEF, 투자조합, 프로젝트 SPC의 기장과 결산, 투자자 보고를 맡습니다.</p><span class="more">자세히 보기 →</span></a><a href="/solar/"><span class="k">태양광 자동기장</span><h3>태양광 발전소를 운영할 때</h3><p>자료만 보내 주시면 장부 작성, 결산, 세무 신고까지 정해진 절차로 처리합니다.</p><span class="more">태양광 페이지 보기 →</span></a></div>
-      <div class="basic"><b>기본 업무</b><div class="chips"><span class="chip">회계감사</span><span class="chip">임의감사·검토</span><span class="chip">세무조정·신고</span><span class="chip">세무기장</span><span class="chip">상속·증여·가업승계</span><span class="chip">재무실사</span><span class="chip">기업가치평가</span><span class="chip">내부회계관리제도</span><span class="chip">IFRS 전환</span></div><a class="go-link" href="#services/basic" style="font-weight:700;color:#5E7F70;text-decoration:none;font-size:14px">기본 업무 보기 →</a></div>
+      <div class="spec"><a href="/deal/"><span class="k">거래구조 세무검토</span><h3>거래를 앞두고 세금이 걱정될 때</h3><p>양수도, 지분 구조 변경, 투자 유치 전에 구조별 세부담을 비교합니다.</p><span class="more">자세히 보기 →</span></a><a href="/tax-audit/"><span class="k">세무조사 대응</span><h3>세무조사 통지를 받았을 때</h3><p>조사 범위를 파악하고 쟁점별 소명과 불복 절차까지 함께 준비합니다.</p><span class="more">자세히 보기 →</span></a><a href="/refund/"><span class="k">경정청구</span><h3>세금을 더 낸 것 같을 때</h3><p>지난 신고를 다시 검토해 놓친 공제·감면을 찾고 경정청구를 진행합니다.</p><span class="more">자세히 보기 →</span></a><a href="/merger/"><span class="k">합병·분할 세무·회계</span><h3>합병·분할을 검토할 때</h3><p>세무 요건 검토부터 회계처리, 관련 신고까지 한 번에 진행합니다.</p><span class="more">자세히 보기 →</span></a><a href="/succession/"><span class="k">가업승계</span><h3>회사를 다음 세대에 넘길 때</h3><p>가업상속공제·증여세 특례 요건 검토부터 지분 이전 구조 설계까지 미리 준비합니다.</p><span class="more">자세히 보기 →</span></a><a href="/fund/"><span class="k">PEF·SPC 전문 기장</span><h3>펀드·SPC를 운용할 때</h3><p>PEF, 투자조합, 프로젝트 SPC의 기장과 결산, 투자자 보고를 맡습니다.</p><span class="more">자세히 보기 →</span></a><a href="/solar/"><span class="k">태양광 자동기장</span><h3>태양광 발전소를 운영할 때</h3><p>자료만 보내 주시면 장부 작성, 결산, 세무 신고까지 정해진 절차로 처리합니다.</p><span class="more">태양광 페이지 보기 →</span></a></div>
+      <div class="basic"><b>기본 업무</b><div class="chips"><span class="chip">회계감사</span><span class="chip">임의감사·검토</span><span class="chip">세무조정·신고</span><span class="chip">세무기장</span><span class="chip">상속·증여</span><span class="chip">재무실사</span><span class="chip">기업가치평가</span><span class="chip">내부회계관리제도</span><span class="chip">IFRS 전환</span></div><a class="go-link" href="#services/basic" style="font-weight:700;color:#5E7F70;text-decoration:none;font-size:14px">기본 업무 보기 →</a></div>
     </div>
   </section>
 
@@ -425,6 +432,12 @@ img{max-width:100%}
           <dl class="sdl"><dt>언제 필요한가</dt><dd>회사 합병, 인적·물적 분할, 사업부 분리나 지배구조 개편을 검토할 때</dd><dt>이로가 하는 일</dt><dd>적격합병·적격분할 요건 검토, 과세이연 검토, 합병·분할 회계처리, 관련 세무 신고</dd><dt>진행 순서</dt><dd>목적·구조 확인 → 세무 요건 검토 → 회계처리 설계 → 신고·사후관리</dd><dt>결과물</dt><dd>세무 검토 의견서, 회계처리 방안</dd></dl>
           <a class="go-link" href="/merger/">좀 더 알아보기 →</a></div>
       </div>
+      <div class="sd" id="sv-succ">
+        <div><span class="k">Business Succession</span><h3>가업승계</h3></div>
+        <div><p class="lead2">가업승계는 상속세·증여세, 공제·특례 요건, 지분 구조가 함께 얽힙니다. 승계 시점보다 몇 년 앞서 준비할수록 선택지가 넓어집니다.</p>
+          <dl class="sdl"><dt>언제 필요한가</dt><dd>자녀에게 회사를 물려줄 계획이 있거나, 대표 지분 증여·상속을 앞두고 있을 때</dd><dt>이로가 하는 일</dt><dd>가업상속공제·가업승계 증여세 과세특례 요건 검토, 비상장주식 평가, 지분 이전 구조 설계, 상속·증여세 신고</dd><dt>진행 순서</dt><dd>현황 파악 → 요건 검토 → 승계 구조 설계 → 실행·사후관리</dd><dt>결과물</dt><dd>승계 계획 보고서, 주식평가 보고서, 상속·증여세 신고</dd></dl>
+          <a class="go-link" href="/succession/">좀 더 알아보기 →</a></div>
+      </div>
       <div class="sd" id="sv-fund">
         <div><span class="k">Fund &amp; SPC</span><h3>PEF·SPC 전문 기장</h3></div>
         <div><p class="lead2">펀드와 SPC는 일반 회사와 장부 구조와 보고 방식이 다릅니다. 투자 구조를 이해하는 회계사가 직접 관리합니다.</p>
@@ -443,7 +456,7 @@ img{max-width:100%}
       <p class="eyebrow">Core Services</p>
       <h2>기본 업무</h2>
       <p class="intro">감사와 세무, 실사·평가 등 기업 운영에 필요한 업무를 같은 품질로 수행합니다.</p>
-      <div class="bgrid"><div><h3>회계감사</h3><p>외부감사법에 따른 법정감사</p></div><div><h3>임의감사·검토</h3><p>목적에 맞춘 감사와 재무제표 검토</p></div><div><h3>세무조정·신고</h3><p>법인세·부가가치세 신고와 세무조정</p></div><div><h3>세무기장</h3><p>법인·개인사업자 기장과 결산</p></div><div><h3>상속·증여·가업승계</h3><p>상속·증여 신고와 승계 설계</p></div><div><h3>재무실사</h3><p>인수·투자 전 재무실사(FDD)</p></div><div><h3>기업가치평가</h3><p>주식·지분 및 기업가치 평가</p></div><div><h3>내부회계관리제도</h3><p>내부회계관리제도 검토·자문</p></div><div><h3>IFRS 전환</h3><p>K-IFRS 도입과 전환 자문</p></div></div>
+      <div class="bgrid"><div><h3>회계감사</h3><p>외부감사법에 따른 법정감사</p></div><div><h3>임의감사·검토</h3><p>목적에 맞춘 감사와 재무제표 검토</p></div><div><h3>세무조정·신고</h3><p>법인세·부가가치세 신고와 세무조정</p></div><div><h3>세무기장</h3><p>법인·개인사업자 기장과 결산</p></div><div><h3>상속·증여</h3><p>상속·증여세 신고와 절세 검토</p></div><div><h3>재무실사</h3><p>인수·투자 전 재무실사(FDD)</p></div><div><h3>기업가치평가</h3><p>주식·지분 및 기업가치 평가</p></div><div><h3>내부회계관리제도</h3><p>내부회계관리제도 검토·자문</p></div><div><h3>IFRS 전환</h3><p>K-IFRS 도입과 전환 자문</p></div></div>
       <div class="btns" style="margin-top:28px"><a class="btn go" href="#contact">우리 회사에 이로운 길 찾기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
   </section>
@@ -529,6 +542,7 @@ img{max-width:100%}
             <label><input type="checkbox" value="세무조사 대응"><span>세무조사 대응</span></label>
             <label><input type="checkbox" value="경정청구"><span>경정청구</span></label>
             <label><input type="checkbox" value="합병·분할"><span>합병·분할</span></label>
+            <label><input type="checkbox" value="가업승계"><span>가업승계</span></label>
             <label><input type="checkbox" value="PEF·SPC 기장"><span>PEF·SPC 기장</span></label>
             <label><input type="checkbox" value="태양광 기장"><span>태양광 기장</span></label>
             <label><input type="checkbox" value="회계감사"><span>회계감사</span></label>
@@ -536,7 +550,7 @@ img{max-width:100%}
             <label><input type="checkbox" value="세무기장"><span>세무기장</span></label>
             <label><input type="checkbox" value="재무실사"><span>재무실사</span></label>
             <label><input type="checkbox" value="기업가치평가"><span>기업가치평가</span></label>
-            <label><input type="checkbox" value="상속·증여·가업승계"><span>상속·증여·가업승계</span></label>
+            <label><input type="checkbox" value="상속·증여"><span>상속·증여</span></label>
             <label><input type="checkbox" value="IFRS 전환"><span>IFRS 전환</span></label>
             <label><input type="checkbox" value="내부회계관리제도"><span>내부회계관리제도</span></label>
             <label><input type="checkbox" value="기타"><span>기타</span></label>
@@ -602,7 +616,7 @@ img{max-width:100%}
     if(h!=='contact'&&window.__resetConsult&&!document.getElementById('cf-done').hidden) window.__resetConsult();
     window.scrollTo(0,0);
     if(h==='services'&&sub){var t=document.getElementById('sv-'+sub);if(t){var hd=document.querySelector('header').offsetHeight;window.scrollTo(0,t.getBoundingClientRect().top+window.pageYOffset-hd-12);}}
-    var svcMap={solar:'태양광 기장',deal:'거래구조 세무검토',audit:'세무조사 대응',refund:'경정청구',fund:'PEF·SPC 기장',ma:'합병·분할'};
+    var svcMap={solar:'태양광 기장',deal:'거래구조 세무검토',audit:'세무조사 대응',refund:'경정청구',fund:'PEF·SPC 기장',ma:'합병·분할',succ:'가업승계'};
     if(h==='contact'&&svcMap[sub]){var c=document.querySelector('#svc input[value="'+svcMap[sub]+'"]');if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change'));}}
   }
   window.addEventListener('hashchange',show);
