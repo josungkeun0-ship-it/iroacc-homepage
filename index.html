@@ -217,6 +217,25 @@ form.cf{max-width:860px}
 .btn.sec2{background:transparent;border-color:var(--line);color:inherit;font:inherit;font-weight:700;font-size:15px}
 .btn.sec2:hover{border-color:var(--sage)}
 
+/* solar page */
+.sol-hero{background:var(--ink);color:var(--on-ink);overflow:hidden}
+.sol-hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding-block:72px 80px}
+.sol-hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.25;font-weight:900;letter-spacing:-.02em;margin:0 0 18px}
+.sol-hero p.lead{color:var(--on-ink-muted);font-size:17px;max-width:34em;margin:0 0 30px}
+.sol-hero .art svg{width:min(100%,300px);height:auto;display:block;margin-left:auto}
+@media (max-width:760px){.sol-hero .wrap{grid-template-columns:1fr;padding-block:44px 52px}.sol-hero .art{order:-1}.sol-hero .art svg{width:120px;margin:0}}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.who div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px;min-width:0}
+.who p{margin:0;color:var(--muted);font-size:15px}
+@media (max-width:760px){.who{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:st;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.steps li{padding:26px 22px;border-right:1px solid var(--line);counter-increment:st;min-width:0}
+.steps li:last-child{border-right:0}
+.steps li::before{content:counter(st,decimal-leading-zero);display:block;font-family:var(--f-en);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--sage);margin-bottom:10px}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(2){border-right:0}.steps li:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.steps li{border-right:0;border-bottom:1px solid var(--line)}.steps li:last-child{border-bottom:0}}
+
 footer{background:var(--ink);color:var(--on-ink-muted);font-size:14px}
 footer .wrap{padding-block:36px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer .fb{display:flex;align-items:center;gap:8px;color:var(--on-ink);font-weight:900;font-size:16px}
@@ -248,6 +267,7 @@ img{max-width:100%}
       <a href="#about">회사소개</a>
       <a href="#services">업무분야</a>
       <a href="#people">구성원</a>
+      <a href="#solar">태양광 기장</a>
       <a href="#location">오시는 길</a>
       <a href="#contact">상담 신청</a>
     </nav>
@@ -413,6 +433,62 @@ img{max-width:100%}
   </section>
 </div>
 
+<!-- SOLAR -->
+<div class="view" id="v-solar">
+  <div class="sol-hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Solar Bookkeeping</p>
+        <h1>태양광 발전사업자를 위한<br>자동기장</h1>
+        <p class="lead">발전소 운영에만 집중하세요. 장부 작성부터 결산, 세무 신고까지 이로회계법인이 정해진 절차에 따라 처리합니다.</p>
+        <div class="btns"><a class="btn go" href="#contact">태양광 기장 상담하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <circle cx="132" cy="62" r="34" fill="#7E9A8C"/>
+          <g stroke="#7E9A8C" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M132 10v10M132 104v10M80 62h10M174 62h10M95 25l7 7M162 92l7 7M169 25l-7 7M102 92l-7 7"/></g>
+          <path fill="#F2F4F2" d="M14 190 C 22 140, 70 112, 130 104 L 134 118 C 90 128, 74 156, 78 190 Z"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section class="blk">
+    <div class="wrap">
+      <p class="eyebrow">For</p>
+      <h2>이런 분께 맞습니다</h2>
+      <div class="who" style="margin-top:28px">
+        <div><h3>개인 발전사업자</h3><p>발전소 한두 곳을 운영하며 장부와 신고를 따로 챙기기 번거로운 분</p></div>
+        <div><h3>여러 발전소를 운영하는 법인</h3><p>발전소가 늘어날수록 늘어나는 기장·신고 업무를 한 번에 맡기고 싶은 법인</p></div>
+        <div><h3>발전소 SPC·투자 법인</h3><p>프로젝트 단위로 설립된 SPC의 기장, 결산과 투자자 보고가 필요한 경우</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="wrap">
+      <p class="eyebrow">Process</p>
+      <h2>진행 과정</h2>
+      <p class="intro">처음 한 번 기본 정보를 등록하시면, 이후에는 자료만 보내 주시면 됩니다.</p>
+      <ol class="steps">
+        <li><h3>기본정보 등록</h3><p>발전소와 사업자 정보, 계약 현황을 한 번 정리합니다.</p></li>
+        <li><h3>자료 수령</h3><p>전력 판매·REC 정산 내역과 증빙을 정해진 방식으로 받습니다.</p></li>
+        <li><h3>장부 작성·결산</h3><p>받은 자료를 자동으로 반영해 장부를 만들고 결산합니다.</p></li>
+        <li><h3>세무 신고</h3><p>원천세, 부가가치세 신고와 세무조정까지 일정에 맞춰 처리합니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="wrap">
+      <div class="cta">
+        <div><h2>발전소 장부, 이로에 맡겨 보세요</h2><p>운영 중인 발전소 현황을 알려 주시면 맞는 기장 방식을 안내해 드립니다.</p></div>
+        <div class="btns"><a class="btn go" href="#contact">태양광 기장 상담하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- CONTACT -->
 <div class="view" id="v-contact">
   <section class="blk">
@@ -507,7 +583,7 @@ img{max-width:100%}
 
 <script>
 (function(){
-  var views=['home','about','services','people','location','contact'];
+  var views=['home','about','services','people','solar','location','contact'];
   function show(){
     var h=(location.hash||'').replace('#','');
     if(views.indexOf(h)<0) h='home';
