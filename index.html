@@ -167,6 +167,54 @@ h3{font-size:19px;font-weight:700;margin:0 0 8px}
 .cta h2{margin:0 0 4px}
 .cta p{margin:0;color:var(--on-ink-muted)}
 
+/* consult button */
+.btn.go{background:linear-gradient(100deg,#8FAE9E,#5E7F70);color:#fff;font-size:16px;padding:14px 22px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.btn.go:hover{filter:brightness(1.06)}
+.btn.go svg{width:18px;height:18px;flex:none}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.14);backdrop-filter:blur(8px)}
+.fab .ic{width:46px;height:46px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:#5E7F70;flex:none}
+.fab .ic svg{width:24px;height:24px}
+.fab .btn.go{box-shadow:none;padding:12px 18px}
+body.on-contact .fab{display:none}
+@media (max-width:520px){.fab{left:16px;right:16px}.fab .btn.go{flex:1;justify-content:center}}
+
+/* consult form */
+.ct-head h1{font-size:clamp(34px,5vw,56px);line-height:1.2;font-weight:900;letter-spacing:-.02em;margin:0 0 16px}
+.ct-head h1 i{font-style:normal;color:var(--sage)}
+.ct-head p{color:var(--muted);font-size:17px;margin:0}
+.ct-note{border-top:1px solid var(--line);margin-top:32px;padding-top:28px;color:var(--muted)}
+.ct-note p{margin:0}
+form.cf{max-width:860px}
+.fld{margin-top:34px}
+.fld>label{display:block;font-weight:700;font-size:17px;margin-bottom:12px}
+.fld .lb{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:17px;margin-bottom:12px}
+.fld .lb small{font-weight:400;font-size:14px;color:var(--muted)}
+.req{color:var(--sage);margin-left:4px}
+.fld input[type=text],.fld input[type=email],.fld input[type=tel],.fld textarea{width:100%;font:inherit;font-size:16px;padding:16px 18px;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:4px}
+.fld textarea{min-height:160px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:2px solid var(--sage);outline-offset:-1px;border-color:var(--sage)}
+.fld ::placeholder{color:#9AA5A2}
+.chips5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.chips5 label{position:relative;display:block;min-width:0}
+.chips5 input{position:absolute;opacity:0;pointer-events:none}
+.chips5 span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px;border:1px solid var(--line);background:var(--card);border-radius:4px;cursor:pointer;font-size:15px;transition:border-color .15s,background .15s}
+.chips5 span:hover{border-color:var(--sage)}
+.chips5 input:checked+span{border-color:#5E7F70;background:color-mix(in srgb,var(--sage) 20%,var(--card));font-weight:700}
+.chips5 input:focus-visible+span{outline:2px solid var(--sage);outline-offset:2px}
+.chips5 input:disabled+span{opacity:.45;cursor:not-allowed}
+@media (max-width:760px){.chips5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:420px){.chips5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.agree{margin-top:34px;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:18px 20px;font-size:14px;color:var(--muted)}
+.agree dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 14px}
+.agree dt{font-weight:700;color:inherit}.agree dd{margin:0}
+.agree label{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:700;color:var(--fg,#1E2B2A);cursor:pointer}
+.agree input{width:18px;height:18px;accent-color:#5E7F70}
+.cf .submit{margin-top:34px;width:100%;justify-content:center;font-size:17px;padding:18px}
+.cf .msg{margin-top:14px;font-size:15px;color:#B3412E;min-height:1.5em}
+.done{max-width:860px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:40px;text-align:center}
+.done h2{margin-bottom:8px}.done p{color:var(--muted);margin:0}
+.hp{position:absolute;left:-9999px}
+
 footer{background:var(--ink);color:var(--on-ink-muted);font-size:14px}
 footer .wrap{padding-block:36px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer .fb{display:flex;align-items:center;gap:8px;color:var(--on-ink);font-weight:900;font-size:16px}
@@ -199,6 +247,7 @@ img{max-width:100%}
       <a href="#services">업무분야</a>
       <a href="#people">구성원</a>
       <a href="#location">오시는 길</a>
+      <a href="#contact">상담 신청</a>
     </nav>
   </div>
 </header>
@@ -213,7 +262,7 @@ img{max-width:100%}
         <h1>숫자가 가리키는 길,<br>이로운 방향으로 함께 갑니다</h1>
         <p class="lead">이로회계법인은 회계감사, 세무, 재무실사와 가치평가, 경영자문을 한곳에서 제공하는 회계법인입니다. 정확한 숫자를 바탕으로 고객이 내려야 할 판단을 분명하게 돕습니다.</p>
         <div class="btns">
-          <a class="btn pri" href="#location">상담 문의</a>
+          <a class="btn go" href="#contact">1:1 무료 상담 신청하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn sec" href="#services">업무분야 보기</a>
         </div>
       </div>
@@ -243,8 +292,8 @@ img{max-width:100%}
   <section class="blk">
     <div class="wrap">
       <div class="cta">
-        <div><h2>회계·세무 고민, 먼저 이야기해 주세요</h2><p>전화나 이메일로 문의하시면 담당 공인회계사가 직접 답변드립니다.</p></div>
-        <div class="btns"><a class="btn pri" href="#location">연락처 보기</a></div>
+        <div><h2>회계·세무 고민, 먼저 이야기해 주세요</h2><p>상담을 신청하시면 담당 공인회계사가 직접 연락드립니다.</p></div>
+        <div class="btns"><a class="btn go" href="#contact">1:1 무료 상담 신청하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn sec" href="#location">연락처 보기</a></div>
       </div>
     </div>
   </section>
@@ -361,7 +410,84 @@ img{max-width:100%}
     </div>
   </section>
 </div>
+
+<!-- CONTACT -->
+<div class="view" id="v-contact">
+  <section class="blk">
+    <div class="wrap">
+      <div class="ct-head">
+        <h1>이로회계법인과<br>이로운 길 상담하기<i>.</i></h1>
+        <p>궁금한 점을 남겨 주세요. 이로회계법인이 연락드리겠습니다.</p>
+      </div>
+      <div class="ct-note">
+        <p>접수하신 순서에 따라 최대한 신속하게 연락드리고 있습니다.</p>
+        <p>모든 항목은 필수 입력사항이며, 빠짐없이 작성해 주셔야 정상적으로 상담이 진행됩니다.</p>
+      </div>
+
+      <form class="cf" id="cf" name="consult" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="consult">
+        <p class="hp"><label>비워 두세요 <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" name="services" id="services">
+
+        <div class="fld"><label for="f-name">이름<span class="req">*</span></label>
+          <input type="text" id="f-name" name="name" placeholder="예) 김이로" autocomplete="name" required></div>
+        <div class="fld"><label for="f-email">이메일<span class="req">*</span></label>
+          <input type="email" id="f-email" name="email" placeholder="답변 받을 이메일 주소" autocomplete="email" required></div>
+        <div class="fld"><label for="f-tel">연락처<span class="req">*</span></label>
+          <input type="tel" id="f-tel" name="phone" placeholder="010-1234-5678 또는 02-1234-5678" autocomplete="tel" required></div>
+        <div class="fld"><label for="f-co">업체/회사명<span class="req">*</span></label>
+          <input type="text" id="f-co" name="company" placeholder="예) 주식회사 이로" autocomplete="organization" required></div>
+
+        <div class="fld" role="group" aria-labelledby="svc-lb">
+          <div class="lb"><span id="svc-lb">문의 서비스<span class="req">*</span></span><small>최대 3개까지 선택하실 수 있습니다.</small></div>
+          <div class="chips5" id="svc">
+            <label><input type="checkbox" value="회계감사"><span>회계감사</span></label>
+            <label><input type="checkbox" value="임의감사"><span>임의감사</span></label>
+            <label><input type="checkbox" value="세무기장"><span>세무기장</span></label>
+            <label><input type="checkbox" value="세무조정·신고"><span>세무조정·신고</span></label>
+            <label><input type="checkbox" value="상속·증여"><span>상속·증여</span></label>
+            <label><input type="checkbox" value="가업승계"><span>가업승계</span></label>
+            <label><input type="checkbox" value="세무조사 대응"><span>세무조사 대응</span></label>
+            <label><input type="checkbox" value="재무실사"><span>재무실사</span></label>
+            <label><input type="checkbox" value="기업가치평가"><span>기업가치평가</span></label>
+            <label><input type="checkbox" value="세법상 주식평가"><span>세법상 주식평가</span></label>
+            <label><input type="checkbox" value="합병 및 분할"><span>합병 및 분할</span></label>
+            <label><input type="checkbox" value="IFRS 전환"><span>IFRS 전환</span></label>
+            <label><input type="checkbox" value="내부회계관리제도"><span>내부회계관리제도</span></label>
+            <label><input type="checkbox" value="결산·회계자문"><span>결산·회계자문</span></label>
+            <label><input type="checkbox" value="기타"><span>기타</span></label>
+          </div>
+        </div>
+
+        <div class="fld"><label for="f-msg">문의 내용<span class="req">*</span></label>
+          <textarea id="f-msg" name="message" placeholder="상담받고 싶은 내용을 간단히 적어 주세요." required></textarea></div>
+
+        <div class="agree">
+          <dl>
+            <dt>수집 항목</dt><dd>이름, 이메일, 연락처, 업체/회사명, 문의 내용</dd>
+            <dt>이용 목적</dt><dd>상담 접수 및 회신</dd>
+            <dt>보유 기간</dt><dd>상담 종료 후 1년간 보관 후 파기</dd>
+          </dl>
+          <label><input type="checkbox" id="f-agree" name="agree" value="동의" required> 개인정보 수집·이용에 동의합니다. (필수)</label>
+        </div>
+
+        <button class="btn go submit" type="submit">1:1 무료 상담 신청하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="msg" id="cf-msg" role="alert"></p>
+      </form>
+
+      <div class="done" id="cf-done" hidden>
+        <h2>상담 신청이 접수되었습니다</h2>
+        <p>남겨 주신 연락처로 담당 공인회계사가 연락드리겠습니다.</p>
+      </div>
+    </div>
+  </section>
+</div>
 </main>
+
+<div class="fab">
+  <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H10l-4 3v-3H4z"/><circle cx="9" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+  <a class="btn go" href="#contact">1:1 무료 상담 신청하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
 
 <footer>
   <div class="wrap">
@@ -378,7 +504,7 @@ img{max-width:100%}
 
 <script>
 (function(){
-  var views=['home','about','services','people','location'];
+  var views=['home','about','services','people','location','contact'];
   function show(){
     var h=(location.hash||'').replace('#','');
     if(views.indexOf(h)<0) h='home';
@@ -386,6 +512,7 @@ img{max-width:100%}
     document.querySelectorAll('nav a').forEach(function(a){
       if(a.getAttribute('href')==='#'+h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
     });
+    document.body.classList.toggle('on-contact',h==='contact');
     window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',show);
@@ -396,6 +523,31 @@ img{max-width:100%}
       var done=function(){b.textContent='복사됨';setTimeout(function(){b.textContent='복사';},1500);};
       try{navigator.clipboard.writeText(t).then(done,function(){sel(b)});}catch(e){sel(b);}
     });
+  });
+  // consult form
+  var f=document.getElementById('cf'),msg=document.getElementById('cf-msg');
+  var boxes=[].slice.call(document.querySelectorAll('#svc input'));
+  boxes.forEach(function(x){x.addEventListener('change',function(){
+    var n=boxes.filter(function(b){return b.checked;}).length;
+    boxes.forEach(function(b){b.disabled=!b.checked&&n>=3;});
+  });});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();msg.textContent='';
+    var picked=boxes.filter(function(b){return b.checked;}).map(function(b){return b.value;});
+    document.getElementById('services').value=picked.join(', ');
+    var need=[['f-name','이름'],['f-email','이메일'],['f-tel','연락처'],['f-co','업체/회사명']];
+    for(var i=0;i<need.length;i++){var el=document.getElementById(need[i][0]);if(!el.value.trim()){msg.textContent=need[i][1]+'을(를) 입력해 주세요.';el.focus();return;}}
+    var em=document.getElementById('f-email');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){msg.textContent='이메일 주소를 확인해 주세요.';em.focus();return;}
+    var tel=document.getElementById('f-tel');if(!/^[0-9\-\s+()]{9,}$/.test(tel.value.trim())){msg.textContent='연락처를 확인해 주세요.';tel.focus();return;}
+    if(!picked.length){msg.textContent='문의 서비스를 1개 이상 선택해 주세요.';boxes[0].focus();return;}
+    var m=document.getElementById('f-msg');if(!m.value.trim()){msg.textContent='문의 내용을 입력해 주세요.';m.focus();return;}
+    if(!document.getElementById('f-agree').checked){msg.textContent='개인정보 수집·이용에 동의해 주세요.';return;}
+    var btn=f.querySelector('.submit');btn.disabled=true;
+    var data=new URLSearchParams();
+    new FormData(f).forEach(function(v,k){data.append(k,v);});
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()})
+      .then(function(r){if(!r.ok)throw 0;f.hidden=true;document.getElementById('cf-done').hidden=false;window.scrollTo(0,0);})
+      .catch(function(){msg.textContent='전송에 실패했습니다. 잠시 후 다시 시도하시거나 02-6263-0263으로 연락 주세요.';btn.disabled=false;});
   });
   function sel(b){var dd=b.previousElementSibling;var r=document.createRange();r.selectNodeContents(dd);var s=getSelection();s.removeAllRanges();s.addRange(r);}
 })();
