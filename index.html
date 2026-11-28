@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이로회계법인 | The Road to Better</title>
+<meta name="description" content="이로회계법인 - 회계감사, 세무, 재무실사·가치평가, 경영자문. 서울특별시 강남구 선릉로 578 태정빌딩 5층, 02-6263-0263">
+<meta property="og:title" content="이로회계법인">
+<meta property="og:description" content="회계감사 · 세무 · 재무실사·가치평가 · 경영자문">
+<meta property="og:url" content="https://www.iroacc.com/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%228%2030%20178%20162%22%3E%3Cpath%20fill%3D%22%231E2B2A%22%20d%3D%22M14%20186%20C%2022%20118%2C%2086%2066%2C%20160%2040%20L%20168%2056%20C%20112%2084%2C%2088%20130%2C%2090%20186%20Z%22/%3E%3Cpath%20fill%3D%22%231E2B2A%22%20d%3D%22M98%20186%20C%20128%20150%2C%20148%20106%2C%20169%2057%20L%20178%2063%20C%20170%20110%2C%20168%20150%2C%20174%20186%20Z%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: sticky ink header, hash-routed views, wide ink hero band with the rising-road symbol, quiet paper sections below */
+:root{
+  --ink:#1E2B2A;      /* brand 먹색 */
+  --ink-2:#2E3D3B;
+  --paper:#F6F7F5;    /* green-biased off white */
+  --card:#FFFFFF;
+  --line:#DCE1DE;
+  --muted:#5E6B68;
+  --sage:#7E9A8C;     /* quiet accent */
+  --on-ink:#F2F4F2;
+  --on-ink-muted:#AFBAB6;
+  --f-ko:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  --f-en:Arial,"Helvetica Neue",Helvetica,sans-serif;
+  --wrap:1120px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#121918;--card:#18211F;--line:#2B3634;--muted:#9AA7A3;--sage:#9BB8A9;
+  --ink:#0C1211;--ink-2:#1A2422;--on-ink:#EEF2F0;--on-ink-muted:#9AA7A3;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#121918;--card:#18211F;--line:#2B3634;--muted:#9AA7A3;--sage:#9BB8A9;
+  --ink:#0C1211;--ink-2:#1A2422;--on-ink:#EEF2F0;--on-ink-muted:#9AA7A3;color-scheme:dark}
+body{background:var(--paper);color:var(--fg,#1E2B2A);font-family:var(--f-ko);font-size:16px;line-height:1.7;word-break:keep-all}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{--fg:#E6ECE9}}
+:root[data-theme="dark"] body{--fg:#E6ECE9}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--ink);color:var(--on-ink)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{height:28px;width:auto;flex:none}
+.brand .ko{font-weight:900;font-size:19px;letter-spacing:-.01em}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;text-decoration:none;font-size:15px;font-weight:500;color:var(--on-ink-muted);padding:8px 12px;border-radius:6px;transition:color .15s,background .15s}
+nav a:hover{color:var(--on-ink)}
+nav a[aria-current="page"]{color:var(--on-ink);background:rgba(255,255,255,.08)}
+nav a:focus-visible,.btn:focus-visible,.copy:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+@media (max-width:760px){.hd{flex-direction:column;align-items:flex-start;gap:4px;padding-block:12px 6px}nav{width:100%;margin-left:-12px}}
+
+/* views */
+.view{display:none}
+.view.on{display:block}
+
+/* hero */
+.hero{background:var(--ink);color:var(--on-ink);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding-block:72px 80px}
+.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.25;font-weight:900;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+.hero .tag{font-family:var(--f-en);font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--sage);text-transform:uppercase;margin:0 0 18px}
+.hero p.lead{color:var(--on-ink-muted);font-size:17px;max-width:34em;margin:0 0 30px}
+.hero .art{display:flex;justify-content:center}
+.hero .art svg{width:min(100%,360px);height:auto}
+.road{transform-origin:14px 186px;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.road.r2{animation-delay:.18s}
+@keyframes rise{from{transform:translate(-10px,14px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.road{animation:none}}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-block:44px 52px}.hero .art{order:-1;justify-content:flex-start}.hero .art svg{width:120px}}
+
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:6px;border:1px solid transparent;cursor:pointer}
+.btn.pri{background:var(--on-ink);color:#1E2B2A}
+.btn.sec{border-color:rgba(255,255,255,.28);color:var(--on-ink)}
+.btn.pri:hover{background:#fff}.btn.sec:hover{border-color:var(--on-ink)}
+
+/* sections */
+section.blk{padding-block:72px}
+section.blk+section.blk{border-top:1px solid var(--line)}
+.eyebrow{font-family:var(--f-en);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin:0 0 10px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.35;font-weight:900;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:19px;font-weight:700;margin:0 0 8px}
+.intro{color:var(--muted);max-width:40em;margin:0 0 36px}
+.pagehead{background:var(--ink-2);color:var(--on-ink)}
+.pagehead .wrap{padding-block:52px}
+.pagehead h1{font-size:clamp(28px,3.6vw,40px);font-weight:900;margin:0 0 8px;letter-spacing:-.02em}
+.pagehead p{margin:0;color:var(--on-ink-muted);max-width:40em}
+
+/* service grid */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.svc a,.svc div.it{background:var(--card);padding:28px 24px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-width:0}
+.svc a:hover{background:color-mix(in srgb,var(--card) 92%,var(--sage))}
+.svc .k{font-family:var(--f-en);font-size:12px;letter-spacing:.12em;color:var(--sage);font-weight:700;text-transform:uppercase}
+.svc p{margin:0;color:var(--muted);font-size:15px}
+@media (max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.svc{grid-template-columns:1fr}}
+
+/* meaning */
+.meaning{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.hanja{font-size:clamp(64px,9vw,104px);font-weight:900;line-height:1;letter-spacing:.04em;color:var(--ink);}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hanja{color:var(--fg)}}
+:root[data-theme="dark"] .hanja{color:var(--fg)}
+.hanja small{display:block;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--muted);margin-top:12px}
+@media (max-width:640px){.meaning{grid-template-columns:1fr;gap:20px}}
+
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.values div{border-top:2px solid var(--ink);padding-top:18px;min-width:0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .values div{border-color:var(--sage)}}
+:root[data-theme="dark"] .values div{border-color:var(--sage)}
+.values p{margin:0;color:var(--muted);font-size:15px}
+@media (max-width:760px){.values{grid-template-columns:1fr}}
+
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.facts div{padding:22px 24px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts dt{font-size:13px;color:var(--muted);margin-bottom:4px}
+.facts dd{margin:0;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.facts{grid-template-columns:1fr}.facts div{border-right:0;border-bottom:1px solid var(--line)}.facts div:last-child{border-bottom:0}}
+
+/* services detail */
+.sd{display:grid;grid-template-columns:240px 1fr;gap:28px 48px;padding-block:36px;border-top:1px solid var(--line)}
+.sd:first-of-type{border-top:0;padding-top:0}
+.sd h3{font-size:22px;font-weight:900}
+.sd .k{font-family:var(--f-en);font-size:12px;letter-spacing:.12em;color:var(--sage);font-weight:700;text-transform:uppercase;display:block;margin-bottom:6px}
+.sd p{margin:0 0 14px;color:var(--muted)}
+.sd ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+.sd li{padding-left:16px;position:relative;font-size:15px}
+.sd li::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:2px;background:var(--sage)}
+@media (max-width:760px){.sd{grid-template-columns:1fr;gap:10px}.sd ul{grid-template-columns:1fr}}
+
+/* people */
+.ppl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.person{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px;min-width:0}
+.person .role{font-size:14px;color:var(--muted)}
+.person .nm{font-size:26px;font-weight:900;letter-spacing:.06em;margin:2px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;font-weight:500;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--sage) 18%,var(--card));}
+.team{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.team div{border-top:1px solid var(--line);padding-top:14px}
+.team b{display:block;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+.team span{color:var(--muted);font-size:14px}
+@media (max-width:640px){.ppl{grid-template-columns:1fr}.team{grid-template-columns:1fr 1fr}}
+
+/* location / contact */
+.loc{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+.mapcard{background:var(--ink);color:var(--on-ink);border-radius:10px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:260px;position:relative;overflow:hidden}
+.mapcard svg.grid{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+.mapcard .addr{position:relative;font-size:20px;font-weight:700;line-height:1.5}
+.mapcard .addr small{display:block;font-size:14px;font-weight:400;color:var(--on-ink-muted);margin-top:6px}
+.mapcard .btns{position:relative}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.contact div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.contact div:last-child{border-bottom:0}
+.contact dt{font-size:13px;color:var(--muted);min-width:72px}
+.contact dd{margin:0;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;flex:1;min-width:0;user-select:all}
+.copy{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:6px;padding:5px 10px;cursor:pointer}
+.copy:hover{border-color:var(--sage)}
+@media (max-width:760px){.loc{grid-template-columns:1fr}}
+
+.cta{background:var(--ink);color:var(--on-ink);border-radius:10px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{margin:0 0 4px}
+.cta p{margin:0;color:var(--on-ink-muted)}
+
+footer{background:var(--ink);color:var(--on-ink-muted);font-size:14px}
+footer .wrap{padding-block:36px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .fb{display:flex;align-items:center;gap:8px;color:var(--on-ink);font-weight:900;font-size:16px}
+footer .fb svg{height:20px;width:auto}
+footer p{margin:4px 0 0}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+img{max-width:100%}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sym" viewBox="8 30 178 162">
+      <path d="M14 186 C 22 118, 86 66, 160 40 L 168 56 C 112 84, 88 130, 90 186 Z"/>
+      <path d="M98 186 C 128 150, 148 106, 169 57 L 178 63 C 170 110, 168 150, 174 186 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="#home" aria-label="이로회계법인 홈">
+      <svg viewBox="8 30 178 162" fill="currentColor" aria-hidden="true"><use href="#sym"/></svg>
+      <span class="ko">이로회계법인</span>
+    </a>
+    <nav aria-label="주 메뉴">
+      <a href="#about">회사소개</a>
+      <a href="#services">업무분야</a>
+      <a href="#people">구성원</a>
+      <a href="#location">오시는 길</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div class="view" id="v-home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="tag">The Road to Better</p>
+        <h1>숫자가 가리키는 길,<br>이로운 방향으로 함께 갑니다</h1>
+        <p class="lead">이로회계법인은 회계감사, 세무, 재무실사와 가치평가, 경영자문을 한곳에서 제공하는 회계법인입니다. 정확한 숫자를 바탕으로 고객이 내려야 할 판단을 분명하게 돕습니다.</p>
+        <div class="btns">
+          <a class="btn pri" href="#location">상담 문의</a>
+          <a class="btn sec" href="#services">업무분야 보기</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="8 30 178 162">
+          <path class="road" fill="#F2F4F2" d="M14 186 C 22 118, 86 66, 160 40 L 168 56 C 112 84, 88 130, 90 186 Z"/>
+          <path class="road r2" fill="#7E9A8C" d="M98 186 C 128 150, 148 106, 169 57 L 178 63 C 170 110, 168 150, 174 186 Z"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section class="blk">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h2>주요 업무</h2>
+      <p class="intro">감사와 세무, 거래 자문까지 기업의 재무 의사결정 전 과정을 함께합니다.</p>
+      <div class="svc">
+        <a href="#services"><span class="k">Audit</span><h3>회계감사</h3><p>외부감사, 임의감사, 검토와 각종 인증업무</p></a>
+        <a href="#services"><span class="k">Tax</span><h3>세무</h3><p>세무조정·신고 대리, 세무자문, 상속·증여와 가업승계</p></a>
+        <a href="#services"><span class="k">Deal Advisory</span><h3>재무실사·가치평가</h3><p>인수·합병 실사, 주식·지분 가치평가, 재무분석</p></a>
+        <a href="#services"><span class="k">Consulting</span><h3>경영자문</h3><p>내부통제, 원가계산, 결산 체계와 경영정보 분석</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="wrap">
+      <div class="cta">
+        <div><h2>회계·세무 고민, 먼저 이야기해 주세요</h2><p>전화나 이메일로 문의하시면 담당 공인회계사가 직접 답변드립니다.</p></div>
+        <div class="btns"><a class="btn pri" href="#location">연락처 보기</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div class="view" id="v-about">
+  <div class="pagehead"><div class="wrap"><p class="eyebrow">About</p><h1>회사소개</h1><p>고객에게 이로운 길을 제시하는 회계법인</p></div></div>
+  <section class="blk">
+    <div class="wrap meaning">
+      <div class="hanja">利路<small>이로울 이 · 길 로</small></div>
+      <div>
+        <h2>이름에 담은 약속</h2>
+        <p>이로(利路)는 "이로운 길"이라는 뜻입니다. 회계와 세무는 결국 고객이 어느 길로 갈지 판단하도록 돕는 일이라고 생각합니다. 숫자를 정확하게 확인하고, 그 숫자가 의미하는 바를 쉽고 분명하게 설명하는 것이 이로회계법인이 일하는 방식입니다.</p>
+        <p>이로회계법인은 공인회계사법에 따라 회계법인 이상에서 분할하여 2026년 설립되었으며, 기존 고객과의 업무를 그대로 이어받아 수행합니다.</p>
+      </div>
+    </div>
+  </section>
+  <section class="blk">
+    <div class="wrap">
+      <p class="eyebrow">Values</p>
+      <h2>일하는 원칙</h2>
+      <div class="values" style="margin-top:28px">
+        <div><h3>독립성과 윤리</h3><p>공인회계사윤리기준을 지키고, 감사인으로서의 독립성을 가장 먼저 둡니다.</p></div>
+        <div><h3>일관된 품질</h3><p>회계감사기준과 품질관리기준에 따라 모든 업무를 같은 수준으로 수행합니다.</p></div>
+        <div><h3>고객의 판단을 돕는 정보</h3><p>보고서는 결론과 근거가 한눈에 보이도록, 실제 의사결정에 쓸 수 있게 만듭니다.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="blk">
+    <div class="wrap">
+      <p class="eyebrow">Overview</p>
+      <h2>법인 개요</h2>
+      <dl class="facts" style="margin-top:24px">
+        <div><dt>법인명</dt><dd>이로회계법인</dd></div>
+        <div><dt>설립</dt><dd>2026년 11월</dd></div>
+        <div><dt>소재지</dt><dd>서울 강남구 선릉로 578</dd></div>
+      </dl>
+    </div>
+  </section>
+</div>
+
+<!-- SERVICES -->
+<div class="view" id="v-services">
+  <div class="pagehead"><div class="wrap"><p class="eyebrow">Services</p><h1>업무분야</h1><p>공인회계사법에 따른 직무와 기업의 재무 의사결정에 필요한 자문을 제공합니다.</p></div></div>
+  <section class="blk">
+    <div class="wrap">
+      <div class="sd">
+        <div><span class="k">Audit &amp; Assurance</span><h3>회계감사</h3></div>
+        <div><p>외부감사법에 따른 법정감사부터 목적에 맞춘 임의감사와 검토까지, 재무제표의 신뢰성을 확인합니다.</p>
+          <ul><li>외부감사법에 따른 회계감사</li><li>임의감사 및 재무제표 검토</li><li>내부회계관리제도 검토·자문</li><li>각종 인증 및 합의된 절차 업무</li></ul></div>
+      </div>
+      <div class="sd">
+        <div><span class="k">Tax</span><h3>세무</h3></div>
+        <div><p>법인과 개인의 세무 신고를 대리하고, 거래와 의사결정 단계에서 세무 영향을 미리 검토합니다.</p>
+          <ul><li>법인세·부가가치세 신고 및 세무조정</li><li>상속·증여 세무와 가업승계</li><li>거래 구조별 세무 검토</li><li>세무조사 대응 및 조세불복</li></ul></div>
+      </div>
+      <div class="sd">
+        <div><span class="k">Deal Advisory</span><h3>재무실사·가치평가</h3></div>
+        <div><p>인수·합병, 투자, 분할 등 거래 의사결정에 필요한 재무 정보를 실사하고 가치를 평가합니다.</p>
+          <ul><li>재무실사(FDD)</li><li>주식·지분 및 기업가치 평가</li><li>합병·분할 관련 회계자문</li><li>재무분석 및 사업성 검토</li></ul></div>
+      </div>
+      <div class="sd">
+        <div><span class="k">Consulting</span><h3>경영자문</h3></div>
+        <div><p>결산과 원가, 내부통제 체계를 정비해 경영진이 정확한 숫자로 판단할 수 있도록 돕습니다.</p>
+          <ul><li>결산 체계 및 회계처리 자문</li><li>원가계산 체계 구축</li><li>내부통제 구조 설계</li><li>경영·경제정보 조사 및 분석</li></ul></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PEOPLE -->
+<div class="view" id="v-people">
+  <div class="pagehead"><div class="wrap"><p class="eyebrow">People</p><h1>구성원</h1><p>경험 많은 공인회계사와 세무 전문 인력이 업무를 직접 수행합니다.</p></div></div>
+  <section class="blk">
+    <div class="wrap">
+      <div class="ppl">
+        <div class="person"><div class="role">공인회계사</div><div class="nm">조성근</div>
+          <div class="chips"><span class="chip">재무실사</span><span class="chip">가치평가</span><span class="chip">재무분석</span><span class="chip">회계감사</span></div></div>
+        <div class="person"><div class="role">공인회계사</div><div class="nm">양대영</div>
+          <div class="chips"><span class="chip">세무</span><span class="chip">상속·증여</span><span class="chip">가업승계</span><span class="chip">회계감사</span></div></div>
+      </div>
+      <div class="team">
+        <div><b>7</b><span>공인회계사</span></div>
+        <div><b>1</b><span>세무사</span></div>
+        <div><b>6</b><span>전문 사무인력</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- LOCATION -->
+<div class="view" id="v-location">
+  <div class="pagehead"><div class="wrap"><p class="eyebrow">Location &amp; Contact</p><h1>오시는 길</h1><p>방문 상담은 전화나 이메일로 미리 일정을 잡아 주시면 편하게 안내해 드립니다.</p></div></div>
+  <section class="blk">
+    <div class="wrap loc">
+      <div class="mapcard">
+        <svg class="grid" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#F2F4F2" stroke-width="1"><path d="M0 60H400M0 130H400M0 200H400M70 0V260M190 0V260M310 0V260"/><path d="M-20 250 L420 20" stroke-width="6"/></g>
+          <circle cx="248" cy="96" r="7" fill="#7E9A8C"/>
+        </svg>
+        <div class="addr">서울특별시 강남구 선릉로 578<br>태정빌딩 5층<small>우편번호 06153</small></div>
+        <div class="btns">
+          <a class="btn pri" href="https://map.naver.com/p/search/%EC%84%A0%EB%A6%89%EB%A1%9C%20578" target="_blank" rel="noopener">네이버 지도</a>
+          <a class="btn sec" href="https://map.kakao.com/?q=%EC%84%A0%EB%A6%89%EB%A1%9C%20578" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </div>
+      <dl class="contact">
+        <div><dt>대표전화</dt><dd>02-6263-0263</dd><button class="copy" type="button" data-copy="02-6263-0263">복사</button></div>
+        <div><dt>팩스</dt><dd>02-2039-0163</dd><button class="copy" type="button" data-copy="02-2039-0163">복사</button></div>
+        <div><dt>이메일</dt><dd>jo@iroacc.com</dd><button class="copy" type="button" data-copy="jo@iroacc.com">복사</button></div>
+        <div><dt>업무시간</dt><dd>평일 09:00 – 18:00</dd></div>
+      </dl>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="fb"><svg viewBox="8 30 178 162" fill="currentColor" aria-hidden="true"><use href="#sym"/></svg>이로회계법인</div>
+    </div>
+    <div>
+      <p>서울특별시 강남구 선릉로 578, 태정빌딩 5층</p>
+      <p>Tel 02-6263-0263 · Fax 02-2039-0163 · www.iroacc.com</p>
+      <p>© 2026 IRO Accounting Corporation</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var views=['home','about','services','people','location'];
+  function show(){
+    var h=(location.hash||'').replace('#','');
+    if(views.indexOf(h)<0) h='home';
+    views.forEach(function(v){document.getElementById('v-'+v).classList.toggle('on',v===h);});
+    document.querySelectorAll('nav a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-copy');
+      var done=function(){b.textContent='복사됨';setTimeout(function(){b.textContent='복사';},1500);};
+      try{navigator.clipboard.writeText(t).then(done,function(){sel(b)});}catch(e){sel(b);}
+    });
+  });
+  function sel(b){var dd=b.previousElementSibling;var r=document.createRange();r.selectNodeContents(dd);var s=getSelection();s.removeAllRanges();s.addRange(r);}
+})();
+</script>
+</body>
+</html>
