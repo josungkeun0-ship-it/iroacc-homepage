@@ -238,8 +238,8 @@ form.cf{max-width:860px}
 
 /* specialties */
 .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.spec a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px 26px;text-decoration:none;display:flex;flex-direction:column;gap:8px;min-width:0;transition:border-color .15s,transform .15s}
-.spec a:hover{border-color:var(--sage);transform:translateY(-2px)}
+.spec a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px 26px;text-decoration:none;display:flex;flex-direction:column;gap:8px;min-width:0;transition:border-color .15s,background .15s,transform .15s}
+.spec a:hover{border-color:var(--sage);background:color-mix(in srgb,var(--sage) 12%,var(--card));transform:translateY(-2px)}
 .spec .k{font-size:13px;font-weight:700;color:#5E7F70;background:color-mix(in srgb,var(--sage) 16%,var(--card));align-self:flex-start;padding:4px 10px;border-radius:999px}
 .spec h3{font-size:20px;line-height:1.45;margin:4px 0 0}
 .spec p{margin:0;color:var(--muted);font-size:15px}
