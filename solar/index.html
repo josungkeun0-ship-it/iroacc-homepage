@@ -223,6 +223,13 @@ form.cf{max-width:860px}
 .sol-hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.25;font-weight:900;letter-spacing:-.02em;margin:0 0 18px}
 .sol-hero p.lead{color:var(--on-ink-muted);font-size:17px;max-width:34em;margin:0 0 30px}
 .sol-hero .art svg{width:min(100%,300px);height:auto;display:block;margin-left:auto}
+.lay{stroke-dasharray:1;stroke-dashoffset:1;animation:lay 1.2s cubic-bezier(.45,.05,.2,1) .15s forwards}
+@keyframes lay{to{stroke-dashoffset:0}}
+.sun{opacity:0;transform:translateY(46px);animation:sunrise 1.3s cubic-bezier(.2,.7,.2,1) 1.2s forwards}
+@keyframes sunrise{to{opacity:1;transform:none}}
+.rays{opacity:0;transform-origin:132px 62px;transform:scale(.7) rotate(-20deg);animation:rays .9s ease-out 2.2s forwards}
+@keyframes rays{to{opacity:.55;transform:none}}
+@media (prefers-reduced-motion:reduce){.lay{animation:none;stroke-dashoffset:0}.sun,.rays{animation:none;opacity:1;transform:none}.rays{opacity:.55}}
 @media (max-width:760px){.sol-hero .wrap{grid-template-columns:1fr;padding-block:44px 52px}.sol-hero .art{order:-1}.sol-hero .art svg{width:120px;margin:0}}
 .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .who div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px;min-width:0}
@@ -286,9 +293,10 @@ img{max-width:100%}
       </div>
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 200 200">
-          <circle cx="132" cy="62" r="34" fill="#7E9A8C"/>
-          <g stroke="#7E9A8C" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M132 10v10M132 104v10M80 62h10M174 62h10M95 25l7 7M162 92l7 7M169 25l-7 7M102 92l-7 7"/></g>
-          <path fill="#F2F4F2" d="M14 190 C 22 140, 70 112, 130 104 L 134 118 C 90 128, 74 156, 78 190 Z"/>
+          <defs><mask id="ms" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path class="lay" pathLength="1" d="M46 204 C 48 150, 80 118, 140 110" fill="none" stroke="#fff" stroke-width="74"/></mask></defs>
+          <g class="rays" stroke="#7E9A8C" stroke-width="5" stroke-linecap="round"><path d="M132 10v10M132 104v10M80 62h10M174 62h10M95 25l7 7M162 92l7 7M169 25l-7 7M102 92l-7 7"/></g>
+          <circle class="sun" cx="132" cy="62" r="34" fill="#7E9A8C"/>
+          <path mask="url(#ms)" fill="#F2F4F2" d="M14 190 C 22 140, 70 112, 130 104 L 134 118 C 90 128, 74 156, 78 190 Z"/>
         </svg>
       </div>
     </div>
