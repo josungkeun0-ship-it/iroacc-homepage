@@ -245,10 +245,12 @@ form.cf{max-width:860px}
 @media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(2){border-right:0}.steps li:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}.steps li{border-right:0;border-bottom:1px solid var(--line)}.steps li:last-child{border-bottom:0}}
 
-footer{background:var(--ink);color:var(--on-ink-muted);font-size:14px}
+footer{background:var(--ink);color:var(--on-ink-muted);font-size:14px;padding-bottom:84px}
 footer .wrap{padding-block:36px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer .fb{display:flex;align-items:center;gap:8px;color:var(--on-ink);font-weight:900;font-size:16px}
-footer .fb svg{height:20px;width:auto}
+footer .fb svg{height:30px;width:auto}
+footer .fbt{display:flex;flex-direction:column;line-height:1.2}
+footer .fbt .en{font-family:var(--f-en);font-size:11px;font-weight:700;color:var(--on-ink-muted);margin-top:3px}
 footer p{margin:4px 0 0}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0}
@@ -357,7 +359,7 @@ img{max-width:100%}
 <footer>
   <div class="wrap">
     <div>
-      <div class="fb"><svg viewBox="8 30 178 162" fill="currentColor" aria-hidden="true"><use href="#sym"/></svg>이로회계법인</div>
+      <div class="fb"><svg viewBox="8 30 178 162" fill="currentColor" aria-hidden="true"><use href="#sym"/></svg><span class="fbt"><span>이로회계법인</span><span class="en">IRO Accounting Corporation</span></span></div>
     </div>
     <div>
       <p>서울특별시 강남구 선릉로 578, 태정빌딩 5층</p>
