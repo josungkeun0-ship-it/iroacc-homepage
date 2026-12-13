@@ -367,7 +367,7 @@ html.js-rv .rv.in{opacity:1;transform:none}
 /* ===== home: full-bleed hero + entry cards (안 1) ===== */
 .hero.hero-full{position:relative;overflow:hidden;display:grid;place-items:center;min-height:min(84vh,740px);text-align:center;color:#fff;background:#1b2a3d}
 .hero.hero-full .wrap.hf-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;grid-template-columns:none;gap:0;padding-block:110px 120px}
-.hero-full .drawlogo{height:64px;width:auto;color:#fff;margin-bottom:22px}
+.hero-full .drawlogo{height:96px;width:auto;color:#fff;margin-bottom:22px}
 .hero-full .tag{color:#E3C48E;margin:0 0 16px}
 .hero-full h1{color:#fff;font-size:clamp(34px,5.4vw,64px);line-height:1.25;margin:0 0 20px;text-shadow:0 2px 18px rgba(0,0,0,.25)}
 .hero-full h1 em{color:#fff;background:linear-gradient(transparent 70%,rgba(227,196,142,.55) 70%)}
@@ -375,16 +375,16 @@ html.js-rv .rv.in{opacity:1;transform:none}
 .hero-full .btns{justify-content:center}
 .hero-full .hf-btn{background:#fff;color:var(--accent-d);box-shadow:0 10px 24px rgba(0,0,0,.2);font-size:17px;padding:16px 26px}
 .hero-full .hf-btn:hover{background:var(--accent-soft)}
-@media (max-width:640px){.hero.hero-full .wrap.hf-in{padding-block:72px 80px}.hero-full .drawlogo{height:48px}.hero-full p.lead{font-size:16px}}
+@media (max-width:640px){.hero.hero-full .wrap.hf-in{padding-block:72px 80px}.hero-full .drawlogo{height:72px}.hero-full p.lead{font-size:16px}}
 
 .hf-bg{position:absolute;inset:0;z-index:0}
 .hf-bg span{position:absolute;inset:0;background-size:cover;background-position:center 40%}
 .hf-bg .b1{background-image:url('https://images.unsplash.com/photo-1750511232573-cfe588101df5?auto=format&fit=crop&w=2000&q=70')}
-.hf-bg .b2{background-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2000&q=70');background-position:center 55%;opacity:0;animation:hfx2 9s ease-in-out infinite}
-.hf-bg .b3{background-image:url('https://images.unsplash.com/photo-1785042362437-9dc9c8e91856?auto=format&fit=crop&w=2000&q=70');background-position:center 50%;opacity:0;animation:hfx3 9s ease-in-out infinite}
+.hf-bg .b2{background-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2000&q=70');background-position:center 55%;opacity:0;animation:hfx2 15s ease-in-out infinite}
+.hf-bg .b3{background-image:url('https://images.unsplash.com/photo-1785042362437-9dc9c8e91856?auto=format&fit=crop&w=2000&q=70');background-position:center 50%;opacity:0;animation:hfx3 15s ease-in-out infinite}
 .hf-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,44,.40) 0%,rgba(14,26,44,.48) 55%,rgba(14,26,44,.60) 100%)}
-@keyframes hfx2{0%,22%{opacity:0}33%,67%{opacity:1}68%,100%{opacity:0}}
-@keyframes hfx3{0%,55%{opacity:0}67%,89%{opacity:1}100%{opacity:0}}
+@keyframes hfx2{0%,26.7%{opacity:0}33.3%,66.7%{opacity:1}67%,100%{opacity:0}}
+@keyframes hfx3{0%,60%{opacity:0}66.7%,93.3%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.hf-bg .b2,.hf-bg .b3{animation:none}}
 
 /* ===== services view: quick menu + zigzag (2026-12) ===== */
@@ -510,10 +510,10 @@ nav a:not([aria-current="page"]):hover,nav.gnb a:not([aria-current="page"]):hove
 .hero-full .drawlogo{color:var(--la,#fff)!important}
 
 /* hero logo loop: draw 1s, hold 1s, erase 1s, color combos */
-.hero-full .dl{animation:hdl 3s cubic-bezier(.45,.05,.2,1) 0s infinite}
-.hero-full .dl2{animation:hdl2 3s cubic-bezier(.45,.05,.2,1) 0s infinite}
-@keyframes hdl{0%{stroke-dashoffset:1}30%,64%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:-1}}
-@keyframes hdl2{0%,8%{stroke-dashoffset:1}36%,64%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:-1}}
+.hero-full .dl{animation:hdl 5s cubic-bezier(.45,.05,.2,1) 0s infinite}
+.hero-full .dl2{animation:hdl2 5s cubic-bezier(.45,.05,.2,1) 0s infinite}
+@keyframes hdl{0%{stroke-dashoffset:1}40%,80%{stroke-dashoffset:0}98%,100%{stroke-dashoffset:-1}}
+@keyframes hdl2{0%,6%{stroke-dashoffset:1}44%,80%{stroke-dashoffset:0}98%,100%{stroke-dashoffset:-1}}
 @media (prefers-reduced-motion:reduce){.hero-full .dl,.hero-full .dl2{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
@@ -1030,7 +1030,7 @@ nav a:not([aria-current="page"]):hover,nav.gnb a:not([aria-current="page"]):hove
 <script>
 (function(){
   var h=document.querySelector('.hero-full'),d=h&&h.querySelector('.dl');if(!d)return;
-  var c=[['#FFFFFF','#D9B27A'],['#D9B27A','#9DB7D8'],['#9DB7D8','#F1E4CB'],['#F1E4CB','#FFFFFF']],i=0;
+  var c=[['#FFFFFF','#D9B27A'],['#1E2B2A','#D9B27A'],['#F1E4CB','#9DB7D8']],i=0;
   d.addEventListener('animationiteration',function(){i=(i+1)%c.length;h.style.setProperty('--la',c[i][0]);h.style.setProperty('--lg',c[i][1]);});
 })();
 </script>
