@@ -412,6 +412,41 @@ html.js-rv .rv.in{opacity:1;transform:none}
 .outp{margin:0 0 22px;font-size:15px;color:var(--muted)}.outp b{color:var(--accent-d);margin-right:10px}
 .sz-btn{font-size:15px;padding:12px 18px}
 @media (max-width:900px){.qnav{grid-template-columns:repeat(2,minmax(0,1fr))}.sz{grid-template-columns:1fr}.sz:nth-of-type(even) .sz-ph{order:0}.sz-ph img{min-height:0;aspect-ratio:16/9}.sz-bd{padding:26px 22px}}
+
+/* people v2 */
+.pn-blk{padding-bottom:0}
+.pn-blk+.blk{padding-top:64px}
+.pn{border-radius:14px;color:#fff;padding:40px 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;align-items:center;
+ background-color:#1F3A5F;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%228%2030%20178%20162%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M14%20186%20C%2022%20118%2C%2086%2066%2C%20160%2040%20L%20168%2056%20C%20112%2084%2C%2088%20130%2C%2090%20186%20Z%22%20stroke%3D%22rgba%28255%2C255%2C255%2C0.10%29%22%20stroke-width%3D%220.8%22/%3E%3Cpath%20d%3D%22M98%20186%20C%20128%20150%2C%20148%20106%2C%20169%2057%20L%20178%2063%20C%20170%20110%2C%20168%20150%2C%20174%20186%20Z%22%20stroke%3D%22rgba%28255%2C255%2C255%2C0.10%29%22%20stroke-width%3D%220.8%22/%3E%3Cpath%20d%3D%22M52%20192%20C%2054%20132%2C%2098%2082%2C%20164%2048%22%20stroke%3D%22rgba%28201%2C164%2C106%2C0.55%29%22%20stroke-width%3D%220.9%22/%3E%3Cpath%20d%3D%22M136%20192%20C%20150%20142%2C%20160%20104%2C%20173%2060%22%20stroke%3D%22rgba%28201%2C164%2C106%2C0.55%29%22%20stroke-width%3D%220.9%22/%3E%3C/g%3E%3C/svg%3E")
+,linear-gradient(135deg,#1F3A5F,#172C48);background-repeat:no-repeat;background-size:auto 170%,cover;background-position:right -150px bottom -90px,0 0}
+.pn-total span{display:block;font-size:15px;color:rgba(255,255,255,.75)}
+.pn-total strong{font-size:22px;font-weight:700}
+.pn-total b{font-size:64px;font-weight:800;color:#D9B27A;font-family:Arial,sans-serif;margin-right:4px;font-variant-numeric:tabular-nums}
+.pn-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pn-row div{border-left:1px solid rgba(255,255,255,.22);padding-left:20px}
+.pn-row b{display:block;font-size:44px;font-weight:800;color:#D9B27A;font-family:Arial,sans-serif;line-height:1.1;font-variant-numeric:tabular-nums}
+.pn-row span{font-size:14px;color:rgba(255,255,255,.8)}
+.ph2{font-size:24px;font-weight:800;margin:0 0 20px}
+.psub{color:var(--muted);margin:-10px 0 22px}
+.person.pc{display:flex;gap:22px;align-items:flex-start;position:relative;overflow:hidden;background-color:#fff;
+ background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%228%2030%20178%20162%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M14%20186%20C%2022%20118%2C%2086%2066%2C%20160%2040%20L%20168%2056%20C%20112%2084%2C%2088%20130%2C%2090%20186%20Z%22%20stroke%3D%22rgba%28168%2C118%2C62%2C0.16%29%22%20stroke-width%3D%220.8%22/%3E%3Cpath%20d%3D%22M98%20186%20C%20128%20150%2C%20148%20106%2C%20169%2057%20L%20178%2063%20C%20170%20110%2C%20168%20150%2C%20174%20186%20Z%22%20stroke%3D%22rgba%28168%2C118%2C62%2C0.16%29%22%20stroke-width%3D%220.8%22/%3E%3Cpath%20d%3D%22M52%20192%20C%2054%20132%2C%2098%2082%2C%20164%2048%22%20stroke%3D%22rgba%2831%2C58%2C95%2C0.12%29%22%20stroke-width%3D%220.9%22/%3E%3Cpath%20d%3D%22M136%20192%20C%20150%20142%2C%20160%20104%2C%20173%2060%22%20stroke%3D%22rgba%2831%2C58%2C95%2C0.12%29%22%20stroke-width%3D%220.9%22/%3E%3C/g%3E%3C/svg%3E")
+;background-repeat:no-repeat;background-size:auto 150%;background-position:right -70px bottom -80px}
+.mono{flex:none;width:64px;height:64px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:800;box-shadow:0 0 0 4px var(--accent-soft)}
+.pc-b{min-width:0}
+.duty{margin:-6px 0 14px;font-size:15px}
+.duty em{font-style:normal;color:var(--gold);font-weight:700;font-size:13px;margin-right:8px}
+.pt-blk{background:var(--sand)}
+.pteam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pteam>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;border-top:3px solid var(--accent)}
+.pt-n{font-family:Arial,sans-serif;color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.08em}
+.pteam h3{font-size:18px;margin:6px 0 8px}
+.pteam p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.pway{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.pway i{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);font-weight:800;font-family:Arial,sans-serif;margin-bottom:12px}
+.pway h3{font-size:18px;margin:0 0 6px}
+.pway p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+@media (max-width:900px){.pn{grid-template-columns:1fr;padding:32px 26px}.pteam{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.pteam,.pway{grid-template-columns:1fr}.pn-row b{font-size:34px}.pn-row div{padding-left:12px}.person.pc{gap:16px}.mono{width:52px;height:52px;font-size:22px}}
 </style>
 </head>
 <body>
@@ -620,18 +655,50 @@ html.js-rv .rv.in{opacity:1;transform:none}
 <!-- PEOPLE -->
 <div class="view" id="v-people">
   <div class="pagehead"><div class="wrap"><p class="eyebrow">People</p><h1>구성원</h1><p>경험 많은 공인회계사와 세무 전문 인력이 업무를 직접 수행합니다.</p></div></div>
+  <section class="blk pn-blk">
+    <div class="wrap">
+      <div class="pn">
+        <div class="pn-total"><span>함께 일하는 전문가</span><strong><b class="cu">15</b>명</strong></div>
+        <div class="pn-row">
+          <div><b class="cu">7</b><span>공인회계사</span></div>
+          <div><b class="cu">2</b><span>세무사</span></div>
+          <div><b class="cu">6</b><span>전문 사무인력</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="blk">
     <div class="wrap">
+      <h2 class="ph2">주요 구성원</h2>
       <div class="ppl">
-        <div class="person"><div class="role">공인회계사</div><div class="nm">조성근</div>
-          <div class="chips"><span class="chip">재무실사</span><span class="chip">가치평가</span><span class="chip">재무분석</span><span class="chip">회계감사</span></div></div>
-        <div class="person"><div class="role">공인회계사</div><div class="nm">양대영</div>
-          <div class="chips"><span class="chip">세무</span><span class="chip">상속·증여</span><span class="chip">가업승계</span><span class="chip">회계감사</span></div></div>
+        <div class="person pc"><div class="mono" aria-hidden="true">조</div><div class="pc-b"><div class="role">공인회계사</div><div class="nm">조성근</div>
+          <p class="duty"><em>담당 업무</em>재무실사·가치평가·회계감사 총괄</p>
+          <div class="chips"><span class="chip">재무실사</span><span class="chip">가치평가</span><span class="chip">재무분석</span><span class="chip">회계감사</span></div></div></div>
+        <div class="person pc"><div class="mono" aria-hidden="true">양</div><div class="pc-b"><div class="role">공인회계사</div><div class="nm">양대영</div>
+          <p class="duty"><em>담당 업무</em>세무·상속증여·가업승계 총괄</p>
+          <div class="chips"><span class="chip">세무</span><span class="chip">상속·증여</span><span class="chip">가업승계</span><span class="chip">회계감사</span></div></div></div>
       </div>
-      <div class="team">
-        <div><b>7</b><span>공인회계사</span></div>
-        <div><b>1</b><span>세무사</span></div>
-        <div><b>6</b><span>전문 사무인력</span></div>
+    </div>
+  </section>
+  <section class="blk pt-blk">
+    <div class="wrap">
+      <h2 class="ph2">팀 구성</h2>
+      <p class="psub">업무별 전담팀이 맡고, 공인회계사가 처음부터 직접 참여합니다.</p>
+      <div class="pteam">
+        <div><span class="pt-n">01</span><h3>감사팀</h3><p>외부감사와 검토, 내부통제 점검을 수행합니다.</p></div>
+        <div><span class="pt-n">02</span><h3>세무팀</h3><p>세무조정과 신고, 세무조사 대응, 상속·증여 자문을 맡습니다.</p></div>
+        <div><span class="pt-n">03</span><h3>기장·결산팀</h3><p>매월 장부 정리와 결산, 급여·원천세 업무를 처리합니다.</p></div>
+        <div><span class="pt-n">04</span><h3>딜·평가팀</h3><p>재무실사, 가치평가, 거래구조 검토를 수행합니다.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="blk">
+    <div class="wrap">
+      <h2 class="ph2">이로가 일하는 방식</h2>
+      <div class="pway">
+        <div><i>1</i><h3>공인회계사가 직접 수행</h3><p>상담부터 실무까지 자격을 갖춘 전문가가 직접 챙깁니다.</p></div>
+        <div><i>2</i><h3>한 담당자가 처음부터 끝까지</h3><p>담당자가 바뀌지 않아 같은 설명을 반복할 필요가 없습니다.</p></div>
+        <div><i>3</i><h3>대표 회계사가 최종 검토</h3><p>모든 결과물은 대표 회계사의 검토를 거쳐 전달됩니다.</p></div>
       </div>
     </div>
   </section>
@@ -822,7 +889,7 @@ html.js-rv .rv.in{opacity:1;transform:none}
 (function(){
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   document.documentElement.classList.add('js-rv');
-  var sel='.key .in,.svcs li,.chk li,.why>div,.tl>div,.steps li,.faq details,.rel a,.spec a,.values>div,.tbl,.outbox,.quote,.ppl .person,.team>div,.bgrid>div,.sd,.facts,.loc>*,.cta,.sz,.qnav a';
+  var sel='.key .in,.svcs li,.chk li,.why>div,.tl>div,.steps li,.faq details,.rel a,.spec a,.values>div,.tbl,.outbox,.quote,.ppl .person,.team>div,.pn,.pteam>div,.pway>div,.bgrid>div,.sd,.facts,.loc>*,.cta,.sz,.qnav a';
   var els=[].slice.call(document.querySelectorAll(sel));
   els.forEach(function(el){el.classList.add('rv');var sib=[].slice.call(el.parentNode.children).filter(function(x){return x.matches(sel)});var i=sib.indexOf(el);el.style.transitionDelay=(Math.min(i,5)*70)+'ms';});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
@@ -831,7 +898,7 @@ html.js-rv .rv.in{opacity:1;transform:none}
 </script>
 <script>
 (function(){
-  var nums=[].slice.call(document.querySelectorAll('.team b'));
+  var nums=[].slice.call(document.querySelectorAll('.team b,.pn b.cu'));
   if(!nums.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   nums.forEach(function(b){b.dataset.to=b.textContent.trim();b.textContent='0';});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
