@@ -383,8 +383,8 @@ html.js-rv .rv.in{opacity:1;transform:none}
 .hf-bg .b2{background-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2000&q=70');background-position:center 55%;opacity:0;animation:hfx2 9s ease-in-out infinite}
 .hf-bg .b3{background-image:url('https://images.unsplash.com/photo-1785042362437-9dc9c8e91856?auto=format&fit=crop&w=2000&q=70');background-position:center 50%;opacity:0;animation:hfx3 9s ease-in-out infinite}
 .hf-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,44,.40) 0%,rgba(14,26,44,.48) 55%,rgba(14,26,44,.60) 100%)}
-@keyframes hfx2{0%,28%{opacity:0}36%,74%{opacity:1}75%,100%{opacity:0}}
-@keyframes hfx3{0%,61%{opacity:0}69%,92%{opacity:1}100%{opacity:0}}
+@keyframes hfx2{0%,22%{opacity:0}33%,67%{opacity:1}68%,100%{opacity:0}}
+@keyframes hfx3{0%,55%{opacity:0}67%,89%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.hf-bg .b2,.hf-bg .b3{animation:none}}
 
 /* ===== services view: quick menu + zigzag (2026-12) ===== */
@@ -510,8 +510,8 @@ nav a:not([aria-current="page"]):hover,nav.gnb a:not([aria-current="page"]):hove
 .hero-full .drawlogo{color:var(--la,#fff)!important}
 
 /* hero logo loop: draw 1s, hold 1s, erase 1s, color combos */
-.hero-full .dl{animation:hdl 3s cubic-bezier(.45,.05,.2,1) .4s infinite}
-.hero-full .dl2{animation:hdl2 3s cubic-bezier(.45,.05,.2,1) .4s infinite}
+.hero-full .dl{animation:hdl 3s cubic-bezier(.45,.05,.2,1) 0s infinite}
+.hero-full .dl2{animation:hdl2 3s cubic-bezier(.45,.05,.2,1) 0s infinite}
 @keyframes hdl{0%{stroke-dashoffset:1}30%,64%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:-1}}
 @keyframes hdl2{0%,8%{stroke-dashoffset:1}36%,64%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:-1}}
 @media (prefers-reduced-motion:reduce){.hero-full .dl,.hero-full .dl2{animation:none;stroke-dashoffset:0}}
