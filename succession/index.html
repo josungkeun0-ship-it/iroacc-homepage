@@ -20,192 +20,180 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-gothic@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-gothic@5/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-gothic@5/800.css">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <style>
 :root{
-  --ink:#1E2B2A;--ink-2:#2E3D3B;--paper:#F6F7F5;--card:#FFFFFF;--line:#DCE1DE;--muted:#5E6B68;
-  --sage:#7E9A8C;--sage-d:#5E7F70;--on-ink:#F2F4F2;--on-ink-muted:#AFBAB6;
+  --paper:#FAF7F2;--sand:#F3EDE3;--card:#FFFFFF;--line:#E7E0D4;
+  --ink:#1E2B2A;--muted:#68665E;--accent:#1F3A5F;--accent-d:#172C48;--accent-soft:#E8EDF4;--gold:#A8763E;
   --f-ko:"Nanum Gothic","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
   --f-en:Arial,"Helvetica Neue",Helvetica,sans-serif;
-  --wrap:1120px;
+  --wrap:1160px;color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#121918;--card:#18211F;--line:#2B3634;--muted:#9AA7A3;--sage:#9BB8A9;
-  --ink:#0C1211;--ink-2:#1A2422;--on-ink:#EEF2F0;--on-ink-muted:#9AA7A3;color-scheme:dark}}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--fg,#1E2B2A);font-family:var(--f-ko);font-size:16px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{--fg:#E6ECE9}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-ko);font-size:16px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{color:inherit}
+img{max-width:100%;display:block}
 .wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.num,.en{font-family:var(--f-en)}
-
+.en{font-family:var(--f-en)}
 /* header */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--ink);color:var(--on-ink)}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);color:var(--ink)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:70px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand svg{height:34px;width:auto;flex:none}
+.brand svg{height:34px;width:auto;flex:none;color:var(--ink)}
 .brand .bt{display:flex;flex-direction:column;line-height:1.15}
-.brand .en{font-size:11px;font-weight:700;letter-spacing:.01em;color:var(--on-ink-muted);margin-top:3px}
+.brand .en{font-size:11px;font-weight:700;letter-spacing:.01em;color:var(--muted);margin-top:3px}
 .brand .ko{font-weight:800;font-size:19px;letter-spacing:-.01em}
-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav a{white-space:nowrap;text-decoration:none;font-size:15px;font-weight:700;color:var(--on-ink-muted);padding:8px 12px;border-radius:6px;transition:color .15s,background .15s}
-nav a:hover{color:var(--on-ink)}
-nav a[aria-current="page"]{color:var(--on-ink);background:rgba(255,255,255,.08)}
-a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
-@media (max-width:760px){.hd{flex-direction:column;align-items:flex-start;gap:4px;padding-block:12px 6px}nav{width:calc(100% + 16px);margin-left:-8px;gap:0;justify-content:space-between}nav a{padding:8px 7px;font-size:14px}}
-
-/* hero */
-.hero{background:var(--ink);color:var(--on-ink);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding-block:84px 92px}
-.eyebrow{font-family:var(--f-en);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin:0 0 12px}
-.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.3;font-weight:800;letter-spacing:-.025em;margin:0 0 20px;text-wrap:balance}
-.hero h1 em{font-style:normal;color:var(--sage)}
-.hero p.lead{color:var(--on-ink-muted);font-size:17px;max-width:33em;margin:0 0 32px}
-.hero .art svg{width:min(100%,300px);height:auto;display:block;margin-left:auto}
-.hero .free{margin:18px 0 0;font-size:14px;color:var(--on-ink-muted)}
-.lay{stroke-dasharray:1;stroke-dashoffset:1;animation:lay 1.2s cubic-bezier(.45,.05,.2,1) .15s forwards}
-@keyframes lay{to{stroke-dashoffset:0}}
-.pop{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.2,.8,.3,1.25) forwards}
-@keyframes pop{to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.lay{animation:none;stroke-dashoffset:0}.pop{animation:none;opacity:1;transform:none}}
-@media (max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-block:44px 56px}.hero .art{order:-1}.hero .art svg{width:110px;margin:0}}
-
+nav.gnb{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.gnb::-webkit-scrollbar{display:none}
+nav.gnb a{white-space:nowrap;text-decoration:none;font-size:15px;font-weight:700;color:var(--muted);padding:8px 12px;border-radius:8px;transition:color .15s,background .15s}
+nav.gnb a:hover{color:var(--ink)}
+nav.gnb a[aria-current="page"]{color:var(--accent-d);background:var(--accent-soft)}
+a:focus-visible,.btn:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:760px){.hd{flex-direction:column;align-items:flex-start;gap:4px;padding-block:12px 6px}nav.gnb{width:calc(100% + 16px);margin-left:-8px;gap:0;justify-content:space-between}nav.gnb a{padding:8px 7px;font-size:14px}}
 /* buttons */
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:13px 20px;border-radius:6px;border:1px solid transparent;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:13px 20px;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .btn svg{width:18px;height:18px;flex:none}
-.btn.go{background:linear-gradient(100deg,#8FAE9E,#5E7F70);color:#fff;font-size:16px;padding:14px 22px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.btn.go:hover{filter:brightness(1.06)}
-.btn.sec{border-color:rgba(255,255,255,.28);color:var(--on-ink)}
-.btn.sec:hover{border-color:var(--on-ink)}
+.btn.go{background:var(--accent);color:#fff;font-size:16px;padding:14px 22px;box-shadow:0 8px 20px rgba(31,58,95,.22)}
+.btn.go:hover{background:var(--accent-d)}
+.btn.line{border-color:color-mix(in srgb,var(--ink) 22%,transparent);color:var(--ink);background:transparent}
+.btn.line:hover{border-color:var(--ink)}
+.btn.white{background:#fff;color:var(--accent-d)}
+.btn.white:hover{background:var(--accent-soft)}
+/* floating consult */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid var(--line);box-shadow:0 12px 30px rgba(40,34,24,.14);backdrop-filter:blur(8px)}
+.fab .ic{width:46px;height:46px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);flex:none}
+.fab .ic svg{width:24px;height:24px}
+.fab .btn.go{box-shadow:none;padding:12px 18px}
+@media (max-width:520px){.fab{left:16px;right:16px}.fab .btn.go{flex:1;justify-content:center}}
+/* footer */
+footer{background:var(--sand);color:var(--muted);font-size:14px;padding-bottom:84px;border-top:1px solid var(--line)}
+footer .wrap{padding-block:40px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:800;font-size:16px}
+footer .fb svg{height:30px;width:auto}
+footer .fbt{display:flex;flex-direction:column;line-height:1.2}
+footer .fbt .en{font-size:11px;font-weight:700;color:var(--muted);margin-top:3px}
+footer p{margin:4px 0 0}
+footer .disc{flex-basis:100%;border-top:1px solid var(--line);padding-top:18px;margin-top:4px;font-size:13px}
 
-/* key panel (overlaps hero) */
-.key{position:relative;margin-top:-44px;z-index:2}
-.key .in{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(20,30,28,.08);display:grid;grid-template-columns:280px 1fr;overflow:hidden}
-.key .hd2{background:color-mix(in srgb,var(--sage) 14%,var(--card));padding:32px 30px;border-right:1px solid var(--line)}
-.key .hd2 h2{font-size:22px;margin:0}
-.key .hd2 p{margin:10px 0 0;color:var(--muted);font-size:15px}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--paper),var(--sand));overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-block:72px 84px}
+.eyebrow{font-family:var(--f-en);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.3;font-weight:800;letter-spacing:-.025em;margin:0 0 20px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 68%,color-mix(in srgb,var(--gold) 26%,transparent) 68%)}
+.hero p.lead{color:var(--muted);font-size:17px;max-width:33em;margin:0 0 30px}
+.hero .free{margin:18px 0 0;font-size:14px;color:var(--muted)}
+.ph{position:relative;margin:0}
+.ph img{width:100%;height:auto;aspect-ratio:4/3.4;object-fit:cover;border-radius:18px;box-shadow:0 24px 50px rgba(40,34,24,.16);background:var(--line)}
+.ph .tagc{position:absolute;left:-18px;bottom:24px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 12px 28px rgba(40,34,24,.14);max-width:80%}
+.ph .tagc svg{height:26px;width:auto;color:var(--ink);flex:none}
+.ph .tagc b{display:block;font-size:15px;line-height:1.3}
+.ph .tagc span{display:block;font-family:var(--f-en);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:32px;padding-block:40px 56px}.ph{order:-1}.ph img{aspect-ratio:16/10}.ph .tagc{left:12px;bottom:12px}}
+/* key strip */
+.key{background:var(--sand);padding-bottom:72px}
+.key .in{display:grid;grid-template-columns:300px 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.key .hd2{padding:32px 30px;background:var(--accent);color:#fff}
+.key .hd2 h2{font-size:22px;margin:0;color:#fff}
+.key .hd2 p{margin:10px 0 0;color:rgba(255,255,255,.82);font-size:15px}
 .key ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .key li{padding:30px 26px;border-right:1px solid var(--line);min-width:0}
 .key li:last-child{border-right:0}
-.key li .n{font-family:var(--f-en);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--sage-d)}
-.key li b{display:block;font-size:18px;font-weight:800;margin:6px 0 6px}
+.key .n{font-family:var(--f-en);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--gold)}
+.key li b{display:block;font-size:18px;font-weight:800;margin:6px 0}
 .key li p{margin:0;color:var(--muted);font-size:15px}
-@media (max-width:900px){.key .in{grid-template-columns:1fr}.key .hd2{border-right:0;border-bottom:1px solid var(--line)}.key ol{grid-template-columns:1fr}.key li{border-right:0;border-bottom:1px solid var(--line)}.key li:last-child{border-bottom:0}}
-
+@media (max-width:900px){.key .in{grid-template-columns:1fr}.key ol{grid-template-columns:1fr}.key li{border-right:0;border-bottom:1px solid var(--line)}.key li:last-child{border-bottom:0}}
 /* sections */
-section.blk{padding-block:84px}
-section.blk.alt{background:color-mix(in srgb,var(--sage) 7%,var(--paper))}
+section.blk{padding-block:88px}
+section.alt{background:var(--sand)}
 h2{font-size:clamp(24px,3vw,34px);line-height:1.38;font-weight:800;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
 h3{font-size:18px;font-weight:800;margin:0 0 6px;line-height:1.45}
 .intro{color:var(--muted);max-width:42em;margin:0 0 40px;font-size:17px}
-
-/* service list */
-.svcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;counter-reset:s}
-.svcs li{background:var(--card);padding:28px 26px;counter-increment:s;min-width:0}
-.svcs li::before{content:counter(s,decimal-leading-zero);display:block;font-family:var(--f-en);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--sage);margin-bottom:10px}
+/* services */
+.svcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.svcs li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;counter-increment:s;min-width:0;transition:border-color .15s,transform .15s}
+.svcs li:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-2px)}
+.svcs li::before{content:counter(s,decimal-leading-zero);display:block;font-family:var(--f-en);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--gold);margin-bottom:10px}
 .svcs p{margin:0;color:var(--muted);font-size:15px}
-.svcs a{color:var(--sage-d);font-weight:700;font-size:14px;text-decoration:none;display:inline-block;margin-top:10px}
+.svcs a{color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;display:inline-block;margin-top:10px}
 .svcs a:hover{text-decoration:underline}
-.outbox{margin-top:24px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
-.outbox b{font-size:15px;color:var(--sage-d);white-space:nowrap}
-.outbox span{color:var(--muted)}
+.outbox{margin-top:26px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;background:var(--accent-soft);border-radius:10px;padding:16px 20px}
+.outbox b{font-size:15px;color:var(--accent-d);white-space:nowrap}
+.outbox span{color:var(--ink)}
 @media (max-width:900px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.svcs{grid-template-columns:1fr}}
-
 /* for whom */
 .forw{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
-.quote{border-left:3px solid var(--sage);padding:4px 0 4px 24px}
-.quote p{font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.5;letter-spacing:-.015em;margin:0 0 14px}
+.quote{border-left:3px solid var(--gold);padding:4px 0 4px 24px;margin-top:28px}
+.quote p{font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.5;letter-spacing:-.015em;margin:0 0 12px}
 .quote span{color:var(--muted);font-size:15px}
 .chk{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.chk li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-size:16px}
-.chk svg{width:22px;height:22px;flex:none;color:var(--sage-d);margin-top:2px}
+.chk li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.chk svg{width:22px;height:22px;flex:none;color:var(--accent);margin-top:2px}
 @media (max-width:860px){.forw{grid-template-columns:1fr;gap:32px}}
-
 /* why */
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.why div{border-top:2px solid var(--ink);padding-top:20px;min-width:0}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .why div{border-color:var(--sage)}}
-.why .k{font-family:var(--f-en);font-size:12px;letter-spacing:.12em;color:var(--sage);font-weight:700;text-transform:uppercase;display:block;margin-bottom:8px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 26px;min-width:0;border-top:4px solid var(--accent)}
+.why .k{font-family:var(--f-en);font-size:12px;letter-spacing:.12em;color:var(--gold);font-weight:700;text-transform:uppercase;display:block;margin-bottom:8px}
 .why p{margin:0;color:var(--muted);font-size:15px}
 @media (max-width:760px){.why{grid-template-columns:1fr}}
-
 /* guide */
-.guide{display:grid;grid-template-columns:220px 1fr;gap:56px;align-items:start}
-.toc{display:block;overflow:visible;position:sticky;top:96px;border-left:1px solid var(--line);padding-left:18px}
-.toc b{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
-.toc a{display:block;white-space:normal;text-decoration:none;font-size:15px;font-weight:400;padding:5px 0;border-radius:0;color:var(--muted)}
-.toc a:hover{color:inherit}
+.guide{display:grid;grid-template-columns:210px 1fr;gap:56px;align-items:start}
 .guide>div{min-width:0}
+.toc{position:sticky;top:100px;border-left:2px solid var(--line);padding-left:18px}
+.toc b{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
+.toc a{display:block;text-decoration:none;font-size:15px;padding:5px 0;color:var(--muted)}
+.toc a:hover{color:var(--accent)}
 .gsec+.gsec{margin-top:64px}
 .gsec h3{font-size:22px;margin-bottom:12px}
 .gsec>p{color:var(--muted);margin:0 0 22px;max-width:44em}
-.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 table{width:100%;border-collapse:collapse;min-width:620px;font-size:15px}
 th,td{text-align:left;vertical-align:top;padding:16px 18px;border-bottom:1px solid var(--line)}
 tr:last-child th,tr:last-child td{border-bottom:0}
-thead th{background:var(--ink);color:var(--on-ink);font-weight:800;font-size:15px}
-tbody th{width:120px;font-weight:800;background:color-mix(in srgb,var(--sage) 8%,var(--card))}
+thead th{background:var(--accent);color:#fff;font-weight:800}
+tbody th{width:130px;font-weight:800;background:var(--paper)}
 td{color:var(--muted)}
 .tnote{font-size:14px;color:var(--muted);margin:12px 0 0}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:st}
-.steps li{display:grid;grid-template-columns:64px 1fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;counter-increment:st}
-.steps li::before{content:counter(st,decimal-leading-zero);font-family:var(--f-en);font-weight:700;font-size:28px;line-height:1.1;color:var(--sage)}
-.steps p{margin:0;color:var(--muted);font-size:15px}
-.steps .out{display:block;margin-top:8px;font-size:14px;color:var(--sage-d);font-weight:700}
 .tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.tl div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
-.tl .when{font-weight:800;font-size:14px;color:var(--sage-d);display:block;margin-bottom:6px}
+.tl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.tl .when{font-weight:800;font-size:14px;color:var(--accent);display:block;margin-bottom:6px}
 .tl p{margin:0;color:var(--muted);font-size:15px}
-@media (max-width:860px){.guide{grid-template-columns:1fr;gap:28px}.toc{position:static;display:none}.tl{grid-template-columns:1fr}}
-
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:st}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;counter-increment:st}
+.steps li::before{content:counter(st,decimal-leading-zero);font-family:var(--f-en);font-weight:700;font-size:28px;line-height:1.1;color:var(--gold)}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+.steps .out{display:inline-block;margin-top:10px;font-size:13px;color:var(--accent-d);font-weight:700;background:var(--accent-soft);border-radius:999px;padding:3px 12px}
+@media (max-width:860px){.guide{grid-template-columns:1fr;gap:28px}.toc{display:none}.tl{grid-template-columns:1fr}}
 /* faq */
-.faq{max-width:880px}
-.faq details{border-bottom:1px solid var(--line)}
-.faq details:first-child{border-top:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:flex-start;padding:22px 4px;font-weight:800;font-size:17px}
+.faq{max-width:900px;margin-top:28px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.faq summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:flex-start;padding:20px 22px;font-weight:800;font-size:17px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary .q{font-family:var(--f-en);color:var(--sage);font-weight:700;flex:none}
+.faq summary .q{font-family:var(--f-en);color:var(--accent);font-weight:700;flex:none}
 .faq summary .pm{margin-left:auto;flex:none;width:22px;height:22px;position:relative;margin-top:3px}
 .faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:4px;right:4px;top:10px;height:2px;background:var(--muted);transition:transform .2s}
 .faq summary .pm::after{transform:rotate(90deg)}
 .faq details[open] summary .pm::after{transform:rotate(0)}
-.faq .a{padding:0 4px 24px 34px;color:var(--muted)}
-.faq .a p{margin:0 0 10px}
-.faq .tip{display:block;margin-top:8px;font-size:15px;background:color-mix(in srgb,var(--sage) 10%,var(--card));border-radius:8px;padding:12px 16px;color:inherit}
-.faq .tip b{color:var(--sage-d);margin-right:6px}
-
+.faq .a{padding:0 22px 22px 52px;color:var(--muted)}
+.faq .a p{margin:0}
+.faq .tip{display:block;margin-top:12px;font-size:15px;background:var(--paper);border-radius:8px;padding:12px 16px;color:var(--ink)}
+.faq .tip b{color:var(--gold);margin-right:6px}
 /* related */
-.rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.rel a{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;font-weight:800}
-.rel a:hover{border-color:var(--sage)}
-.rel svg{width:18px;height:18px;color:var(--sage-d);flex:none}
+.rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.rel a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,border-color .15s}
+.rel a:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.rel img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--line)}
+.rel span{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:800}
+.rel svg{width:18px;height:18px;color:var(--accent);flex:none}
 @media (max-width:860px){.rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:480px){.rel{grid-template-columns:1fr}}
-
 /* cta */
-.cta{background:var(--ink);color:var(--on-ink);border-radius:12px;padding:44px 40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.cta h2{margin:0 0 6px}
-.cta p{margin:0;color:var(--on-ink-muted)}
-.cta .tel{display:block;margin-top:14px;font-family:var(--f-en);font-weight:700;font-size:18px;color:var(--on-ink);text-decoration:none}
-
-/* floating consult */
-.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.14);backdrop-filter:blur(8px)}
-.fab .ic{width:46px;height:46px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:#5E7F70;flex:none}
-.fab .ic svg{width:24px;height:24px}
-.fab .btn.go{box-shadow:none;padding:12px 18px}
-@media (max-width:520px){.fab{left:16px;right:16px}.fab .btn.go{flex:1;justify-content:center}}
-
-footer{background:var(--ink);color:var(--on-ink-muted);font-size:14px;padding-bottom:84px}
-footer .wrap{padding-block:36px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer .fb{display:flex;align-items:center;gap:8px;color:var(--on-ink);font-weight:800;font-size:16px}
-footer .fb svg{height:30px;width:auto}
-footer .fbt{display:flex;flex-direction:column;line-height:1.2}
-footer .fbt .en{font-size:11px;font-weight:700;color:var(--on-ink-muted);margin-top:3px}
-footer p{margin:4px 0 0}
-footer .disc{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:18px;margin-top:4px;font-size:13px}
+.cta{position:relative;border-radius:18px;overflow:hidden;color:#fff;padding:52px 44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background-size:cover;background-position:center}
+.cta h2{margin:0 0 6px;color:#fff}
+.cta p{margin:0;color:rgba(255,255,255,.85)}
+.cta .tel{display:inline-block;margin-top:14px;font-family:var(--f-en);font-weight:700;font-size:19px;color:#fff;text-decoration:none}
 </style>
 </head>
 <body>
@@ -227,12 +215,12 @@ footer .disc{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-t
       <svg viewBox="0 0 178 162" fill="currentColor" aria-hidden="true"><use href="#sym"/></svg>
       <span class="bt"><span class="ko">이로회계법인</span><span class="en">IRO Accounting Corporation</span></span>
     </a>
-    <nav aria-label="주 메뉴">
+    <nav class="gnb" aria-label="주 메뉴">
       <a href="/#about">회사소개</a>
       <a href="/#services" aria-current="page">업무분야</a>
       <a href="/#people">구성원</a>
       <a href="/#location">오시는 길</a>
-      <a href="/#contact/succ">상담 신청</a>
+      <a href="/#contact">상담 신청</a>
     </nav>
   </div>
 </header>
@@ -243,37 +231,29 @@ footer .disc{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-t
       <div>
         <p class="eyebrow">Business Succession</p>
         <h1>회사를 다음 세대로,<br><em>몇 년 앞서</em> 설계하는 가업승계</h1>
-        <p class="lead">가업승계는 한 번의 신고로 끝나지 않습니다. 공제·특례 요건, 주식가치, 지분 구조, 승계 이후의 사후관리까지 여러 해에 걸쳐 맞물려 움직입니다. 이로회계법인은 세무와 회계를 한 팀에서 함께 보며 회사에 맞는 승계 경로를 설계합니다.</p>
+        <p class="lead">가업승계는 한 번의 신고로 끝나지 않습니다. 공제·특례 요건, 주식가치, 지분 구조, 승계 이후의 사후관리까지 여러 해에 걸쳐 맞물려 움직입니다. 세무와 회계를 한 팀에서 함께 보며 회사에 맞는 승계 경로를 설계합니다.</p>
         <div class="btns">
           <a class="btn go" href="/#contact/succ">가업승계 상담하기 <svg aria-hidden="true"><use href="#arr"/></svg></a>
-          <a class="btn sec" href="#guide">가업승계 가이드 보기</a>
+          <a class="btn line" href="#guide">가업승계 가이드 보기</a>
         </div>
-        <p class="free">첫 상담은 무료입니다. 회사와 주주 현황을 간단히 알려 주시면 담당 공인회계사가 연락드립니다.</p>
+        <p class="free">첫 상담은 무료입니다. 상황을 간단히 알려 주시면 담당 공인회계사가 연락드립니다.</p>
       </div>
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 200 200"><defs><mask id="k1" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><path class="lay" pathLength="1" d="M30 206 C 34 160, 60 128, 98 112" fill="none" stroke="#fff" stroke-width="76" style="animation-delay:0.15s;animation-duration:1.0s"/></mask><mask id="k2" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><path class="lay" pathLength="1" d="M94 114 C 128 100, 152 72, 172 26" fill="none" stroke="#fff" stroke-width="48" style="animation-delay:1.05s;animation-duration:0.9s"/></mask></defs><path mask="url(#k1)" fill="#F2F4F2" d="M59.9 209.0 L59.8 205.9 L59.7 203.2 L59.8 200.6 L59.8 198.0 L60.0 195.5 L60.2 192.9 L60.4 190.5 L60.8 188.0 L61.1 185.6 L61.6 183.3 L62.1 180.9 L62.6 178.6 L63.3 176.3 L63.9 174.1 L64.7 171.9 L65.5 169.7 L66.3 167.5 L67.3 165.4 L68.2 163.3 L69.3 161.2 L70.4 159.1 L71.6 157.1 L72.8 155.1 L74.1 153.1 L75.5 151.2 L76.9 149.3 L78.4 147.4 L79.9 145.5 L81.6 143.7 L83.3 141.9 L85.0 140.1 L86.8 138.4 L88.7 136.7 L90.7 135.0 L92.7 133.4 L94.8 131.8 L97.0 130.2 L99.2 128.7 L101.5 127.3 L104.0 125.8 L92.0 98.2 L88.9 99.2 L85.6 100.3 L82.3 101.5 L79.1 102.8 L75.9 104.1 L72.8 105.5 L69.7 107.0 L66.6 108.6 L63.6 110.3 L60.6 112.0 L57.6 113.9 L54.7 115.8 L51.8 117.8 L49.0 119.9 L46.2 122.1 L43.5 124.4 L40.8 126.7 L38.2 129.2 L35.7 131.7 L33.2 134.3 L30.8 137.0 L28.4 139.8 L26.2 142.7 L24.0 145.6 L21.8 148.6 L19.8 151.8 L17.8 155.0 L15.9 158.3 L14.1 161.6 L12.3 165.1 L10.7 168.6 L9.2 172.2 L7.7 175.8 L6.3 179.6 L5.0 183.4 L3.9 187.2 L2.8 191.2 L1.8 195.2 L0.9 199.3 L0.1 203.0 Z"/><path mask="url(#k2)" fill="#7E9A8C" d="M100.3 128.7 L102.9 127.3 L105.6 125.8 L108.2 124.2 L110.8 122.6 L113.4 120.9 L115.9 119.1 L118.4 117.3 L120.8 115.4 L123.2 113.5 L125.5 111.5 L127.8 109.5 L130.0 107.4 L132.2 105.3 L134.3 103.1 L136.4 100.9 L138.4 98.6 L140.4 96.3 L142.4 93.9 L144.3 91.4 L146.1 88.9 L148.0 86.4 L149.8 83.8 L151.5 81.1 L153.2 78.5 L154.9 75.7 L156.5 72.9 L158.2 70.1 L159.7 67.1 L161.3 64.2 L162.8 61.2 L164.3 58.1 L165.8 55.0 L167.2 51.8 L168.6 48.6 L170.0 45.3 L171.3 42.0 L172.7 38.6 L174.0 35.1 L175.3 31.6 L176.6 28.0 L167.4 24.0 L165.7 27.3 L163.9 30.4 L162.2 33.5 L160.4 36.6 L158.6 39.5 L156.8 42.4 L155.0 45.2 L153.2 48.0 L151.4 50.6 L149.5 53.2 L147.7 55.7 L145.8 58.1 L143.9 60.5 L142.0 62.8 L140.1 65.0 L138.2 67.2 L136.2 69.3 L134.3 71.3 L132.3 73.2 L130.4 75.1 L128.4 76.9 L126.4 78.6 L124.4 80.3 L122.4 81.8 L120.3 83.4 L118.3 84.8 L116.2 86.2 L114.1 87.6 L112.1 88.9 L110.0 90.1 L107.8 91.2 L105.7 92.3 L103.5 93.4 L101.4 94.4 L99.2 95.3 L97.0 96.2 L94.7 97.0 L92.5 97.8 L90.2 98.5 L87.7 99.3 Z"/><circle class="pop" style="animation-delay:1.9s" cx="172" cy="24" r="8" fill="#7E9A8C"/></svg>
-      </div>
+      <figure class="ph">
+        <img src="https://images.unsplash.com/photo-1735494035457-b6e8f68b5248?auto=format&fit=crop&w=1400&q=70" alt="햇빛이 드는 공장 안의 대형 가공 설비" width="1400" height="1190" fetchpriority="high">
+        <figcaption class="tagc"><svg viewBox="0 0 178 162" fill="currentColor" aria-hidden="true"><use href="#sym"/></svg><div><span>Business Succession</span><b>이로회계법인 가업승계</b></div></figcaption>
+      </figure>
     </div>
   </div>
 
-  <!-- 핵심 세 가지 -->
   <div class="key">
     <div class="wrap">
       <div class="in">
-        <div class="hd2">
-          <h2>가업승계, 먼저 확인할 세 가지</h2>
-          <p>이 세 가지를 같이 놓고 봐야 승계 시점과 방식이 정해집니다.</p>
-        </div>
-        <ol>
-          <li><span class="n">01</span><b>공제·특례 요건</b><p>업종, 기업 규모, 가업 영위기간, 대표이사 재직 등 요건을 지금 충족하는지, 언제 충족하게 되는지 확인합니다.</p></li>
-          <li><span class="n">02</span><b>주식가치와 이전 시점</b><p>비상장주식 가치가 어떻게 움직일지 보고, 증여와 상속 중 어느 시점이 유리한지 비교합니다.</p></li>
-          <li><span class="n">03</span><b>승계 이후 사후관리</b><p>공제·특례를 받은 뒤 지켜야 할 업종·지분·고용 유지 요건까지 미리 계산에 넣습니다.</p></li>
-        </ol>
+        <div class="hd2"><h2>가업승계, 먼저 확인할 세 가지</h2><p>이 세 가지를 같이 놓고 봐야 승계 시점과 방식이 정해집니다.</p></div>
+        <ol><li><span class="n">01</span><b>공제·특례 요건</b><p>업종, 기업 규모, 가업 영위기간, 대표이사 재직 등 요건을 지금 충족하는지, 언제 충족하게 되는지 확인합니다.</p></li><li><span class="n">02</span><b>주식가치와 이전 시점</b><p>비상장주식 가치가 어떻게 움직일지 보고, 증여와 상속 중 어느 시점이 유리한지 비교합니다.</p></li><li><span class="n">03</span><b>승계 이후 사후관리</b><p>공제·특례를 받은 뒤 지켜야 할 업종·지분·고용 유지 요건까지 미리 계산에 넣습니다.</p></li></ol>
       </div>
     </div>
   </div>
 
-  <!-- 업무 -->
   <section class="blk" id="services">
     <div class="wrap">
       <p class="eyebrow">What we do</p>
@@ -289,24 +269,20 @@ footer .disc{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-t
         <li><h3>상속세 납부 계획</h3><p>연부연납, 물납 등 납부 방법과 납부 재원 마련 계획을 함께 세웁니다.</p></li>
         <li><h3>상속·증여세 신고</h3><p>평가 결과와 요건 검토 자료를 바탕으로 신고서를 작성하고 신고를 대리합니다.</p></li>
         <li><h3>사후관리 점검</h3><p>사후관리 기간 동안 연차별로 요건 충족 여부를 점검해 추징 위험을 줄입니다.</p></li>
-        <li><h3>합병·분할 연계 구조</h3><p>승계 전후 사업 재편이 필요한 경우 합병·분할 세무와 회계를 함께 검토합니다.</p><a href="/merger/">합병·분할 업무 보기</a></li>
-        <li><h3>세무조사 대응</h3><p>상속세 신고 이후 진행될 수 있는 세무조사에 대비하고 조사 과정에 대응합니다.</p><a href="/tax-audit/">세무조사 대응 보기</a></li>
-        <li><h3>경정청구</h3><p>이미 신고한 상속·증여세에 놓친 공제나 평가 오류가 있다면 경정청구를 검토합니다.</p><a href="/refund/">경정청구 보기</a></li>
+        <li><h3>합병·분할 연계 구조</h3><p>승계 전후 사업 재편이 필요한 경우 합병·분할 세무와 회계를 함께 검토합니다.</p><a href="/merger/">합병·분할 보기 →</a></li>
+        <li><h3>세무조사 대응</h3><p>상속세 신고 이후 진행될 수 있는 세무조사에 대비하고 조사 과정에 대응합니다.</p><a href="/tax-audit/">세무조사 대응 보기 →</a></li>
+        <li><h3>경정청구</h3><p>이미 신고한 상속·증여세에 놓친 공제나 평가 오류가 있다면 경정청구를 검토합니다.</p><a href="/refund/">경정청구 보기 →</a></li>
       </ol>
       <div class="outbox"><b>결과물</b><span>승계 계획 보고서 · 비상장주식 평가 보고서 · 상속·증여세 신고서 · 사후관리 점검표</span></div>
     </div>
   </section>
 
-  <!-- 이런 분께 -->
   <section class="blk alt">
     <div class="wrap forw">
       <div>
         <p class="eyebrow">For you</p>
         <h2>이런 분께 상담을 권합니다</h2>
-        <div class="quote" style="margin-top:28px">
-          <p>“승계는 세금을 줄이는 일이기 전에, 회사가 다음 세대에도 계속 가도록 만드는 일입니다.”</p>
-          <span>이로회계법인이 가업승계를 보는 방식</span>
-        </div>
+        <div class="quote"><p>“승계는 세금을 줄이는 일이기 전에, 회사가 다음 세대에도 계속 가도록 만드는 일입니다.”</p><span>이로회계법인이 가업승계를 보는 방식</span></div>
       </div>
       <ul class="chk">
         <li><svg aria-hidden="true"><use href="#ok"/></svg>자녀에게 회사를 물려줄 계획은 있지만 언제, 어떻게 시작할지 정하지 못했다</li>
@@ -319,7 +295,6 @@ footer .disc{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-t
     </div>
   </section>
 
-  <!-- 왜 이로 -->
   <section class="blk">
     <div class="wrap">
       <p class="eyebrow">Why IRO</p>
@@ -333,7 +308,6 @@ footer .disc{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-t
     </div>
   </section>
 
-  <!-- 가이드 -->
   <section class="blk alt" id="guide">
     <div class="wrap">
       <p class="eyebrow">Guide</p>
@@ -351,108 +325,61 @@ footer .disc{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-t
           <div class="gsec" id="g1">
             <h3>가업상속공제와 증여세 과세특례, 한눈에 비교</h3>
             <p>가업승계 세제 지원은 크게 두 갈래입니다. 상속이 일어날 때 적용하는 가업상속공제와, 대표가 살아 있을 때 주식을 넘기며 적용하는 가업승계 증여세 과세특례입니다.</p>
-            <div class="tbl">
-              <table>
-                <thead><tr><th scope="col">구분</th><th scope="col">가업상속공제</th><th scope="col">가업승계 증여세 과세특례</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">적용 시점</th><td>상속이 발생했을 때</td><td>생전에 주식을 증여할 때</td></tr>
-                  <tr><th scope="row">대상 재산</th><td>가업에 쓰이는 상속재산</td><td>가업 법인의 주식</td></tr>
-                  <tr><th scope="row">효과</th><td>상속세 과세가액에서 일정 금액을 공제</td><td>낮은 세율로 증여세를 먼저 과세하고, 상속이 일어나면 상속세로 정산</td></tr>
-                  <tr><th scope="row">주요 요건</th><td>피상속인·상속인 요건, 가업 영위기간, 기업 규모 등</td><td>증여자·수증자 요건, 수증자의 가업 종사와 대표이사 취임 등</td></tr>
-                  <tr><th scope="row">사후관리</th><td>일정 기간 업종·지분·고용 유지</td><td>일정 기간 가업 유지와 지분 유지</td></tr>
-                  <tr><th scope="row">유의할 점</th><td>사후관리 위반 시 공제받은 세액 추징</td><td>상속 시 증여 당시 가액으로 상속재산에 합산</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="tnote">공제 한도, 세율, 사후관리 기간 등 구체적인 수치는 세법 개정에 따라 달라집니다. 상담 시 적용 연도 기준으로 안내드립니다.</p>
+            <div class="tbl"><table><thead><tr><th scope="col">구분</th><th scope="col">가업상속공제</th><th scope="col">가업승계 증여세 과세특례</th></tr></thead><tbody><tr><th scope="row">적용 시점</th><td>상속이 발생했을 때</td><td>생전에 주식을 증여할 때</td></tr><tr><th scope="row">대상 재산</th><td>가업에 쓰이는 상속재산</td><td>가업 법인의 주식</td></tr><tr><th scope="row">효과</th><td>상속세 과세가액에서 일정 금액을 공제</td><td>낮은 세율로 증여세를 먼저 과세하고, 상속이 일어나면 상속세로 정산</td></tr><tr><th scope="row">주요 요건</th><td>피상속인·상속인 요건, 가업 영위기간, 기업 규모 등</td><td>증여자·수증자 요건, 수증자의 가업 종사와 대표이사 취임 등</td></tr><tr><th scope="row">사후관리</th><td>일정 기간 업종·지분·고용 유지</td><td>일정 기간 가업 유지와 지분 유지</td></tr><tr><th scope="row">유의할 점</th><td>사후관리 위반 시 공제받은 세액 추징</td><td>상속 시 증여 당시 가액으로 상속재산에 합산</td></tr></tbody></table></div><p class="tnote">공제 한도, 세율, 사후관리 기간 등 구체적인 수치는 세법 개정에 따라 달라집니다. 상담 시 적용 연도 기준으로 안내드립니다.</p>
           </div>
-
           <div class="gsec" id="g2">
             <h3>언제부터 준비해야 할까</h3>
             <p>가업 영위기간이나 대표이사 재직처럼 시간이 지나야 채워지는 요건이 있어, 승계 예정 시점보다 앞서 시작할수록 선택지가 넓어집니다.</p>
-            <div class="tl">
-              <div><span class="when">승계 몇 년 전</span><p>진단과 주식 평가로 현재 위치를 확인하고, 부족한 요건과 정리할 지분을 찾습니다.</p></div>
-              <div><span class="when">승계 시점</span><p>증여 또는 상속 방식과 시점을 확정하고, 평가와 신고를 진행합니다.</p></div>
-              <div><span class="when">승계 이후</span><p>사후관리 기간 동안 요건을 점검하고, 세무조사 가능성에 대비합니다.</p></div>
-            </div>
+            <div class="tl"><div><span class="when">승계 몇 년 전</span><p>진단과 주식 평가로 현재 위치를 확인하고, 부족한 요건과 정리할 지분을 찾습니다.</p></div><div><span class="when">승계 시점</span><p>증여 또는 상속 방식과 시점을 확정하고, 평가와 신고를 진행합니다.</p></div><div><span class="when">승계 이후</span><p>사후관리 기간 동안 요건을 점검하고, 세무조사 가능성에 대비합니다.</p></div></div>
           </div>
-
           <div class="gsec" id="g3">
             <h3>진행 과정</h3>
             <p>상담부터 사후관리까지 네 단계로 진행합니다.</p>
-            <ol class="steps">
-              <li><div><h3>현황 파악</h3><p>회사·주주 현황, 재무제표, 후계자 상황과 승계 계획을 확인합니다.</p><span class="out">첫 상담 · 자료 요청</span></div></li>
-              <li><div><h3>요건 검토와 주식 평가</h3><p>공제·특례 요건 충족 여부를 점검하고 비상장주식 가치를 시점별로 산정합니다.</p><span class="out">진단 결과 · 주식평가 보고서</span></div></li>
-              <li><div><h3>승계 구조 설계</h3><p>증여·상속 시점과 지분 이전 방식별 세부담을 비교해 실행안을 정합니다.</p><span class="out">승계 계획 보고서</span></div></li>
-              <li><div><h3>실행과 사후관리</h3><p>신고를 진행하고, 사후관리 기간 동안 요건을 정기적으로 점검합니다.</p><span class="out">신고서 · 사후관리 점검표</span></div></li>
-            </ol>
+            <ol class="steps"><li><div><h3>현황 파악</h3><p>회사·주주 현황, 재무제표, 후계자 상황과 승계 계획을 확인합니다.</p><span class="out">첫 상담 · 자료 요청</span></div></li><li><div><h3>요건 검토와 주식 평가</h3><p>공제·특례 요건 충족 여부를 점검하고 비상장주식 가치를 시점별로 산정합니다.</p><span class="out">진단 결과 · 주식평가 보고서</span></div></li><li><div><h3>승계 구조 설계</h3><p>증여·상속 시점과 지분 이전 방식별 세부담을 비교해 실행안을 정합니다.</p><span class="out">승계 계획 보고서</span></div></li><li><div><h3>실행과 사후관리</h3><p>신고를 진행하고, 사후관리 기간 동안 요건을 정기적으로 점검합니다.</p><span class="out">신고서 · 사후관리 점검표</span></div></li></ol>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
   <section class="blk" id="faq">
     <div class="wrap">
       <p class="eyebrow">FAQ</p>
       <h2>자주 묻는 질문</h2>
-      <div class="faq" style="margin-top:28px">
-        <details>
-          <summary><span class="q">Q</span>가업승계는 언제부터 준비하는 게 좋을까요?<span class="pm" aria-hidden="true"></span></summary>
-          <div class="a"><p>승계 예정 시점보다 몇 년 앞서 시작하시길 권합니다. 가업 영위기간, 대표이사 재직기간처럼 시간이 지나야 충족되는 요건이 있고, 주식가치가 낮을 때 넘기는 것이 유리한 경우도 많기 때문입니다.</p><span class="tip"><b>실무 팁</b>지금 당장 넘길 계획이 없더라도 현재 요건 충족 여부와 주식가치는 미리 확인해 두는 것이 좋습니다.</span></div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>가업상속공제와 증여세 과세특례 중 무엇이 유리한가요?<span class="pm" aria-hidden="true"></span></summary>
-          <div class="a"><p>회사마다 다릅니다. 주식가치가 앞으로 크게 오를 것으로 예상되거나 후계자가 이미 경영에 참여하고 있다면 생전 증여가 유리할 수 있고, 그렇지 않다면 상속 시점의 공제가 나을 수 있습니다. 두 경우의 세부담을 시점별로 계산해 비교한 뒤 정합니다.</p></div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>비상장회사 주식은 어떻게 평가하나요?<span class="pm" aria-hidden="true"></span></summary>
-          <div class="a"><p>시가가 없는 비상장주식은 상속세 및 증여세법에 따라 순손익가치와 순자산가치를 가중평균해 평가하는 것이 원칙입니다. 부동산 비중이 큰 회사 등은 가중치가 달라지고, 최대주주 할증 등 따로 따져야 할 항목도 있습니다.</p><span class="tip"><b>유의</b>최근 몇 년의 손익과 자산 구성에 따라 평가액이 크게 달라질 수 있어, 승계 시점을 정할 때 함께 검토해야 합니다.</span></div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>사후관리 요건을 지키지 못하면 어떻게 되나요?<span class="pm" aria-hidden="true"></span></summary>
-          <div class="a"><p>공제나 특례로 줄어든 세금이 추징되고, 이자상당액이 더해질 수 있습니다. 업종 변경, 지분 감소, 고용 감소처럼 경영 과정에서 자연스럽게 생길 수 있는 일도 위반이 될 수 있어 정기적인 점검이 필요합니다.</p></div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>다른 사람 명의로 된 주식이 있는데 승계 전에 정리해야 하나요?<span class="pm" aria-hidden="true"></span></summary>
-          <div class="a"><p>명의신탁 주식은 승계 과정에서 지분 요건이나 평가에 영향을 줄 수 있어 먼저 정리하는 것이 좋습니다. 정리 방법에 따라 세부담이 달라지므로 실제 소유 관계를 입증할 자료와 함께 검토합니다.</p></div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>상속세를 한 번에 내기 어려우면 방법이 있나요?<span class="pm" aria-hidden="true"></span></summary>
-          <div class="a"><p>요건을 갖추면 여러 해에 나누어 내는 연부연납이나, 현금 대신 재산으로 내는 물납을 신청할 수 있습니다. 회사 배당 정책이나 개인 자산 구성과 함께 납부 재원을 미리 계획해 두는 것이 안전합니다.</p></div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>상속세 신고 후 세무조사를 받게 되나요?<span class="pm" aria-hidden="true"></span></summary>
-          <div class="a"><p>상속세는 신고 후 과세관청이 결정하는 세목이라 규모에 따라 조사가 진행될 수 있습니다. 신고 단계부터 평가 근거와 요건 충족 자료를 잘 갖춰 두면 조사 대응이 수월해집니다.</p></div>
-        </details>
+      <div class="faq">
+        <details><summary><span class="q">Q</span>가업승계는 언제부터 준비하는 게 좋을까요?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>승계 예정 시점보다 몇 년 앞서 시작하시길 권합니다. 가업 영위기간, 대표이사 재직기간처럼 시간이 지나야 충족되는 요건이 있고, 주식가치가 낮을 때 넘기는 것이 유리한 경우도 많기 때문입니다.</p><span class="tip"><b>실무 팁</b>지금 당장 넘길 계획이 없더라도 현재 요건 충족 여부와 주식가치는 미리 확인해 두는 것이 좋습니다.</span></div></details>
+        <details><summary><span class="q">Q</span>가업상속공제와 증여세 과세특례 중 무엇이 유리한가요?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>회사마다 다릅니다. 주식가치가 앞으로 크게 오를 것으로 예상되거나 후계자가 이미 경영에 참여하고 있다면 생전 증여가 유리할 수 있고, 그렇지 않다면 상속 시점의 공제가 나을 수 있습니다. 두 경우의 세부담을 시점별로 계산해 비교한 뒤 정합니다.</p></div></details>
+        <details><summary><span class="q">Q</span>비상장회사 주식은 어떻게 평가하나요?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>시가가 없는 비상장주식은 상속세 및 증여세법에 따라 순손익가치와 순자산가치를 가중평균해 평가하는 것이 원칙입니다. 부동산 비중이 큰 회사 등은 가중치가 달라지고, 최대주주 할증 등 따로 따져야 할 항목도 있습니다.</p><span class="tip"><b>유의</b>최근 몇 년의 손익과 자산 구성에 따라 평가액이 크게 달라질 수 있어, 승계 시점을 정할 때 함께 검토해야 합니다.</span></div></details>
+        <details><summary><span class="q">Q</span>사후관리 요건을 지키지 못하면 어떻게 되나요?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>공제나 특례로 줄어든 세금이 추징되고, 이자상당액이 더해질 수 있습니다. 업종 변경, 지분 감소, 고용 감소처럼 경영 과정에서 자연스럽게 생길 수 있는 일도 위반이 될 수 있어 정기적인 점검이 필요합니다.</p></div></details>
+        <details><summary><span class="q">Q</span>다른 사람 명의로 된 주식이 있는데 승계 전에 정리해야 하나요?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>명의신탁 주식은 승계 과정에서 지분 요건이나 평가에 영향을 줄 수 있어 먼저 정리하는 것이 좋습니다. 정리 방법에 따라 세부담이 달라지므로 실제 소유 관계를 입증할 자료와 함께 검토합니다.</p></div></details>
+        <details><summary><span class="q">Q</span>상속세를 한 번에 내기 어려우면 방법이 있나요?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>요건을 갖추면 여러 해에 나누어 내는 연부연납이나, 현금 대신 재산으로 내는 물납을 신청할 수 있습니다. 회사 배당 정책이나 개인 자산 구성과 함께 납부 재원을 미리 계획해 두는 것이 안전합니다.</p></div></details>
+        <details><summary><span class="q">Q</span>상속세 신고 후 세무조사를 받게 되나요?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>상속세는 신고 후 과세관청이 결정하는 세목이라 규모에 따라 조사가 진행될 수 있습니다. 신고 단계부터 평가 근거와 요건 충족 자료를 잘 갖춰 두면 조사 대응이 수월해집니다.</p></div></details>
       </div>
     </div>
   </section>
 
-  <!-- 관련 업무 -->
   <section class="blk alt">
     <div class="wrap">
       <p class="eyebrow">Related</p>
       <h2>함께 보면 좋은 업무</h2>
-      <div class="rel" style="margin-top:24px">
-        <a href="/merger/">합병·분할 <svg aria-hidden="true"><use href="#arr"/></svg></a>
-        <a href="/deal/">거래구조 세무검토 <svg aria-hidden="true"><use href="#arr"/></svg></a>
-        <a href="/tax-audit/">세무조사 대응 <svg aria-hidden="true"><use href="#arr"/></svg></a>
-        <a href="/refund/">경정청구 <svg aria-hidden="true"><use href="#arr"/></svg></a>
+      <div class="rel">
+        <a href="/merger/"><img src="https://images.unsplash.com/photo-1721031711599-44c286fda0a8?auto=format&fit=crop&w=600&q=60" alt="" loading="lazy" width="600" height="375"><span>합병·분할 <svg aria-hidden="true"><use href="#arr"/></svg></span></a>
+        <a href="/deal/"><img src="https://images.unsplash.com/photo-1706074793638-da28b90ea8ae?auto=format&fit=crop&w=600&q=60" alt="" loading="lazy" width="600" height="375"><span>거래구조 세무검토 <svg aria-hidden="true"><use href="#arr"/></svg></span></a>
+        <a href="/tax-audit/"><img src="https://images.unsplash.com/photo-1468779036391-52341f60b55d?auto=format&fit=crop&w=600&q=60" alt="" loading="lazy" width="600" height="375"><span>세무조사 대응 <svg aria-hidden="true"><use href="#arr"/></svg></span></a>
+        <a href="/refund/"><img src="https://images.unsplash.com/photo-1709534486708-fb8f94150d0a?auto=format&fit=crop&w=600&q=60" alt="" loading="lazy" width="600" height="375"><span>경정청구 <svg aria-hidden="true"><use href="#arr"/></svg></span></a>
       </div>
     </div>
   </section>
 
   <section class="blk">
     <div class="wrap">
-      <div class="cta">
+      <div class="cta" style="background-image:linear-gradient(100deg,rgba(23,44,72,.94) 0%,rgba(23,44,72,.86) 55%,rgba(23,44,72,.62) 100%),url('https://images.unsplash.com/photo-1735494035457-b6e8f68b5248?auto=format&fit=crop&w=1600&q=60')">
         <div>
           <h2>가업승계, 일찍 시작할수록 선택지가 넓어집니다</h2>
           <p>회사와 주주 현황을 간단히 알려 주시면 담당 공인회계사가 연락드립니다.</p>
           <a class="tel" href="tel:02-6263-0263">02-6263-0263</a>
         </div>
-        <div class="btns"><a class="btn go" href="/#contact/succ">가업승계 상담하기 <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+        <div class="btns"><a class="btn white" href="/#contact/succ">가업승계 상담하기 <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
       </div>
     </div>
   </section>
@@ -473,7 +400,7 @@ footer .disc{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-t
       <p>Tel <span class="en">02-6263-0263</span> · Fax <span class="en">02-2039-0163</span> · <span class="en">www.iroacc.com</span></p>
       <p>© 2026 IRO Accounting Corporation</p>
     </div>
-    <p class="disc">이 페이지의 내용은 일반적인 안내이며, 개별 사안에 대한 세무 자문이 아닙니다. 실제 적용은 회사 상황과 적용 연도 세법에 따라 달라질 수 있습니다.</p>
+    <p class="disc">이 페이지의 내용은 일반적인 안내이며, 개별 사안에 대한 세무 자문이 아닙니다. 실제 적용은 회사 상황과 적용 연도 세법에 따라 달라질 수 있습니다. 사진: Unsplash</p>
   </div>
 </footer>
 

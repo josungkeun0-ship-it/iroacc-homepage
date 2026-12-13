@@ -20,31 +20,26 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-gothic@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-gothic@5/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-gothic@5/800.css">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <style>
-/* Layout: sticky ink header, hash-routed views, wide ink hero band with the rising-road symbol, quiet paper sections below */
+/* Layout: light warm header, hash-routed views, photo hero, ivory/sand sections */
 :root{
   --ink:#1E2B2A;      /* brand 먹색 */
   --ink-2:#2E3D3B;
-  --paper:#F6F7F5;    /* green-biased off white */
+  --paper:#FAF7F2;    /* warm ivory */
+  --sand:#F3EDE3;
   --card:#FFFFFF;
-  --line:#DCE1DE;
-  --muted:#5E6B68;
-  --sage:#7E9A8C;     /* quiet accent */
+  --line:#E7E0D4;
+  --muted:#68665E;
+  --sage:#1F3A5F;     /* accent: deep navy */
+  --accent:#1F3A5F;--accent-d:#172C48;--accent-soft:#E8EDF4;--gold:#A8763E;
   --on-ink:#F2F4F2;
   --on-ink-muted:#AFBAB6;
   --f-ko:"Nanum Gothic","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
   --f-en:Arial,"Helvetica Neue",Helvetica,sans-serif;
   --wrap:1120px;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#121918;--card:#18211F;--line:#2B3634;--muted:#9AA7A3;--sage:#9BB8A9;
-  --ink:#0C1211;--ink-2:#1A2422;--on-ink:#EEF2F0;--on-ink-muted:#9AA7A3;color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#121918;--card:#18211F;--line:#2B3634;--muted:#9AA7A3;--sage:#9BB8A9;
-  --ink:#0C1211;--ink-2:#1A2422;--on-ink:#EEF2F0;--on-ink-muted:#9AA7A3;color-scheme:dark}
 body{background:var(--paper);color:var(--fg,#1E2B2A);font-family:var(--f-ko);font-size:16px;line-height:1.7;word-break:keep-all}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{--fg:#E6ECE9}}
-:root[data-theme="dark"] body{--fg:#E6ECE9}
 a{color:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 
@@ -118,15 +113,11 @@ h3{font-size:19px;font-weight:700;margin:0 0 8px}
 /* meaning */
 .meaning{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
 .hanja{font-size:clamp(64px,9vw,104px);font-weight:800;line-height:1;letter-spacing:.04em;color:var(--ink);}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hanja{color:var(--fg)}}
-:root[data-theme="dark"] .hanja{color:var(--fg)}
 .hanja small{display:block;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--muted);margin-top:12px}
 @media (max-width:640px){.meaning{grid-template-columns:1fr;gap:20px}}
 
 .values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .values div{border-top:2px solid var(--ink);padding-top:18px;min-width:0}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .values div{border-color:var(--sage)}}
-:root[data-theme="dark"] .values div{border-color:var(--sage)}
 .values p{margin:0;color:var(--muted);font-size:15px}
 @media (max-width:760px){.values{grid-template-columns:1fr}}
 
@@ -182,11 +173,11 @@ h3{font-size:19px;font-weight:700;margin:0 0 8px}
 .cta p{margin:0;color:var(--on-ink-muted)}
 
 /* consult button */
-.btn.go{background:linear-gradient(100deg,#8FAE9E,#5E7F70);color:#fff;font-size:16px;padding:14px 22px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.btn.go{background:#1F3A5F;color:#fff;font-size:16px;padding:14px 22px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .btn.go:hover{filter:brightness(1.06)}
 .btn.go svg{width:18px;height:18px;flex:none}
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.14);backdrop-filter:blur(8px)}
-.fab .ic{width:46px;height:46px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:#5E7F70;flex:none}
+.fab .ic{width:46px;height:46px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:#1F3A5F;flex:none}
 .fab .ic svg{width:24px;height:24px}
 .fab .btn.go{box-shadow:none;padding:12px 18px}
 body.on-contact .fab{display:none}
@@ -213,7 +204,7 @@ form.cf{max-width:860px}
 .chips5 input{position:absolute;opacity:0;pointer-events:none}
 .chips5 span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px;border:1px solid var(--line);background:var(--card);border-radius:4px;cursor:pointer;font-size:15px;transition:border-color .15s,background .15s}
 .chips5 span:hover{border-color:var(--sage)}
-.chips5 input:checked+span{border-color:#5E7F70;background:color-mix(in srgb,var(--sage) 20%,var(--card));font-weight:700}
+.chips5 input:checked+span{border-color:#1F3A5F;background:color-mix(in srgb,var(--sage) 20%,var(--card));font-weight:700}
 .chips5 input:focus-visible+span{outline:2px solid var(--sage);outline-offset:2px}
 .chips5 input:disabled+span{opacity:.45;cursor:not-allowed}
 @media (max-width:760px){.chips5{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -222,7 +213,7 @@ form.cf{max-width:860px}
 .agree dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 14px}
 .agree dt{font-weight:700;color:inherit}.agree dd{margin:0}
 .agree label{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:700;color:var(--fg,#1E2B2A);cursor:pointer}
-.agree input{width:18px;height:18px;accent-color:#5E7F70}
+.agree input{width:18px;height:18px;accent-color:#1F3A5F}
 .cf .submit{margin-top:34px;width:100%;justify-content:center;font-size:17px;padding:18px}
 .cf .msg{margin-top:14px;font-size:15px;color:#B3412E;min-height:1.5em}
 .done{max-width:860px;margin-top:34px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:40px;text-align:center}
@@ -254,10 +245,10 @@ form.cf{max-width:860px}
 .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .spec a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px 26px;text-decoration:none;display:flex;flex-direction:column;gap:8px;min-width:0;transition:border-color .15s,background .15s,transform .15s}
 .spec a:hover{border-color:var(--sage);background:color-mix(in srgb,var(--sage) 12%,var(--card));transform:translateY(-2px)}
-.spec .k{font-size:13px;font-weight:700;color:#5E7F70;background:color-mix(in srgb,var(--sage) 16%,var(--card));align-self:flex-start;padding:4px 10px;border-radius:999px}
+.spec .k{font-size:13px;font-weight:700;color:#1F3A5F;background:color-mix(in srgb,var(--sage) 16%,var(--card));align-self:flex-start;padding:4px 10px;border-radius:999px}
 .spec h3{font-size:20px;line-height:1.45;margin:4px 0 0}
 .spec p{margin:0;color:var(--muted);font-size:15px}
-.spec .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;color:#5E7F70}
+.spec .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;color:#1F3A5F}
 @media (max-width:900px){.spec{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.spec{grid-template-columns:1fr}}
 .basic{margin-top:44px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
@@ -265,10 +256,10 @@ form.cf{max-width:860px}
 .basic b{font-size:15px;white-space:nowrap}
 .basic .chips{flex:1;min-width:0}
 .sdl{display:grid;grid-template-columns:96px 1fr;gap:10px 20px;margin:0}
-.sdl dt{font-size:14px;font-weight:700;color:#5E7F70;padding-top:2px}
+.sdl dt{font-size:14px;font-weight:700;color:#1F3A5F;padding-top:2px}
 .sdl dd{margin:0;color:var(--muted);font-size:15px}
 .sd .lead2{margin:0 0 16px;color:inherit;font-size:16px}
-.sd .go-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:10px 16px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-weight:700;font-size:15px;color:#5E7F70;text-decoration:none;transition:background .15s,border-color .15s}
+.sd .go-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:10px 16px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-weight:700;font-size:15px;color:#1F3A5F;text-decoration:none;transition:background .15s,border-color .15s}
 .sd .go-link:hover{border-color:var(--sage);background:color-mix(in srgb,var(--sage) 12%,var(--card))}
 .bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .bgrid div{background:var(--card);padding:22px 24px;min-width:0}
@@ -287,6 +278,69 @@ footer p{margin:4px 0 0}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0}
 img{max-width:100%}
+
+/* ===== warm light theme (2026-12) ===== */
+body{color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+body::before{background:var(--paper)}
+header{background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);color:var(--ink)}
+.hd{min-height:70px}
+.brand svg{color:var(--ink)}
+.brand .en{color:var(--muted)}
+nav a{font-weight:700;color:var(--muted);border-radius:8px}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{color:var(--accent-d);background:var(--accent-soft)}
+.btn{border-radius:8px}
+.btn.go{background:var(--accent);box-shadow:0 8px 20px rgba(31,58,95,.22)}
+.btn.go:hover{background:var(--accent-d);filter:none}
+.hero{background:linear-gradient(180deg,var(--paper),var(--sand));color:var(--ink)}
+.hero .wrap{grid-template-columns:1.05fr .95fr;gap:56px;padding-block:72px 84px}
+.hero .tag{color:var(--accent)}
+.hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 68%,color-mix(in srgb,var(--gold) 26%,transparent) 68%)}
+.hero p.lead{color:var(--muted)}
+.hero .btn.sec{border-color:color-mix(in srgb,var(--ink) 22%,transparent);color:var(--ink)}
+.hero .btn.sec:hover{border-color:var(--ink)}
+.ph{position:relative;margin:0}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:4/3.4;object-fit:cover;border-radius:18px;box-shadow:0 24px 50px rgba(40,34,24,.16);background:var(--line)}
+.ph .tagc{position:absolute;left:-18px;bottom:24px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:12px 18px;box-shadow:0 12px 28px rgba(40,34,24,.14)}
+.ph .tagc svg{height:30px;width:auto;color:var(--ink);flex:none}
+.ph .tagc b{display:block;font-size:17px;line-height:1.3}
+.ph .tagc span{display:block;font-family:var(--f-en);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:32px;padding-block:40px 56px}.ph{order:-1}.ph img{aspect-ratio:16/10}.ph .tagc{left:12px;bottom:12px}}
+section.blk{padding-block:84px}
+section.blk+section.blk{border-top:0}
+section.blk.alt{background:var(--sand)}
+.eyebrow{color:var(--accent)}
+.pagehead{background:var(--sand);color:var(--ink);border-bottom:1px solid var(--line)}
+.pagehead p{color:var(--muted)}
+.pagehead .eyebrow{color:var(--accent)}
+.spec{gap:18px}
+.spec a{padding:0;border-radius:14px;overflow:hidden}
+.spec a .im{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.spec a .bd{display:flex;flex-direction:column;gap:8px;padding:22px 24px 24px;flex:1}
+.spec a:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--card)}
+.spec .k{color:var(--accent-d);background:var(--accent-soft)}
+.spec .more{color:var(--accent)}
+.chip{background:var(--accent-soft);color:var(--accent-d)}
+.values div{border-top:3px solid var(--accent)}
+.hanja{color:var(--ink)}
+.photoband{margin:0}
+.photoband img{display:block;width:100%;height:auto;aspect-ratio:21/8;object-fit:cover;border-radius:18px}
+.sd .k,.svc .k{color:var(--gold)}
+.mapcard{background:var(--accent);color:#fff}
+.mapcard .addr small{color:rgba(255,255,255,.8)}
+.btn.pri{background:#fff;color:var(--accent-d)}
+.btn.sec{border-color:rgba(255,255,255,.5);color:#fff}
+.cta{position:relative;overflow:hidden;border-radius:18px;padding:48px 44px;color:#fff;background:linear-gradient(100deg,rgba(23,44,72,.94) 0%,rgba(23,44,72,.86) 55%,rgba(23,44,72,.62) 100%),url('https://images.unsplash.com/photo-1750511232573-cfe588101df5?auto=format&fit=crop&w=1600&q=60') center/cover}
+.cta p{color:rgba(255,255,255,.85)}
+.cta .btn.go{background:#fff;color:var(--accent-d);box-shadow:none}
+.cta .btn.go:hover{background:var(--accent-soft)}
+.steps li::before,.svcs li::before{color:var(--gold)}
+.chips5 input:checked+span{border-color:var(--accent);background:var(--accent-soft)}
+.fab .ic{background:var(--accent-soft);border:0;color:var(--accent)}
+footer{background:var(--sand);color:var(--muted);border-top:1px solid var(--line)}
+footer .fb{color:var(--ink)}
+footer .fbt .en{color:var(--muted)}
+footer .disc{flex-basis:100%;border-top:1px solid var(--line);padding-top:16px;margin-top:4px;font-size:13px}
 </style>
 </head>
 <body>
@@ -323,24 +377,17 @@ img{max-width:100%}
     <div class="wrap">
       <div>
         <p class="tag">The Road to Better</p>
-        <h1>숫자가 가리키는 길,<br>이로운 방향으로 함께 갑니다</h1>
+        <h1>숫자가 가리키는 길,<br><em>이로운 방향</em>으로 함께 갑니다</h1>
         <p class="lead">감사와 세무 같은 기본 업무는 물론, 거래구조 세무검토, 세무조사 대응, 합병·분할처럼 판단이 어려운 순간에 함께하는 회계법인입니다. 정확한 숫자로 고객이 가야 할 길을 분명하게 보여 드립니다.</p>
         <div class="btns">
           <a class="btn go" href="#contact">우리 회사에 이로운 길 찾기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn sec" href="#services">업무분야 보기</a>
         </div>
       </div>
-      <div class="art" aria-hidden="true">
-        <svg viewBox="8 30 178 162">
-          <defs>
-            <mask id="m1" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path class="lay" pathLength="1" d="M52 200 C 52 130, 96 80, 172 40" fill="none" stroke="#fff" stroke-width="96" stroke-linecap="butt"/></mask>
-            <mask id="m2" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path class="lay l2" pathLength="1" d="M136 200 C 150 140, 162 100, 176 52" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="butt"/></mask>
-          </defs>
-          <path mask="url(#m1)" fill="#F2F4F2" d="M14 186 C 22 118, 86 66, 160 40 L 168 56 C 112 84, 88 130, 90 186 Z"/>
-          <path mask="url(#m2)" fill="#7E9A8C" d="M98 186 C 128 150, 148 106, 169 57 L 178 63 C 170 110, 168 150, 174 186 Z"/>
-        </svg>
-        <div class="lockup"><span class="nm">이로회계법인</span><span class="tg">The Road to Better</span></div>
-      </div>
+      <figure class="ph">
+        <img src="https://images.unsplash.com/photo-1750511232573-cfe588101df5?auto=format&fit=crop&w=1400&q=70" alt="서울 성곽 너머로 보이는 도심 빌딩 풍경" width="1400" height="1190" fetchpriority="high">
+        <figcaption class="tagc"><svg viewBox="0 0 178 162" fill="currentColor" aria-hidden="true"><use href="#sym"/></svg><div><b>이로회계법인</b><span>The Road to Better</span></div></figcaption>
+      </figure>
     </div>
   </div>
 
@@ -349,8 +396,8 @@ img{max-width:100%}
       <p class="eyebrow">Specialties</p>
       <h2>이로가 잘하는 일</h2>
       <p class="intro">이런 상황이라면 이로회계법인과 먼저 이야기해 보세요.</p>
-      <div class="spec"><a href="/deal/"><span class="k">거래구조 세무검토</span><h3>거래를 앞두고 세금이 걱정될 때</h3><p>양수도, 지분 구조 변경, 투자 유치 전에 구조별 세부담을 비교합니다.</p><span class="more">자세히 보기 →</span></a><a href="/tax-audit/"><span class="k">세무조사 대응</span><h3>세무조사 통지를 받았을 때</h3><p>조사 범위를 파악하고 쟁점별 소명과 불복 절차까지 함께 준비합니다.</p><span class="more">자세히 보기 →</span></a><a href="/refund/"><span class="k">경정청구</span><h3>세금을 더 낸 것 같을 때</h3><p>지난 신고를 다시 검토해 놓친 공제·감면을 찾고 경정청구를 진행합니다.</p><span class="more">자세히 보기 →</span></a><a href="/merger/"><span class="k">합병·분할 세무·회계</span><h3>합병·분할을 검토할 때</h3><p>세무 요건 검토부터 회계처리, 관련 신고까지 한 번에 진행합니다.</p><span class="more">자세히 보기 →</span></a><a href="/succession/"><span class="k">가업승계</span><h3>회사를 다음 세대에 넘길 때</h3><p>가업상속공제·증여세 특례 요건 검토부터 지분 이전 구조 설계까지 미리 준비합니다.</p><span class="more">자세히 보기 →</span></a><a href="/fund/"><span class="k">PEF·SPC 전문 기장</span><h3>펀드·SPC를 운용할 때</h3><p>PEF, 투자조합, 프로젝트 SPC의 기장과 결산, 투자자 보고를 맡습니다.</p><span class="more">자세히 보기 →</span></a><a href="/solar/"><span class="k">태양광 자동기장</span><h3>태양광 발전소를 운영할 때</h3><p>자료만 보내 주시면 장부 작성, 결산, 세무 신고까지 정해진 절차로 처리합니다.</p><span class="more">자세히 보기 →</span></a></div>
-      <div class="basic"><b>기본 업무</b><div class="chips"><span class="chip">회계감사</span><span class="chip">임의감사·검토</span><span class="chip">세무조정·신고</span><span class="chip">세무기장</span><span class="chip">상속·증여</span><span class="chip">재무실사</span><span class="chip">기업가치평가</span><span class="chip">내부회계관리제도</span><span class="chip">IFRS 전환</span></div><a class="go-link" href="#services/basic" style="font-weight:700;color:#5E7F70;text-decoration:none;font-size:14px">기본 업무 보기 →</a></div>
+      <div class="spec"><a href="/deal/"><img class="im" src="https://images.unsplash.com/photo-1706074793638-da28b90ea8ae?auto=format&fit=crop&w=700&q=60" alt="" loading="lazy" width="700" height="394"><span class="bd"><span class="k">거래구조 세무검토</span><h3>거래를 앞두고 세금이 걱정될 때</h3><p>양수도, 지분 구조 변경, 투자 유치 전에 구조별 세부담을 비교합니다.</p><span class="more">자세히 보기 →</span></span></a><a href="/tax-audit/"><img class="im" src="https://images.unsplash.com/photo-1468779036391-52341f60b55d?auto=format&fit=crop&w=700&q=60" alt="" loading="lazy" width="700" height="394"><span class="bd"><span class="k">세무조사 대응</span><h3>세무조사 통지를 받았을 때</h3><p>조사 범위를 파악하고 쟁점별 소명과 불복 절차까지 함께 준비합니다.</p><span class="more">자세히 보기 →</span></span></a><a href="/refund/"><img class="im" src="https://images.unsplash.com/photo-1709534486708-fb8f94150d0a?auto=format&fit=crop&w=700&q=60" alt="" loading="lazy" width="700" height="394"><span class="bd"><span class="k">경정청구</span><h3>세금을 더 낸 것 같을 때</h3><p>지난 신고를 다시 검토해 놓친 공제·감면을 찾고 경정청구를 진행합니다.</p><span class="more">자세히 보기 →</span></span></a><a href="/merger/"><img class="im" src="https://images.unsplash.com/photo-1721031711599-44c286fda0a8?auto=format&fit=crop&w=700&q=60" alt="" loading="lazy" width="700" height="394"><span class="bd"><span class="k">합병·분할 세무·회계</span><h3>합병·분할을 검토할 때</h3><p>세무 요건 검토부터 회계처리, 관련 신고까지 한 번에 진행합니다.</p><span class="more">자세히 보기 →</span></span></a><a href="/succession/"><img class="im" src="https://images.unsplash.com/photo-1735494035457-b6e8f68b5248?auto=format&fit=crop&w=700&q=60" alt="" loading="lazy" width="700" height="394"><span class="bd"><span class="k">가업승계</span><h3>회사를 다음 세대에 넘길 때</h3><p>가업상속공제·증여세 특례 요건 검토부터 지분 이전 구조 설계까지 미리 준비합니다.</p><span class="more">자세히 보기 →</span></span></a><a href="/fund/"><img class="im" src="https://images.unsplash.com/photo-1587702068694-a909ef4aa346?auto=format&fit=crop&w=700&q=60" alt="" loading="lazy" width="700" height="394"><span class="bd"><span class="k">PEF·SPC 전문 기장</span><h3>펀드·SPC를 운용할 때</h3><p>PEF, 투자조합, 프로젝트 SPC의 기장과 결산, 투자자 보고를 맡습니다.</p><span class="more">자세히 보기 →</span></span></a><a href="/solar/"><img class="im" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=60" alt="" loading="lazy" width="700" height="394"><span class="bd"><span class="k">태양광 자동기장</span><h3>태양광 발전소를 운영할 때</h3><p>자료만 보내 주시면 장부 작성, 결산, 세무 신고까지 정해진 절차로 처리합니다.</p><span class="more">자세히 보기 →</span></span></a></div>
+      <div class="basic"><b>기본 업무</b><div class="chips"><span class="chip">회계감사</span><span class="chip">임의감사·검토</span><span class="chip">세무조정·신고</span><span class="chip">세무기장</span><span class="chip">상속·증여</span><span class="chip">재무실사</span><span class="chip">기업가치평가</span><span class="chip">내부회계관리제도</span><span class="chip">IFRS 전환</span></div><a class="go-link" href="#services/basic" style="font-weight:700;color:#1F3A5F;text-decoration:none;font-size:14px">기본 업무 보기 →</a></div>
     </div>
   </section>
 
@@ -377,6 +424,7 @@ img{max-width:100%}
       </div>
     </div>
   </section>
+  <div class="wrap"><figure class="photoband"><img src="https://images.unsplash.com/photo-1504297050568-910d24c426d3?auto=format&fit=crop&w=1600&q=60" alt="유리 벽과 콘크리트 기둥이 이어진 사무실 복도" loading="lazy" width="1600" height="610"></figure></div>
   <section class="blk">
     <div class="wrap">
       <p class="eyebrow">Values</p>
@@ -491,7 +539,7 @@ img{max-width:100%}
       <div class="mapcard">
         <svg class="grid" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <g fill="none" stroke="#F2F4F2" stroke-width="1"><path d="M0 60H400M0 130H400M0 200H400M70 0V260M190 0V260M310 0V260"/><path d="M-20 250 L420 20" stroke-width="6"/></g>
-          <circle cx="248" cy="96" r="7" fill="#7E9A8C"/>
+          <circle cx="248" cy="96" r="7" fill="#C9A46A"/>
         </svg>
         <div class="addr">서울특별시 강남구 선릉로 578<br>태정빌딩 5층<small>우편번호 06153</small></div>
         <div class="btns">
@@ -599,6 +647,7 @@ img{max-width:100%}
       <p>Tel 02-6263-0263 · Fax 02-2039-0163 · www.iroacc.com</p>
       <p>© 2026 IRO Accounting Corporation</p>
     </div>
+    <p class="disc">사진: Unsplash</p>
   </div>
 </footer>
 

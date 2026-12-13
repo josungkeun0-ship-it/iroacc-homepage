@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>태양광 자동기장 | 이로회계법인</title>
-<meta name="description" content="이로회계법인 태양광 발전사업자 전문 자동기장 - 장부 작성, 결산, 원천세·부가세 신고와 세무조정까지. 02-6263-0263">
+<meta name="description" content="이로회계법인 태양광 자동기장 - 처음 한 번 정보를 등록하면 정산 자료만 보내 주시면 됩니다. 장부 작성, 결산, 부가가치세와 소득세·법인세 신고까지 정해진 절차로 처리합니다.">
 <meta property="og:title" content="태양광 자동기장 | 이로회계법인">
 <meta property="og:description" content="태양광 발전사업자를 위한 자동기장">
 <meta property="og:url" content="https://iroacc.com/solar/">
@@ -20,248 +20,180 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-gothic@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-gothic@5/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-gothic@5/800.css">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <style>
-/* Layout: sticky ink header, hash-routed views, wide ink hero band with the rising-road symbol, quiet paper sections below */
 :root{
-  --ink:#1E2B2A;      /* brand 먹색 */
-  --ink-2:#2E3D3B;
-  --paper:#F6F7F5;    /* green-biased off white */
-  --card:#FFFFFF;
-  --line:#DCE1DE;
-  --muted:#5E6B68;
-  --sage:#7E9A8C;     /* quiet accent */
-  --on-ink:#F2F4F2;
-  --on-ink-muted:#AFBAB6;
+  --paper:#FAF7F2;--sand:#F3EDE3;--card:#FFFFFF;--line:#E7E0D4;
+  --ink:#1E2B2A;--muted:#68665E;--accent:#1F3A5F;--accent-d:#172C48;--accent-soft:#E8EDF4;--gold:#A8763E;
   --f-ko:"Nanum Gothic","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
   --f-en:Arial,"Helvetica Neue",Helvetica,sans-serif;
-  --wrap:1120px;
+  --wrap:1160px;color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#121918;--card:#18211F;--line:#2B3634;--muted:#9AA7A3;--sage:#9BB8A9;
-  --ink:#0C1211;--ink-2:#1A2422;--on-ink:#EEF2F0;--on-ink-muted:#9AA7A3;color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#121918;--card:#18211F;--line:#2B3634;--muted:#9AA7A3;--sage:#9BB8A9;
-  --ink:#0C1211;--ink-2:#1A2422;--on-ink:#EEF2F0;--on-ink-muted:#9AA7A3;color-scheme:dark}
-body{background:var(--paper);color:var(--fg,#1E2B2A);font-family:var(--f-ko);font-size:16px;line-height:1.7;word-break:keep-all}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{--fg:#E6ECE9}}
-:root[data-theme="dark"] body{--fg:#E6ECE9}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-ko);font-size:16px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{color:inherit}
+img{max-width:100%;display:block}
 .wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-
+.en{font-family:var(--f-en)}
 /* header */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--ink);color:var(--on-ink)}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);color:var(--ink)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:70px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand svg{height:34px;width:auto;flex:none}
+.brand svg{height:34px;width:auto;flex:none;color:var(--ink)}
 .brand .bt{display:flex;flex-direction:column;line-height:1.15}
-.brand .en{font-family:var(--f-en);font-size:11px;font-weight:700;letter-spacing:.01em;color:var(--on-ink-muted);margin-top:3px}
+.brand .en{font-size:11px;font-weight:700;letter-spacing:.01em;color:var(--muted);margin-top:3px}
 .brand .ko{font-weight:800;font-size:19px;letter-spacing:-.01em}
-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav a{white-space:nowrap;text-decoration:none;font-size:15px;font-weight:500;color:var(--on-ink-muted);padding:8px 12px;border-radius:6px;transition:color .15s,background .15s}
-nav a:hover{color:var(--on-ink)}
-nav a[aria-current="page"]{color:var(--on-ink);background:rgba(255,255,255,.08)}
-nav a:focus-visible,.btn:focus-visible,.copy:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
-@media (max-width:760px){.hd{flex-direction:column;align-items:flex-start;gap:4px;padding-block:12px 6px}nav{width:calc(100% + 16px);margin-left:-8px;gap:0;justify-content:space-between}nav a{padding:8px 7px;font-size:14px}}
-
-/* views */
-.view{display:none}
-.view.on{display:block}
-
-/* hero */
-.hero{background:var(--ink);color:var(--on-ink);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding-block:72px 80px}
-.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.25;font-weight:800;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
-.hero .tag{font-family:var(--f-en);font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--sage);text-transform:uppercase;margin:0 0 18px}
-.hero p.lead{color:var(--on-ink-muted);font-size:17px;max-width:34em;margin:0 0 30px}
-.hero .art{display:flex;justify-content:center}
-.hero .art svg{width:min(100%,360px);height:auto}
-.road{transform-origin:14px 186px;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
-.road.r2{animation-delay:.18s}
-@keyframes rise{from{transform:translate(-10px,14px)}to{transform:none}}
-@media (prefers-reduced-motion:reduce){.road{animation:none}}
-@media (max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-block:44px 52px}.hero .art{order:-1;justify-content:flex-start}.hero .art svg{width:120px}}
-
+nav.gnb{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.gnb::-webkit-scrollbar{display:none}
+nav.gnb a{white-space:nowrap;text-decoration:none;font-size:15px;font-weight:700;color:var(--muted);padding:8px 12px;border-radius:8px;transition:color .15s,background .15s}
+nav.gnb a:hover{color:var(--ink)}
+nav.gnb a[aria-current="page"]{color:var(--accent-d);background:var(--accent-soft)}
+a:focus-visible,.btn:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:760px){.hd{flex-direction:column;align-items:flex-start;gap:4px;padding-block:12px 6px}nav.gnb{width:calc(100% + 16px);margin-left:-8px;gap:0;justify-content:space-between}nav.gnb a{padding:8px 7px;font-size:14px}}
+/* buttons */
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:6px;border:1px solid transparent;cursor:pointer}
-.btn.pri{background:var(--on-ink);color:#1E2B2A}
-.btn.sec{border-color:rgba(255,255,255,.28);color:var(--on-ink)}
-.btn.pri:hover{background:#fff}.btn.sec:hover{border-color:var(--on-ink)}
-
-/* sections */
-section.blk{padding-block:72px}
-section.blk+section.blk{border-top:1px solid var(--line)}
-.eyebrow{font-family:var(--f-en);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin:0 0 10px}
-h2{font-size:clamp(24px,3vw,32px);line-height:1.35;font-weight:800;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
-h3{font-size:19px;font-weight:700;margin:0 0 8px}
-.intro{color:var(--muted);max-width:40em;margin:0 0 36px}
-.pagehead{background:var(--ink-2);color:var(--on-ink)}
-.pagehead .wrap{padding-block:52px}
-.pagehead h1{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
-.pagehead p{margin:0;color:var(--on-ink-muted);max-width:40em}
-
-/* service grid */
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.svc a,.svc div.it{background:var(--card);padding:28px 24px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-width:0}
-.svc a:hover{background:color-mix(in srgb,var(--card) 92%,var(--sage))}
-.svc .k{font-family:var(--f-en);font-size:12px;letter-spacing:.12em;color:var(--sage);font-weight:700;text-transform:uppercase}
-.svc p{margin:0;color:var(--muted);font-size:15px}
-@media (max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.svc{grid-template-columns:1fr}}
-
-/* meaning */
-.meaning{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
-.hanja{font-size:clamp(64px,9vw,104px);font-weight:800;line-height:1;letter-spacing:.04em;color:var(--ink);}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hanja{color:var(--fg)}}
-:root[data-theme="dark"] .hanja{color:var(--fg)}
-.hanja small{display:block;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--muted);margin-top:12px}
-@media (max-width:640px){.meaning{grid-template-columns:1fr;gap:20px}}
-
-.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.values div{border-top:2px solid var(--ink);padding-top:18px;min-width:0}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .values div{border-color:var(--sage)}}
-:root[data-theme="dark"] .values div{border-color:var(--sage)}
-.values p{margin:0;color:var(--muted);font-size:15px}
-@media (max-width:760px){.values{grid-template-columns:1fr}}
-
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.facts div{padding:22px 24px;border-right:1px solid var(--line)}
-.facts div:last-child{border-right:0}
-.facts dt{font-size:13px;color:var(--muted);margin-bottom:4px}
-.facts dd{margin:0;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
-@media (max-width:640px){.facts{grid-template-columns:1fr}.facts div{border-right:0;border-bottom:1px solid var(--line)}.facts div:last-child{border-bottom:0}}
-
-/* services detail */
-.sd{display:grid;grid-template-columns:240px 1fr;gap:28px 48px;padding-block:36px;border-top:1px solid var(--line)}
-.sd:first-of-type{border-top:0;padding-top:0}
-.sd h3{font-size:22px;font-weight:800}
-.sd .k{font-family:var(--f-en);font-size:12px;letter-spacing:.12em;color:var(--sage);font-weight:700;text-transform:uppercase;display:block;margin-bottom:6px}
-.sd p{margin:0 0 14px;color:var(--muted)}
-.sd ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
-.sd li{padding-left:16px;position:relative;font-size:15px}
-.sd li::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:2px;background:var(--sage)}
-@media (max-width:760px){.sd{grid-template-columns:1fr;gap:10px}.sd ul{grid-template-columns:1fr}}
-
-/* people */
-.ppl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.person{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px;min-width:0}
-.person .role{font-size:14px;color:var(--muted)}
-.person .nm{font-size:26px;font-weight:800;letter-spacing:.06em;margin:2px 0 14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:14px;font-weight:500;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--sage) 18%,var(--card));}
-.team{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.team div{border-top:1px solid var(--line);padding-top:14px}
-.team b{display:block;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
-.team span{color:var(--muted);font-size:14px}
-@media (max-width:640px){.ppl{grid-template-columns:1fr}.team{grid-template-columns:1fr 1fr}}
-
-/* location / contact */
-.loc{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
-.mapcard{background:var(--ink);color:var(--on-ink);border-radius:10px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:260px;position:relative;overflow:hidden}
-.mapcard svg.grid{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
-.mapcard .addr{position:relative;font-size:20px;font-weight:700;line-height:1.5}
-.mapcard .addr small{display:block;font-size:14px;font-weight:400;color:var(--on-ink-muted);margin-top:6px}
-.mapcard .btns{position:relative}
-.contact{background:var(--card);border:1px solid var(--line);border-radius:10px}
-.contact div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.contact div:last-child{border-bottom:0}
-.contact dt{font-size:13px;color:var(--muted);min-width:72px}
-.contact dd{margin:0;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;flex:1;min-width:0;user-select:all}
-.copy{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:6px;padding:5px 10px;cursor:pointer}
-.copy:hover{border-color:var(--sage)}
-@media (max-width:760px){.loc{grid-template-columns:1fr}}
-
-.cta{background:var(--ink);color:var(--on-ink);border-radius:10px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.cta h2{margin:0 0 4px}
-.cta p{margin:0;color:var(--on-ink-muted)}
-
-/* consult button */
-.btn.go{background:linear-gradient(100deg,#8FAE9E,#5E7F70);color:#fff;font-size:16px;padding:14px 22px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.btn.go:hover{filter:brightness(1.06)}
-.btn.go svg{width:18px;height:18px;flex:none}
-.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.14);backdrop-filter:blur(8px)}
-.fab .ic{width:46px;height:46px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:#5E7F70;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:13px 20px;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.go{background:var(--accent);color:#fff;font-size:16px;padding:14px 22px;box-shadow:0 8px 20px rgba(31,58,95,.22)}
+.btn.go:hover{background:var(--accent-d)}
+.btn.line{border-color:color-mix(in srgb,var(--ink) 22%,transparent);color:var(--ink);background:transparent}
+.btn.line:hover{border-color:var(--ink)}
+.btn.white{background:#fff;color:var(--accent-d)}
+.btn.white:hover{background:var(--accent-soft)}
+/* floating consult */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid var(--line);box-shadow:0 12px 30px rgba(40,34,24,.14);backdrop-filter:blur(8px)}
+.fab .ic{width:46px;height:46px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);flex:none}
 .fab .ic svg{width:24px;height:24px}
 .fab .btn.go{box-shadow:none;padding:12px 18px}
-body.on-contact .fab{display:none}
 @media (max-width:520px){.fab{left:16px;right:16px}.fab .btn.go{flex:1;justify-content:center}}
-
-/* consult form */
-.ct-head h1{font-size:clamp(34px,5vw,56px);line-height:1.2;font-weight:800;letter-spacing:-.02em;margin:0 0 16px}
-.ct-head h1 i{font-style:normal;color:var(--sage)}
-.ct-head p{color:var(--muted);font-size:17px;margin:0}
-.ct-note{border-top:1px solid var(--line);margin-top:32px;padding-top:28px;color:var(--muted)}
-.ct-note p{margin:0}
-form.cf{max-width:860px}
-.fld{margin-top:34px}
-.fld>label{display:block;font-weight:700;font-size:17px;margin-bottom:12px}
-.fld .lb{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:17px;margin-bottom:12px}
-.fld .lb small{font-weight:400;font-size:14px;color:var(--muted)}
-.req{color:var(--sage);margin-left:4px}
-.fld input[type=text],.fld input[type=email],.fld input[type=tel],.fld textarea{width:100%;font:inherit;font-size:16px;padding:16px 18px;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:4px}
-.fld textarea{min-height:160px;resize:vertical}
-.fld input:focus,.fld textarea:focus{outline:2px solid var(--sage);outline-offset:-1px;border-color:var(--sage)}
-.fld ::placeholder{color:#9AA5A2}
-.chips5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.chips5 label{position:relative;display:block;min-width:0}
-.chips5 input{position:absolute;opacity:0;pointer-events:none}
-.chips5 span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px;border:1px solid var(--line);background:var(--card);border-radius:4px;cursor:pointer;font-size:15px;transition:border-color .15s,background .15s}
-.chips5 span:hover{border-color:var(--sage)}
-.chips5 input:checked+span{border-color:#5E7F70;background:color-mix(in srgb,var(--sage) 20%,var(--card));font-weight:700}
-.chips5 input:focus-visible+span{outline:2px solid var(--sage);outline-offset:2px}
-.chips5 input:disabled+span{opacity:.45;cursor:not-allowed}
-@media (max-width:760px){.chips5{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:420px){.chips5{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.agree{margin-top:34px;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:18px 20px;font-size:14px;color:var(--muted)}
-.agree dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 14px}
-.agree dt{font-weight:700;color:inherit}.agree dd{margin:0}
-.agree label{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:700;color:var(--fg,#1E2B2A);cursor:pointer}
-.agree input{width:18px;height:18px;accent-color:#5E7F70}
-.cf .submit{margin-top:34px;width:100%;justify-content:center;font-size:17px;padding:18px}
-.cf .msg{margin-top:14px;font-size:15px;color:#B3412E;min-height:1.5em}
-.done{max-width:860px;margin-top:34px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:40px;text-align:center}
-.done h2{margin-bottom:8px}.done p{color:var(--muted);margin:0}
-.hp{position:absolute;left:-9999px}
-.btn.sec2{background:transparent;border-color:var(--line);color:inherit;font:inherit;font-weight:700;font-size:15px}
-.btn.sec2:hover{border-color:var(--sage)}
-
-/* solar page */
-.sol-hero{background:var(--ink);color:var(--on-ink);overflow:hidden}
-.sol-hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding-block:72px 80px}
-.sol-hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.25;font-weight:800;letter-spacing:-.02em;margin:0 0 18px}
-.sol-hero p.lead{color:var(--on-ink-muted);font-size:17px;max-width:34em;margin:0 0 30px}
-.sol-hero .art svg{width:min(100%,300px);height:auto;display:block;margin-left:auto}
-.lay{stroke-dasharray:1;stroke-dashoffset:1;animation:lay 1.2s cubic-bezier(.45,.05,.2,1) .15s forwards}
-@keyframes lay{to{stroke-dashoffset:0}}
-.sun{opacity:0;transform:translateY(46px);animation:sunrise 1.3s cubic-bezier(.2,.7,.2,1) 1.2s forwards}
-@keyframes sunrise{to{opacity:1;transform:none}}
-.rays{opacity:0;transform-origin:132px 62px;transform:scale(.7) rotate(-20deg);animation:rays .9s ease-out 2.2s forwards}
-@keyframes rays{to{opacity:.55;transform:none}}
-@media (prefers-reduced-motion:reduce){.lay{animation:none;stroke-dashoffset:0}.sun,.rays{animation:none;opacity:1;transform:none}.rays{opacity:.55}}
-@media (max-width:760px){.sol-hero .wrap{grid-template-columns:1fr;padding-block:44px 52px}.sol-hero .art{order:-1}.sol-hero .art svg{width:120px;margin:0}}
-.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.who div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px;min-width:0}
-.who p{margin:0;color:var(--muted);font-size:15px}
-@media (max-width:760px){.who{grid-template-columns:1fr}}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:st;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
-.steps li{padding:26px 22px;border-right:1px solid var(--line);counter-increment:st;min-width:0}
-.steps li:last-child{border-right:0}
-.steps li::before{content:counter(st,decimal-leading-zero);display:block;font-family:var(--f-en);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--sage);margin-bottom:10px}
-.steps p{margin:0;color:var(--muted);font-size:15px}
-@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(2){border-right:0}.steps li:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-@media (max-width:520px){.steps{grid-template-columns:1fr}.steps li{border-right:0;border-bottom:1px solid var(--line)}.steps li:last-child{border-bottom:0}}
-
-footer{background:var(--ink);color:var(--on-ink-muted);font-size:14px;padding-bottom:84px}
-footer .wrap{padding-block:36px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer .fb{display:flex;align-items:center;gap:8px;color:var(--on-ink);font-weight:800;font-size:16px}
+/* footer */
+footer{background:var(--sand);color:var(--muted);font-size:14px;padding-bottom:84px;border-top:1px solid var(--line)}
+footer .wrap{padding-block:40px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:800;font-size:16px}
 footer .fb svg{height:30px;width:auto}
 footer .fbt{display:flex;flex-direction:column;line-height:1.2}
-footer .fbt .en{font-family:var(--f-en);font-size:11px;font-weight:700;color:var(--on-ink-muted);margin-top:3px}
+footer .fbt .en{font-size:11px;font-weight:700;color:var(--muted);margin-top:3px}
 footer p{margin:4px 0 0}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0}
-img{max-width:100%}
+footer .disc{flex-basis:100%;border-top:1px solid var(--line);padding-top:18px;margin-top:4px;font-size:13px}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--paper),var(--sand));overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-block:72px 84px}
+.eyebrow{font-family:var(--f-en);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.3;font-weight:800;letter-spacing:-.025em;margin:0 0 20px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 68%,color-mix(in srgb,var(--gold) 26%,transparent) 68%)}
+.hero p.lead{color:var(--muted);font-size:17px;max-width:33em;margin:0 0 30px}
+.hero .free{margin:18px 0 0;font-size:14px;color:var(--muted)}
+.ph{position:relative;margin:0}
+.ph img{width:100%;height:auto;aspect-ratio:4/3.4;object-fit:cover;border-radius:18px;box-shadow:0 24px 50px rgba(40,34,24,.16);background:var(--line)}
+.ph .tagc{position:absolute;left:-18px;bottom:24px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 12px 28px rgba(40,34,24,.14);max-width:80%}
+.ph .tagc svg{height:26px;width:auto;color:var(--ink);flex:none}
+.ph .tagc b{display:block;font-size:15px;line-height:1.3}
+.ph .tagc span{display:block;font-family:var(--f-en);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:32px;padding-block:40px 56px}.ph{order:-1}.ph img{aspect-ratio:16/10}.ph .tagc{left:12px;bottom:12px}}
+/* key strip */
+.key{background:var(--sand);padding-bottom:72px}
+.key .in{display:grid;grid-template-columns:300px 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.key .hd2{padding:32px 30px;background:var(--accent);color:#fff}
+.key .hd2 h2{font-size:22px;margin:0;color:#fff}
+.key .hd2 p{margin:10px 0 0;color:rgba(255,255,255,.82);font-size:15px}
+.key ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.key li{padding:30px 26px;border-right:1px solid var(--line);min-width:0}
+.key li:last-child{border-right:0}
+.key .n{font-family:var(--f-en);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--gold)}
+.key li b{display:block;font-size:18px;font-weight:800;margin:6px 0}
+.key li p{margin:0;color:var(--muted);font-size:15px}
+@media (max-width:900px){.key .in{grid-template-columns:1fr}.key ol{grid-template-columns:1fr}.key li{border-right:0;border-bottom:1px solid var(--line)}.key li:last-child{border-bottom:0}}
+/* sections */
+section.blk{padding-block:88px}
+section.alt{background:var(--sand)}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.38;font-weight:800;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:18px;font-weight:800;margin:0 0 6px;line-height:1.45}
+.intro{color:var(--muted);max-width:42em;margin:0 0 40px;font-size:17px}
+/* services */
+.svcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.svcs li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;counter-increment:s;min-width:0;transition:border-color .15s,transform .15s}
+.svcs li:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-2px)}
+.svcs li::before{content:counter(s,decimal-leading-zero);display:block;font-family:var(--f-en);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--gold);margin-bottom:10px}
+.svcs p{margin:0;color:var(--muted);font-size:15px}
+.svcs a{color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;display:inline-block;margin-top:10px}
+.svcs a:hover{text-decoration:underline}
+.outbox{margin-top:26px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;background:var(--accent-soft);border-radius:10px;padding:16px 20px}
+.outbox b{font-size:15px;color:var(--accent-d);white-space:nowrap}
+.outbox span{color:var(--ink)}
+@media (max-width:900px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.svcs{grid-template-columns:1fr}}
+/* for whom */
+.forw{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.quote{border-left:3px solid var(--gold);padding:4px 0 4px 24px;margin-top:28px}
+.quote p{font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.5;letter-spacing:-.015em;margin:0 0 12px}
+.quote span{color:var(--muted);font-size:15px}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.chk li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.chk svg{width:22px;height:22px;flex:none;color:var(--accent);margin-top:2px}
+@media (max-width:860px){.forw{grid-template-columns:1fr;gap:32px}}
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 26px;min-width:0;border-top:4px solid var(--accent)}
+.why .k{font-family:var(--f-en);font-size:12px;letter-spacing:.12em;color:var(--gold);font-weight:700;text-transform:uppercase;display:block;margin-bottom:8px}
+.why p{margin:0;color:var(--muted);font-size:15px}
+@media (max-width:760px){.why{grid-template-columns:1fr}}
+/* guide */
+.guide{display:grid;grid-template-columns:210px 1fr;gap:56px;align-items:start}
+.guide>div{min-width:0}
+.toc{position:sticky;top:100px;border-left:2px solid var(--line);padding-left:18px}
+.toc b{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
+.toc a{display:block;text-decoration:none;font-size:15px;padding:5px 0;color:var(--muted)}
+.toc a:hover{color:var(--accent)}
+.gsec+.gsec{margin-top:64px}
+.gsec h3{font-size:22px;margin-bottom:12px}
+.gsec>p{color:var(--muted);margin:0 0 22px;max-width:44em}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:16px 18px;border-bottom:1px solid var(--line)}
+tr:last-child th,tr:last-child td{border-bottom:0}
+thead th{background:var(--accent);color:#fff;font-weight:800}
+tbody th{width:130px;font-weight:800;background:var(--paper)}
+td{color:var(--muted)}
+.tnote{font-size:14px;color:var(--muted);margin:12px 0 0}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.tl .when{font-weight:800;font-size:14px;color:var(--accent);display:block;margin-bottom:6px}
+.tl p{margin:0;color:var(--muted);font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:st}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;counter-increment:st}
+.steps li::before{content:counter(st,decimal-leading-zero);font-family:var(--f-en);font-weight:700;font-size:28px;line-height:1.1;color:var(--gold)}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+.steps .out{display:inline-block;margin-top:10px;font-size:13px;color:var(--accent-d);font-weight:700;background:var(--accent-soft);border-radius:999px;padding:3px 12px}
+@media (max-width:860px){.guide{grid-template-columns:1fr;gap:28px}.toc{display:none}.tl{grid-template-columns:1fr}}
+/* faq */
+.faq{max-width:900px;margin-top:28px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.faq summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:flex-start;padding:20px 22px;font-weight:800;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{font-family:var(--f-en);color:var(--accent);font-weight:700;flex:none}
+.faq summary .pm{margin-left:auto;flex:none;width:22px;height:22px;position:relative;margin-top:3px}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:4px;right:4px;top:10px;height:2px;background:var(--muted);transition:transform .2s}
+.faq summary .pm::after{transform:rotate(90deg)}
+.faq details[open] summary .pm::after{transform:rotate(0)}
+.faq .a{padding:0 22px 22px 52px;color:var(--muted)}
+.faq .a p{margin:0}
+.faq .tip{display:block;margin-top:12px;font-size:15px;background:var(--paper);border-radius:8px;padding:12px 16px;color:var(--ink)}
+.faq .tip b{color:var(--gold);margin-right:6px}
+/* related */
+.rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.rel a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,border-color .15s}
+.rel a:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.rel img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--line)}
+.rel span{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:800}
+.rel svg{width:18px;height:18px;color:var(--accent);flex:none}
+@media (max-width:860px){.rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* cta */
+.cta{position:relative;border-radius:18px;overflow:hidden;color:#fff;padding:52px 44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background-size:cover;background-position:center}
+.cta h2{margin:0 0 6px;color:#fff}
+.cta p{margin:0;color:rgba(255,255,255,.85)}
+.cta .tel{display:inline-block;margin-top:14px;font-family:var(--f-en);font-weight:700;font-size:19px;color:#fff;text-decoration:none}
 </style>
 </head>
 <body>
@@ -272,6 +204,8 @@ img{max-width:100%}
       <path d="M14 186 C 22 118, 86 66, 160 40 L 168 56 C 112 84, 88 130, 90 186 Z"/>
       <path d="M98 186 C 128 150, 148 106, 169 57 L 178 63 C 170 110, 168 150, 174 186 Z"/>
     </symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
@@ -281,79 +215,175 @@ img{max-width:100%}
       <svg viewBox="0 0 178 162" fill="currentColor" aria-hidden="true"><use href="#sym"/></svg>
       <span class="bt"><span class="ko">이로회계법인</span><span class="en">IRO Accounting Corporation</span></span>
     </a>
-    <nav aria-label="주 메뉴">
+    <nav class="gnb" aria-label="주 메뉴">
       <a href="/#about">회사소개</a>
-      <a href="/#services">업무분야</a>
+      <a href="/#services" aria-current="page">업무분야</a>
       <a href="/#people">구성원</a>
       <a href="/#location">오시는 길</a>
-      <a href="/#contact/solar">상담 신청</a>
+      <a href="/#contact">상담 신청</a>
     </nav>
   </div>
 </header>
 
 <main>
-<!-- SOLAR -->
-<div id="v-solar">
-  <div class="sol-hero">
+  <div class="hero">
     <div class="wrap">
       <div>
         <p class="eyebrow">Solar Bookkeeping</p>
-        <h1>태양광 발전사업자를 위한<br>자동기장</h1>
-        <p class="lead">발전소 운영에만 집중하세요. 장부 작성부터 결산, 세무 신고까지 이로회계법인이 정해진 절차에 따라 처리합니다.</p>
-        <div class="btns"><a class="btn go" href="/#contact/solar">태양광 기장 상담하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <h1>태양광 발전사업자를 위한<br><em>자동기장</em></h1>
+        <p class="lead">발전소 운영에만 집중하세요. 처음 한 번 기본 정보를 등록하면, 이후에는 정산 자료만 보내 주시면 됩니다. 장부 작성부터 결산, 세무 신고까지 이로회계법인이 정해진 절차로 처리합니다.</p>
+        <div class="btns">
+          <a class="btn go" href="/#contact/solar">태양광 기장 상담하기 <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          <a class="btn line" href="#guide">태양광 자동기장 가이드 보기</a>
+        </div>
+        <p class="free">첫 상담은 무료입니다. 상황을 간단히 알려 주시면 담당 공인회계사가 연락드립니다.</p>
       </div>
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 200 200">
-          <defs><mask id="ms" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path class="lay" pathLength="1" d="M46 204 C 48 150, 80 118, 140 110" fill="none" stroke="#fff" stroke-width="74"/></mask></defs>
-          <g class="rays" stroke="#7E9A8C" stroke-width="5" stroke-linecap="round"><path d="M132 10v10M132 104v10M80 62h10M174 62h10M95 25l7 7M162 92l7 7M169 25l-7 7M102 92l-7 7"/></g>
-          <circle class="sun" cx="132" cy="62" r="34" fill="#7E9A8C"/>
-          <path mask="url(#ms)" fill="#F2F4F2" d="M14 190 C 22 140, 70 112, 130 104 L 134 118 C 90 128, 74 156, 78 190 Z"/>
-        </svg>
+      <figure class="ph">
+        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=70" alt="푸른 하늘 아래 들판에 늘어선 태양광 패널" width="1400" height="1190" fetchpriority="high">
+        <figcaption class="tagc"><svg viewBox="0 0 178 162" fill="currentColor" aria-hidden="true"><use href="#sym"/></svg><div><span>Solar Bookkeeping</span><b>이로회계법인 태양광 자동기장</b></div></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="key">
+    <div class="wrap">
+      <div class="in">
+        <div class="hd2"><h2>자동기장은 이렇게 다릅니다</h2><p>처음 한 번 정리해 두면 그다음부터는 같은 방식으로 반복됩니다.</p></div>
+        <ol><li><span class="n">01</span><b>한 번 등록</b><p>발전소, 사업자, 계약 정보를 처음에 정리해 두면 매달 다시 설명할 필요가 없습니다.</p></li><li><span class="n">02</span><b>정산 자료 반영</b><p>전력 판매와 REC 정산 내역을 정해진 방식으로 받아 장부에 반영합니다.</p></li><li><span class="n">03</span><b>신고 일정 관리</b><p>부가가치세, 소득세·법인세 신고 일정을 저희가 먼저 챙깁니다.</p></li></ol>
       </div>
     </div>
   </div>
 
-  <section class="blk">
+  <section class="blk" id="services">
     <div class="wrap">
-      <p class="eyebrow">For</p>
-      <h2>이런 분께 맞습니다</h2>
-      <div class="who" style="margin-top:28px">
-        <div><h3>개인 발전사업자</h3><p>발전소 한두 곳을 운영하며 장부와 신고를 따로 챙기기 번거로운 분</p></div>
-        <div><h3>여러 발전소를 운영하는 법인</h3><p>발전소가 늘어날수록 늘어나는 기장·신고 업무를 한 번에 맡기고 싶은 법인</p></div>
-        <div><h3>발전소 SPC·투자 법인</h3><p>프로젝트 단위로 설립된 SPC의 기장, 결산과 투자자 보고가 필요한 경우</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="blk">
-    <div class="wrap">
-      <p class="eyebrow">Process</p>
-      <h2>진행 과정</h2>
-      <p class="intro">처음 한 번 기본 정보를 등록하시면, 이후에는 자료만 보내 주시면 됩니다.</p>
-      <ol class="steps">
-        <li><h3>기본정보 등록</h3><p>발전소와 사업자 정보, 계약 현황을 한 번 정리합니다.</p></li>
-        <li><h3>자료 수령</h3><p>전력 판매·REC 정산 내역과 증빙을 정해진 방식으로 받습니다.</p></li>
-        <li><h3>장부 작성·결산</h3><p>받은 자료를 자동으로 반영해 장부를 만들고 결산합니다.</p></li>
-        <li><h3>세무 신고</h3><p>원천세, 부가가치세 신고와 세무조정까지 일정에 맞춰 처리합니다.</p></li>
+      <p class="eyebrow">What we do</p>
+      <h2>이로가 하는 일</h2>
+      <p class="intro">발전소 장부에 필요한 일을 처음부터 끝까지 정해진 순서로 처리합니다.</p>
+      <ol class="svcs">
+        <li><h3>기본 정보 등록</h3><p>발전소와 사업자, 계약과 대출 현황을 한 번 정리합니다.</p></li>
+        <li><h3>정산 자료 수령</h3><p>전력 판매(SMP)와 REC 정산 내역을 정해진 방식으로 받습니다.</p></li>
+        <li><h3>자동 장부 작성</h3><p>받은 자료를 장부에 자동으로 반영하고 회계사가 검토합니다.</p></li>
+        <li><h3>감가상각 관리</h3><p>설비 취득가액과 내용연수에 맞춰 감가상각을 계산합니다.</p></li>
+        <li><h3>대출·이자 관리</h3><p>시설자금 대출의 원리금 상환을 장부에 반영합니다.</p></li>
+        <li><h3>부가가치세 신고</h3><p>매출과 매입 자료를 정리해 부가가치세를 신고합니다.</p></li>
+        <li><h3>소득세·법인세 신고</h3><p>개인은 종합소득세, 법인은 법인세 신고와 세무조정을 진행합니다.</p></li>
+        <li><h3>원천세 신고</h3><p>급여나 용역비 지급이 있으면 원천세를 신고합니다.</p></li>
+        <li><h3>발전소 SPC 결산</h3><p>투자자 보고가 필요한 발전소 SPC의 결산을 지원합니다.</p><a href="/fund/">PEF·SPC 기장 보기 →</a></li>
       </ol>
+      <div class="outbox"><b>결과물</b><span>월별 장부 · 결산 재무제표 · 세무 신고서 · 발전소별 수익 요약</span></div>
+    </div>
+  </section>
+
+  <section class="blk alt">
+    <div class="wrap forw">
+      <div>
+        <p class="eyebrow">For you</p>
+        <h2>이런 분께 상담을 권합니다</h2>
+        <div class="quote"><p>“발전소는 해가 일하고, 장부는 이로가 챙깁니다.”</p><span>이로회계법인이 태양광 자동기장을 보는 방식</span></div>
+      </div>
+      <ul class="chk">
+        <li><svg aria-hidden="true"><use href="#ok"/></svg>발전소 한두 곳을 운영하며 장부와 신고를 직접 챙기기 번거롭다</li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg>발전소가 늘면서 사업자별 신고가 헷갈린다</li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg>법인으로 여러 발전소를 운영하고 있다</li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg>대출 상환과 감가상각을 장부에 제대로 반영하고 싶다</li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg>발전소 SPC의 투자자 보고가 필요하다</li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg>지금보다 체계적으로 관리받고 싶다</li>
+      </ul>
     </div>
   </section>
 
   <section class="blk">
     <div class="wrap">
-      <div class="cta">
-        <div><h2>발전소 장부, 이로에 맡겨 보세요</h2><p>운영 중인 발전소 현황을 알려 주시면 맞는 기장 방식을 안내해 드립니다.</p></div>
-        <div class="btns"><a class="btn go" href="/#contact/solar">태양광 기장 상담하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <p class="eyebrow">Why IRO</p>
+      <h2>이로회계법인과 함께하면</h2>
+      <p class="intro">발전소 장부는 반복되는 일이 많습니다. 반복되는 일은 절차로 만들고, 판단이 필요한 일은 회계사가 봅니다.</p>
+      <div class="why">
+        <div><span class="k">Process</span><h3>정해진 절차</h3><p>자료를 받는 방식부터 신고까지 절차를 정해 두어, 매달 같은 품질로 처리합니다.</p></div>
+        <div><span class="k">Scale</span><h3>발전소가 늘어도 같은 방식</h3><p>발전소가 하나든 여럿이든 같은 방식으로 관리해, 사업자별 신고가 헷갈리지 않습니다.</p></div>
+        <div><span class="k">Accountants</span><h3>회계사가 직접 검토</h3><p>자동으로 만든 장부도 회계사가 검토하고, 신고 전에 주요 내용을 먼저 알려 드립니다.</p></div>
       </div>
     </div>
   </section>
-</div>
 
+  <section class="blk alt" id="guide">
+    <div class="wrap">
+      <p class="eyebrow">Guide</p>
+      <h2>태양광 자동기장 가이드</h2>
+      <p class="intro">발전사업자분들이 자주 묻는 내용을 정리했습니다.</p>
+      <div class="guide">
+        <nav class="toc" aria-label="가이드 목차">
+          <b>목차</b>
+          <a href="#g1">개인과 법인 비교</a>
+          <a href="#g2">한 해의 일정</a>
+          <a href="#g3">진행 과정</a>
+          <a href="#faq">자주 묻는 질문</a>
+        </nav>
+        <div>
+          <div class="gsec" id="g1">
+            <h3>개인 발전사업자와 법인, 무엇이 다를까</h3>
+            <p>같은 발전소라도 개인으로 운영하느냐 법인으로 운영하느냐에 따라 신고와 관리 방식이 달라집니다.</p>
+            <div class="tbl"><table><thead><tr><th scope="col">구분</th><th scope="col">개인 사업자</th><th scope="col">법인</th></tr></thead><tbody><tr><th scope="row">소득 신고</th><td>종합소득세</td><td>법인세</td></tr><tr><th scope="row">장부</th><td>수입 규모에 따라 간편장부 또는 복식부기</td><td>복식부기와 재무제표 작성</td></tr><tr><th scope="row">발전소가 여러 곳일 때</th><td>사업장별 사업자등록과 신고 관리</td><td>하나의 법인 안에서 사업장별 관리</td></tr><tr><th scope="row">이익의 귀속</th><td>사업주 개인 소득으로 바로 귀속</td><td>법인에 쌓이고 급여·배당으로 지급</td></tr></tbody></table></div><p class="tnote">어느 쪽이 유리한지는 발전소 규모와 다른 소득, 향후 계획에 따라 달라집니다.</p>
+          </div>
+          <div class="gsec" id="g2">
+            <h3>한 해의 일정</h3>
+            <p>신고 일정은 저희가 챙기고, 필요한 자료는 미리 요청드립니다.</p>
+            <div class="tl"><div><span class="when">매월</span><p>정산 자료를 받아 장부에 반영합니다.</p></div><div><span class="when">부가가치세 신고 시기</span><p>매출·매입을 정리해 부가가치세를 신고합니다.</p></div><div><span class="when">다음 해 상반기</span><p>결산 후 법인은 3월, 개인은 5월에 소득 신고를 합니다.</p></div></div>
+          </div>
+          <div class="gsec" id="g3">
+            <h3>진행 과정</h3>
+            <p>처음 한 번 등록하신 뒤에는 자료만 보내 주시면 됩니다.</p>
+            <ol class="steps"><li><div><h3>기본정보 등록</h3><p>발전소와 사업자 정보, 계약 현황을 한 번 정리합니다.</p><span class="out">첫 상담 · 자료 요청</span></div></li><li><div><h3>자료 수령</h3><p>전력 판매·REC 정산 내역과 증빙을 정해진 방식으로 받습니다.</p><span class="out">자료 제출 안내</span></div></li><li><div><h3>장부 작성·결산</h3><p>받은 자료를 자동으로 반영해 장부를 만들고 결산합니다.</p><span class="out">월별 장부 · 재무제표</span></div></li><li><div><h3>세무 신고</h3><p>부가가치세, 소득세·법인세, 원천세 신고를 일정에 맞춰 처리합니다.</p><span class="out">신고서</span></div></li></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="faq">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details><summary><span class="q">Q</span>어떤 자료를 보내면 되나요?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>전력 판매와 REC 정산 내역, 비용 증빙, 대출 상환 내역 정도입니다. 처음에 정한 방식대로 보내 주시면 그 뒤로는 같은 방식으로 반복됩니다.</p></div></details>
+        <details><summary><span class="q">Q</span>발전소가 여러 곳인데 한 번에 맡길 수 있나요?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>네. 사업자와 발전소별로 장부를 나누어 관리하면서 신고 일정은 한 번에 챙깁니다.</p></div></details>
+        <details><summary><span class="q">Q</span>개인에서 법인으로 바꾸는 게 나을까요?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>발전소 규모, 다른 소득, 향후 계획에 따라 다릅니다. 세부담과 관리 비용을 비교해 판단을 도와드립니다.</p></div></details>
+        <details><summary><span class="q">Q</span>기존 장부가 정리되어 있지 않아도 맡길 수 있나요?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>가능합니다. 처음에 과거 장부와 잔액을 정리한 뒤 정기 기장으로 넘어갑니다.</p></div></details>
+        <details><summary><span class="q">Q</span>감가상각은 꼭 해야 하나요?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>설비 투자금이 비용으로 반영되는 방법이라 세부담에 직접 영향을 줍니다. 사업자 상황에 맞는 방법을 함께 정합니다.</p></div></details>
+        <details><summary><span class="q">Q</span>신고 전에 내용을 확인할 수 있나요?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>네. 신고 전에 예상 세액과 주요 내용을 정리해 먼저 보내 드립니다.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk alt">
+    <div class="wrap">
+      <p class="eyebrow">Related</p>
+      <h2>함께 보면 좋은 업무</h2>
+      <div class="rel">
+        <a href="/fund/"><img src="https://images.unsplash.com/photo-1587702068694-a909ef4aa346?auto=format&fit=crop&w=600&q=60" alt="" loading="lazy" width="600" height="375"><span>PEF·SPC 기장 <svg aria-hidden="true"><use href="#arr"/></svg></span></a>
+        <a href="/refund/"><img src="https://images.unsplash.com/photo-1709534486708-fb8f94150d0a?auto=format&fit=crop&w=600&q=60" alt="" loading="lazy" width="600" height="375"><span>경정청구 <svg aria-hidden="true"><use href="#arr"/></svg></span></a>
+        <a href="/deal/"><img src="https://images.unsplash.com/photo-1706074793638-da28b90ea8ae?auto=format&fit=crop&w=600&q=60" alt="" loading="lazy" width="600" height="375"><span>거래구조 세무검토 <svg aria-hidden="true"><use href="#arr"/></svg></span></a>
+        <a href="/tax-audit/"><img src="https://images.unsplash.com/photo-1468779036391-52341f60b55d?auto=format&fit=crop&w=600&q=60" alt="" loading="lazy" width="600" height="375"><span>세무조사 대응 <svg aria-hidden="true"><use href="#arr"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="wrap">
+      <div class="cta" style="background-image:linear-gradient(100deg,rgba(23,44,72,.94) 0%,rgba(23,44,72,.86) 55%,rgba(23,44,72,.62) 100%),url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=60')">
+        <div>
+          <h2>발전소 장부, 이로에 맡겨 보세요</h2>
+          <p>운영 중인 발전소 현황을 알려 주시면 맞는 기장 방식을 안내해 드립니다.</p>
+          <a class="tel" href="tel:02-6263-0263">02-6263-0263</a>
+        </div>
+        <div class="btns"><a class="btn white" href="/#contact/solar">태양광 기장 상담하기 <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <div class="fab">
   <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H10l-4 3v-3H4z"/><circle cx="9" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r="1" fill="currentColor" stroke="none"/></svg></span>
-  <a class="btn go" href="/#contact/solar">회계사에게 무료로 물어보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="btn go" href="/#contact/solar">회계사에게 무료로 물어보기 <svg aria-hidden="true"><use href="#arr"/></svg></a>
 </div>
 
 <footer>
@@ -363,12 +393,12 @@ img{max-width:100%}
     </div>
     <div>
       <p>서울특별시 강남구 선릉로 578, 태정빌딩 5층</p>
-      <p>Tel 02-6263-0263 · Fax 02-2039-0163 · www.iroacc.com</p>
+      <p>Tel <span class="en">02-6263-0263</span> · Fax <span class="en">02-2039-0163</span> · <span class="en">www.iroacc.com</span></p>
       <p>© 2026 IRO Accounting Corporation</p>
     </div>
+    <p class="disc">이 페이지의 내용은 일반적인 안내이며, 개별 사안에 대한 세무 자문이 아닙니다. 실제 적용은 회사 상황과 적용 연도 세법에 따라 달라질 수 있습니다. 사진: Unsplash</p>
   </div>
 </footer>
-
 
 </body>
 </html>
