@@ -207,6 +207,16 @@ td{color:var(--muted)}
 .cta h2{margin:0 0 6px;color:#fff}
 .cta p{margin:0;color:rgba(255,255,255,.85)}
 .cta .tel{display:inline-block;margin-top:14px;font-family:var(--f-en);font-weight:700;font-size:19px;color:#fff;text-decoration:none}
+
+/* ===== road-line motif + scroll reveal (2026-12) ===== */
+.key .hd2,.cta{background-color:#1F3A5F!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%228%2030%20178%20162%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M14%20186%20C%2022%20118%2C%2086%2066%2C%20160%2040%20L%20168%2056%20C%20112%2084%2C%2088%20130%2C%2090%20186%20Z%22%20stroke%3D%22rgba%28255%2C255%2C255%2C0.10%29%22%20stroke-width%3D%220.8%22/%3E%3Cpath%20d%3D%22M98%20186%20C%20128%20150%2C%20148%20106%2C%20169%2057%20L%20178%2063%20C%20170%20110%2C%20168%20150%2C%20174%20186%20Z%22%20stroke%3D%22rgba%28255%2C255%2C255%2C0.10%29%22%20stroke-width%3D%220.8%22/%3E%3Cpath%20d%3D%22M52%20192%20C%2054%20132%2C%2098%2082%2C%20164%2048%22%20stroke%3D%22rgba%28201%2C164%2C106%2C0.55%29%22%20stroke-width%3D%220.9%22/%3E%3Cpath%20d%3D%22M136%20192%20C%20150%20142%2C%20160%20104%2C%20173%2060%22%20stroke%3D%22rgba%28201%2C164%2C106%2C0.55%29%22%20stroke-width%3D%220.9%22/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#1F3A5F,#172C48)!important;background-repeat:no-repeat!important;background-size:auto 150%,cover!important;background-position:right -40px bottom -60px,0 0!important}
+.key .hd2{background-size:auto 120%,cover!important;background-position:right -130px bottom -70px,0 0!important}
+.eyebrow{display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";flex:none;width:16px;height:15px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%228%2030%20178%20162%22%3E%3Cpath%20d%3D%22M14%20186%20C%2022%20118%2C%2086%2066%2C%20160%2040%20L%20168%2056%20C%20112%2084%2C%2088%20130%2C%2090%20186%20Z%22%20fill%3D%22%23A8763E%22/%3E%3Cpath%20d%3D%22M98%20186%20C%20128%20150%2C%20148%20106%2C%20169%2057%20L%20178%2063%20C%20170%20110%2C%20168%20150%2C%20174%20186%20Z%22%20fill%3D%22%23A8763E%22/%3E%3C/svg%3E") no-repeat center/contain}
+.hero .eyebrow::before,.pagehead .eyebrow::before{width:18px;height:17px}
+html.js-rv .rv{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+html.js-rv .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.js-rv .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -413,5 +423,16 @@ td{color:var(--muted)}
   </div>
 </footer>
 
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('js-rv');
+  var sel='.key .in,.svcs li,.chk li,.why>div,.tl>div,.steps li,.faq details,.rel a,.spec a,.values>div,.tbl,.outbox,.quote,.ppl .person,.team>div,.bgrid>div,.sd,.facts,.loc>*,.cta';
+  var els=[].slice.call(document.querySelectorAll(sel));
+  els.forEach(function(el){el.classList.add('rv');var sib=[].slice.call(el.parentNode.children).filter(function(x){return x.matches(sel)});var i=sib.indexOf(el);el.style.transitionDelay=(Math.min(i,5)*70)+'ms';});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>
