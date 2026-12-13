@@ -380,10 +380,12 @@ html.js-rv .rv.in{opacity:1;transform:none}
 .hf-bg{position:absolute;inset:0;z-index:0}
 .hf-bg span{position:absolute;inset:0;background-size:cover;background-position:center 40%}
 .hf-bg .b1{background-image:url('https://images.unsplash.com/photo-1750511232573-cfe588101df5?auto=format&fit=crop&w=2000&q=70')}
-.hf-bg .b2{background-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2000&q=70');background-position:center 55%;opacity:0;animation:hfx 10s ease-in-out infinite}
+.hf-bg .b2{background-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2000&q=70');background-position:center 55%;opacity:0;animation:hfx2 9s ease-in-out infinite}
+.hf-bg .b3{background-image:url('https://images.unsplash.com/photo-1785042362437-9dc9c8e91856?auto=format&fit=crop&w=2000&q=70');background-position:center 50%;opacity:0;animation:hfx3 9s ease-in-out infinite}
 .hf-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,44,.40) 0%,rgba(14,26,44,.48) 55%,rgba(14,26,44,.60) 100%)}
-@keyframes hfx{0%,35%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.hf-bg .b2{animation:none}}
+@keyframes hfx2{0%,28%{opacity:0}36%,74%{opacity:1}75%,100%{opacity:0}}
+@keyframes hfx3{0%,61%{opacity:0}69%,92%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hf-bg .b2,.hf-bg .b3{animation:none}}
 
 /* ===== services view: quick menu + zigzag (2026-12) ===== */
 .qnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
@@ -504,8 +506,15 @@ nav a:not([aria-current="page"]):hover,nav.gnb a:not([aria-current="page"]):hove
 .outbox b{color:var(--gold)!important}
 .outp b{color:var(--gold)!important}
 .chips5 input:checked+span{background:#1F3A5F!important;border-color:#1F3A5F!important;color:#fff!important}
-.hero-full{--lg:#C9A46A}
-.hero-full .drawlogo{color:#1E2B2A!important}
+.hero-full{--la:#FFFFFF;--lg:#D9B27A}
+.hero-full .drawlogo{color:var(--la,#fff)!important}
+
+/* hero logo loop: draw 1s, hold 1s, erase 1s, color combos */
+.hero-full .dl{animation:hdl 3s cubic-bezier(.45,.05,.2,1) .4s infinite}
+.hero-full .dl2{animation:hdl2 3s cubic-bezier(.45,.05,.2,1) .4s infinite}
+@keyframes hdl{0%{stroke-dashoffset:1}30%,64%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:-1}}
+@keyframes hdl2{0%,8%{stroke-dashoffset:1}36%,64%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:-1}}
+@media (prefers-reduced-motion:reduce){.hero-full .dl,.hero-full .dl2{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -539,7 +548,7 @@ nav a:not([aria-current="page"]):hover,nav.gnb a:not([aria-current="page"]):hove
 <!-- HOME -->
 <div class="view" id="v-home">
   <div class="hero hero-full">
-    <div class="hf-bg" aria-hidden="true"><span class="b1"></span><span class="b2"></span></div>
+    <div class="hf-bg" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
     <div class="wrap hf-in">
       <svg class="drawlogo" viewBox="8 30 178 162" aria-hidden="true"><defs><mask id="dm1" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path class="dl" pathLength="1" d="M52 200 C 52 130, 96 80, 172 40" fill="none" stroke="#fff" stroke-width="96"/></mask><mask id="dm2" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path class="dl dl2" pathLength="1" d="M136 200 C 150 140, 162 100, 176 52" fill="none" stroke="#fff" stroke-width="92"/></mask></defs><path mask="url(#dm1)" fill="currentColor" d="M14 186 C 22 118, 86 66, 160 40 L 168 56 C 112 84, 88 130, 90 186 Z"/><path mask="url(#dm2)" style="fill:var(--lg,#A8763E)" d="M98 186 C 128 150, 148 106, 169 57 L 178 63 C 170 110, 168 150, 174 186 Z"/></svg>
       <p class="tag">The Road to Better</p>
@@ -1016,6 +1025,13 @@ nav a:not([aria-current="page"]):hover,nav.gnb a:not([aria-current="page"]):hove
   document.documentElement.classList.add('js-ul');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}});},{threshold:.6});
   hs.forEach(function(h){io.observe(h);});
+})();
+</script>
+<script>
+(function(){
+  var h=document.querySelector('.hero-full'),d=h&&h.querySelector('.dl');if(!d)return;
+  var c=[['#FFFFFF','#D9B27A'],['#D9B27A','#9DB7D8'],['#9DB7D8','#F1E4CB'],['#F1E4CB','#FFFFFF']],i=0;
+  d.addEventListener('animationiteration',function(){i=(i+1)%c.length;h.style.setProperty('--la',c[i][0]);h.style.setProperty('--lg',c[i][1]);});
 })();
 </script>
 </body>
