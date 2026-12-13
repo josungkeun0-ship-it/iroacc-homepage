@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="이로회계법인">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%228%2030%20178%20162%22%3E%3Cpath%20fill%3D%22%231E2B2A%22%20d%3D%22M14%20186%20C%2022%20118%2C%2086%2066%2C%20160%2040%20L%20168%2056%20C%20112%2084%2C%2088%20130%2C%2090%20186%20Z%22/%3E%3Cpath%20fill%3D%22%231E2B2A%22%20d%3D%22M98%20186%20C%20128%20150%2C%20148%20106%2C%20169%2057%20L%20178%2063%20C%20170%20110%2C%20168%20150%2C%20174%20186%20Z%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%228%2030%20178%20162%22%3E%3Cpath%20fill%3D%22%231E2B2A%22%20d%3D%22M14%20186%20C%2022%20118%2C%2086%2066%2C%20160%2040%20L%20168%2056%20C%20112%2084%2C%2088%20130%2C%2090%20186%20Z%22/%3E%3Cpath%20fill%3D%22%23A8763E%22%20d%3D%22M98%20186%20C%20128%20150%2C%20148%20106%2C%20169%2057%20L%20178%2063%20C%20170%20110%2C%20168%20150%2C%20174%20186%20Z%22/%3E%3C/svg%3E">
 <!-- 글꼴: 국문 나눔고딕(로고와 같은 서체), 영문·숫자 Arial -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-gothic@5/400.css">
@@ -495,6 +495,15 @@ html.js-ul .ul-h.drawn::after{transform:scaleX(1)}
 a:hover .zm,a:focus-visible .zm{transform:scale(1.06);clip-path:inset(2.83%)}
 @media (prefers-reduced-motion:reduce){html.js-ul .ul-h::after{transform:scaleX(1);transition:none}.zm{transition:none}a:hover .zm{transform:none;clip-path:inset(0)}}
 .sz:hover .sz-ph .zm{transform:scale(1.06);clip-path:inset(2.83%)}
+
+/* warm sand accents + gold right road (2026-12) */
+:root{--accent-soft:#F3EDE3}
+nav a[aria-current="page"],nav.gnb a[aria-current="page"]{background:#F3EDE3!important;color:var(--accent-d)!important}
+nav a:hover,nav.gnb a:hover{background:#F6F1E9;color:var(--accent-d)}
+.outbox{background:#F6F1E9!important;border-left:3px solid var(--gold)!important;border-radius:0 10px 10px 0!important}
+.outbox b{color:var(--gold)!important}
+.outp b{color:var(--gold)!important}
+.hero-full{--lg:#D9B27A}
 </style>
 </head>
 <body>
@@ -503,7 +512,7 @@ a:hover .zm,a:focus-visible .zm{transform:scale(1.06);clip-path:inset(2.83%)}
   <defs>
     <symbol id="sym" viewBox="8 30 178 162">
       <path d="M14 186 C 22 118, 86 66, 160 40 L 168 56 C 112 84, 88 130, 90 186 Z"/>
-      <path d="M98 186 C 128 150, 148 106, 169 57 L 178 63 C 170 110, 168 150, 174 186 Z"/>
+      <path style="fill:var(--lg,#A8763E)" d="M98 186 C 128 150, 148 106, 169 57 L 178 63 C 170 110, 168 150, 174 186 Z"/>
     </symbol>
   </defs>
 </svg>
@@ -530,7 +539,7 @@ a:hover .zm,a:focus-visible .zm{transform:scale(1.06);clip-path:inset(2.83%)}
   <div class="hero hero-full">
     <div class="hf-bg" aria-hidden="true"><span class="b1"></span><span class="b2"></span></div>
     <div class="wrap hf-in">
-      <svg class="drawlogo" viewBox="8 30 178 162" aria-hidden="true"><defs><mask id="dm1" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path class="dl" pathLength="1" d="M52 200 C 52 130, 96 80, 172 40" fill="none" stroke="#fff" stroke-width="96"/></mask><mask id="dm2" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path class="dl dl2" pathLength="1" d="M136 200 C 150 140, 162 100, 176 52" fill="none" stroke="#fff" stroke-width="92"/></mask></defs><path mask="url(#dm1)" fill="currentColor" d="M14 186 C 22 118, 86 66, 160 40 L 168 56 C 112 84, 88 130, 90 186 Z"/><path mask="url(#dm2)" fill="currentColor" d="M98 186 C 128 150, 148 106, 169 57 L 178 63 C 170 110, 168 150, 174 186 Z"/></svg>
+      <svg class="drawlogo" viewBox="8 30 178 162" aria-hidden="true"><defs><mask id="dm1" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path class="dl" pathLength="1" d="M52 200 C 52 130, 96 80, 172 40" fill="none" stroke="#fff" stroke-width="96"/></mask><mask id="dm2" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path class="dl dl2" pathLength="1" d="M136 200 C 150 140, 162 100, 176 52" fill="none" stroke="#fff" stroke-width="92"/></mask></defs><path mask="url(#dm1)" fill="currentColor" d="M14 186 C 22 118, 86 66, 160 40 L 168 56 C 112 84, 88 130, 90 186 Z"/><path mask="url(#dm2)" style="fill:var(--lg,#A8763E)" d="M98 186 C 128 150, 148 106, 169 57 L 178 63 C 170 110, 168 150, 174 186 Z"/></svg>
       <p class="tag">The Road to Better</p>
       <h1>숫자가 가리키는 길,<br><em>이로운 방향</em>으로 함께 갑니다</h1>
       <p class="lead">감사와 세무 같은 기본 업무는 물론, 거래구조 세무검토, 세무조사 대응, 합병·분할처럼 판단이 어려운 순간에 함께하는 회계법인입니다.</p>
