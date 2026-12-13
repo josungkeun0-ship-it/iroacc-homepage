@@ -189,6 +189,19 @@ td{color:var(--muted)}
 .rel span{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:800}
 .rel svg{width:18px;height:18px;color:var(--accent);flex:none}
 @media (max-width:860px){.rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* logo card: inside the photo, logo draws itself */
+.ph .tagc{left:20px;bottom:20px;opacity:0;transform:translateY(12px);animation:tagin .6s cubic-bezier(.2,.7,.2,1) .2s forwards}
+.ph .tagc .drawlogo{height:38px;width:auto;color:var(--ink);flex:none}
+.ph .tagc .tx{opacity:0;transform:translateX(-8px);animation:txin .6s cubic-bezier(.2,.7,.2,1) 1.9s forwards}
+.dl{stroke-dasharray:1;stroke-dashoffset:1;animation:dl 1.1s cubic-bezier(.45,.05,.2,1) .6s forwards}
+.dl2{animation-delay:1.2s;animation-duration:.8s}
+@keyframes dl{to{stroke-dashoffset:0}}
+@keyframes tagin{to{opacity:1;transform:none}}
+@keyframes txin{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ph .tagc,.ph .tagc .tx{animation:none;opacity:1;transform:none}.dl{animation:none;stroke-dashoffset:0}}
+@media (max-width:860px){.ph .tagc{left:12px;bottom:12px}.ph .tagc .drawlogo{height:30px}}
+.ph .tagc{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 24px rgba(40,34,24,.12)}
 /* cta */
 .cta{position:relative;border-radius:18px;overflow:hidden;color:#fff;padding:52px 44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background-size:cover;background-position:center}
 .cta h2{margin:0 0 6px;color:#fff}
@@ -240,7 +253,7 @@ td{color:var(--muted)}
       </div>
       <figure class="ph">
         <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=70" alt="푸른 하늘 아래 들판에 늘어선 태양광 패널" width="1400" height="1190" fetchpriority="high">
-        <figcaption class="tagc"><svg viewBox="0 0 178 162" fill="currentColor" aria-hidden="true"><use href="#sym"/></svg><div><span>Solar Bookkeeping</span><b>이로회계법인 태양광 자동기장</b></div></figcaption>
+        <figcaption class="tagc"><svg class="drawlogo" viewBox="8 30 178 162" aria-hidden="true"><defs><mask id="dm1" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path class="dl" pathLength="1" d="M52 200 C 52 130, 96 80, 172 40" fill="none" stroke="#fff" stroke-width="96"/></mask><mask id="dm2" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path class="dl dl2" pathLength="1" d="M136 200 C 150 140, 162 100, 176 52" fill="none" stroke="#fff" stroke-width="92"/></mask></defs><path mask="url(#dm1)" fill="currentColor" d="M14 186 C 22 118, 86 66, 160 40 L 168 56 C 112 84, 88 130, 90 186 Z"/><path mask="url(#dm2)" fill="currentColor" d="M98 186 C 128 150, 148 106, 169 57 L 178 63 C 170 110, 168 150, 174 186 Z"/></svg><div class="tx"><span>Solar Bookkeeping</span><b>이로회계법인 태양광 자동기장</b></div></figcaption>
       </figure>
     </div>
   </div>
