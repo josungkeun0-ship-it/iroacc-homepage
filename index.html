@@ -962,11 +962,12 @@ nav .ddm a:hover,nav.gnb .ddm a:hover{color:#1F3A5F!important;box-shadow:inset 0
     document.body.classList.toggle('on-contact',h==='contact');
     if(h!=='contact'&&window.__resetConsult&&!document.getElementById('cf-done').hidden) window.__resetConsult();
     window.scrollTo(0,0);
-    if(h==='services'&&sub){var t=document.getElementById('sv-'+sub);if(t){var hd=document.querySelector('header').offsetHeight;window.scrollTo(0,t.getBoundingClientRect().top+window.pageYOffset-hd-12);if(sub.indexOf('b-')===0){t.classList.add('hl');setTimeout(function(){t.classList.remove('hl');},2200);}}}
+    if(h==='services'&&sub){var t=document.getElementById('sv-'+sub);if(t){var hd=document.querySelector('header').offsetHeight;window.scrollTo(0,t.getBoundingClientRect().top+window.pageYOffset-hd-12);if(sub.indexOf('b-')===0){t.classList.add('hl');setTimeout(function(){t.classList.remove('hl');},3500);}}}
     var svcMap={solar:'태양광 기장',deal:'거래구조 세무검토',audit:'세무조사 대응',refund:'경정청구',fund:'PEF·SPC 기장',ma:'합병·분할',succ:'가업승계'};
     if(h==='contact'&&svcMap[sub]){var c=document.querySelector('#svc input[value="'+svcMap[sub]+'"]');if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change'));}}
   }
   window.addEventListener('hashchange',show);
+  window.addEventListener('load',function(){if(/^#services\/b-/.test(location.hash))show();});
   document.querySelectorAll('.copy').forEach(function(b){
     b.addEventListener('click',function(){
       var t=b.getAttribute('data-copy');
