@@ -517,6 +517,19 @@ nav a:not([aria-current="page"]):hover,nav.gnb a:not([aria-current="page"]):hove
 @media (prefers-reduced-motion:reduce){.hero-full .dl,.hero-full .dl2{animation:none;stroke-dashoffset:0}}
 
 .wcopy{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+
+/* services dropdown (2026-12) */
+.dd{position:relative;display:flex;align-items:center}
+.ddm{display:none}
+@media (min-width:761px) and (hover:hover){
+nav,nav.gnb{overflow:visible!important}
+.ddm{display:block;position:absolute;top:100%;left:50%;padding-top:14px;transform:translate(-50%,8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;z-index:20}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.ddm-in{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:0 0 12px 12px;box-shadow:0 18px 40px rgba(20,30,45,.14);padding:22px 30px 18px;display:grid;grid-template-columns:auto auto;gap:44px}
+.ddh{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gold)}
+nav .ddm a,nav.gnb .ddm a{display:table;padding:6px 0!important;margin:0;font-size:14.5px!important;font-weight:500!important;color:var(--ink)!important;background:none!important;border-radius:0!important;box-shadow:none}
+nav .ddm a:hover,nav.gnb .ddm a:hover{color:#1F3A5F!important;box-shadow:inset 0 -2px 0 #A8763E!important}
+}
 </style>
 </head>
 <body>
@@ -538,7 +551,7 @@ nav a:not([aria-current="page"]):hover,nav.gnb a:not([aria-current="page"]):hove
     </a>
     <nav aria-label="주 메뉴">
       <a href="#about">회사소개</a>
-      <a href="#services">업무분야</a>
+      <div class="dd"><a href="#services" aria-haspopup="true">업무분야</a><div class="ddm"><div class="ddm-in"><div><p class="ddh">전문 분야</p><a href="/deal/">거래구조 세무검토</a><a href="/tax-audit/">세무조사 대응</a><a href="/refund/">경정청구</a><a href="/merger/">합병·분할 세무·회계</a><a href="/succession/">가업승계</a><a href="/fund/">PEF·SPC 전문 기장</a><a href="/solar/">태양광 자동기장</a></div><div><p class="ddh">기본 업무</p><a href="/#services/basic">회계감사</a><a href="/#services/basic">임의감사·검토</a><a href="/#services/basic">세무조정·신고</a><a href="/#services/basic">세무기장</a><a href="/#services/basic">상속·증여</a><a href="/#services/basic">재무실사</a><a href="/#services/basic">기업가치평가</a><a href="/#services/basic">내부회계관리제도</a><a href="/#services/basic">IFRS 전환</a></div></div></div></div>
       <a href="#people">구성원</a>
       <a href="#location">오시는 길</a>
       <a href="#contact">상담 신청</a>
